@@ -1,56 +1,362 @@
-@if (settingsStore.state$ | async; as settings) {
-  <div class="demo-container">
-    <header class="demo-header">
-      <h2>State Store Service (RxJS + Storage)</h2>
-      <p>Demonstração da classe base <code>StateStoreService</code> com persistência automática.</p>
-    </header>
+<div class="demo-container">
+  <header class="demo-header">
+    <h2>@rssbr/state-store — Exemplos Interativos</h2>
+    <p>
+      Explore os recursos da v2.0.0: Signals (<code>state()</code>, <code>select()</code>), RxJS
+      (<code>state$</code>, <code>select$()</code>), <code>setCustomKey</code>, <code>ttlMs</code>,
+      <code>syncTabs</code>, <code>storage: 'memory'</code> e configuração global via
+      <code>provideStateStoreConfig()</code>.
+    </p>
+  </header>
 
-    <div class="card-preview" [ngClass]="settings.theme">
+  <nav class="tabs" aria-label="Exemplos de uso">
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'settings'"
+      (click)="selectTab('settings')"
+    >
+      1. Preferências &amp; Sync
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'cart'"
+      (click)="selectTab('cart')"
+    >
+      2. Carrinho por Usuário
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'ttl'"
+      (click)="selectTab('ttl')"
+    >
+      3. Expiração (TTL 15s)
+    </button>
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'memory'"
+      (click)="selectTab('memory')"
+    >
+      4. Memória &amp; Primitivo
+    </button>
+  </nav>
+
+  <!-- ABA 1: Preferências permanentes + Sync entre abas + Signals vs RxJS -->
+  @if (activeTab() === 'settings') {
+    @let settings = settingsStore.state();
+
+    <div class="card-preview" [ngClass]="settingsStore.theme()">
       <div class="card-header">
-        <h3>Perfil do Usuário</h3>
+        <div>
+          <h3>Preferências do Usuário</h3>
+          <small class="subtitle">
+            <code>storage: 'local'</code> • <code>ttlMs: null</code> (permanente) •
+            <code>syncTabs: true</code>
+          </small>
+        </div>
         <span class="badge" [class.active]="settings.notificationsEnabled">
           {{ settings.notificationsEnabled ? 'Notificações ON' : 'Notificações OFF' }}
         </span>
       </div>
 
-      <div class="card-body">
-        <div class="info-group">
-          <label>Nome do Usuário:</label>
-          <input type="text"
-                 [ngModel]="settings.username"
-                 (ngModelChange)="settingsStore.updatePartialState({ username: $event })"
-                 placeholder="Digite seu nome">
-        </div>
+      <div class="info-group">
+        <label for="username-input">Nome do Usuário (updatePartialState):</label>
+        <input
+          id="username-input"
+          type="text"
+          [ngModel]="settings.username"
+          (ngModelChange)="settingsStore.updatePartialState({ username: $event })"
+          placeholder="Digite seu nome"
+        />
+      </div>
 
-        <div class="info-group">
-          <label>Tema Selecionado:</label>
-          <span class="current-value">{{ settings.theme | titlecase }}</span>
+      <div class="metrics-row">
+        <div class="metric-box">
+          <span>Tema (<code>select()</code>)</span>
+          <strong>{{ settingsStore.theme() | titlecase }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>Emissões <code>state$</code></span>
+          <strong>{{ stateEmissions() }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>Emissões <code>select$(theme)</code></span>
+          <strong>{{ themeEmissions() }}</strong>
         </div>
       </div>
 
+      <p class="hint">
+        Dica: digite no campo de nome e observe que <code>state$</code> emite, mas
+        <code>select$(theme)</code> não reemite graças ao <code>distinctUntilChanged</code>. Abra
+        esta página em outra aba e alterne o tema para testar <code>syncTabs: true</code>.
+      </p>
+
       <div class="card-footer">
-        <button class="btn-action" (click)="settingsStore.toggleTheme()">
-          Alternar para {{ settings.theme === 'light' ? 'Dark' : 'Light' }}
+        <button type="button" class="btn-action" (click)="settingsStore.toggleTheme()">
+          Alternar para {{ settingsStore.theme() === 'light' ? 'Dark' : 'Light' }}
         </button>
 
-        <button class="btn-action"
-                (click)="settingsStore.updatePartialState({ notificationsEnabled: !settings.notificationsEnabled })">
+        <button
+          type="button"
+          class="btn-action"
+          (click)="
+            settingsStore.updatePartialState({
+              notificationsEnabled: !settings.notificationsEnabled,
+            })
+          "
+        >
           Inverter Notificações
         </button>
 
-        <button class="btn-reset" (click)="settingsStore.resetState()">
-          Resetar Estado Inicial
+        <button type="button" class="btn-action" (click)="settingsStore.resetState()">
+          resetState()
+        </button>
+
+        <button type="button" class="btn-reset" (click)="settingsStore.clearStore()">
+          clearStore()
+        </button>
+      </div>
+    </div>
+
+    <app-json-section title="Estado em Memória (JSON puro no localStorage)" [data]="settings" />
+  }
+
+  <!-- ABA 2: Multi-contexto por usuário (setCustomKey / hasCustomKey / removeCustomKey) -->
+  @if (activeTab() === 'cart') {
+    <div class="card-preview light">
+      <div class="card-header">
+        <div>
+          <h3>Chaves Dinâmicas (customKey)</h3>
+          <small class="subtitle">
+            Herda <code>storage: 'session'</code> do <code>provideStateStoreConfig()</code> •
+            Chave ativa: <code>{{ activeCartStorageKey() }}</code>
+          </small>
+        </div>
+        <span class="badge active">
+          {{ cartStore.totalItems() }} itens •
+          {{ cartStore.totalAmount() | currency: 'BRL' }}
+        </span>
+      </div>
+
+      <div class="user-switcher">
+        @let savedUsers = savedCartUsers();
+        @for (user of demoUsers(); track user) {
+          <button
+            type="button"
+            class="btn-action"
+            [class.selected]="activeCartUser() === user"
+            (click)="switchCartUser(user)"
+          >
+            customKey: {{ user }}
+            <span class="mini-tag" [class.saved]="savedUsers[user]">
+              {{ savedUsers[user] ? 'salvo' : 'vazio' }}
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="info-group" style="margin-top: 14px">
+        <label for="custom-key-input">Ou teste outra customKey (ex.: 4, 10, tenant-x):</label>
+        <div class="user-switcher" style="margin-top: 0">
+          <input
+            id="custom-key-input"
+            type="text"
+            style="flex: 1"
+            [ngModel]="customKeyInput()"
+            (ngModelChange)="customKeyInput.set($event)"
+            (keyup.enter)="applyCustomKeyInput()"
+            placeholder="Digite um ID (ex.: 4)"
+          />
+          <button type="button" class="btn-action" (click)="applyCustomKeyInput()">
+            Aplicar customKey
+          </button>
+        </div>
+      </div>
+
+      <div class="catalog-row">
+        @for (product of catalog; track product.id) {
+          <button type="button" class="btn-action" (click)="addToCart(product)">
+            + {{ product.name }} ({{ product.price | currency: 'BRL' }})
+          </button>
+        }
+      </div>
+
+      @if (cartStore.items().length === 0) {
+        <p class="hint">
+          Carrinho vazio para <code>{{ activeCartUser() }}</code
+          >. Adicione produtos acima ou troque de usuário para ver o isolamento de chaves.
+        </p>
+      } @else {
+        <ul class="item-list">
+          @for (item of cartStore.items(); track item.id) {
+            <li>
+              <span>
+                <strong>{{ item.quantity }}x</strong> {{ item.name }} ({{
+                  item.price * item.quantity | currency: 'BRL'
+                }})
+              </span>
+              <button type="button" class="btn-reset small" (click)="removeFromCart(item.id)">
+                Remover
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      <div class="card-footer">
+        <button type="button" class="btn-reset" (click)="removeActiveUserCart()">
+          removeCustomKey('{{ activeCartUser() }}')
+        </button>
+        <button type="button" class="btn-reset" (click)="clearAllAppPrefix()">
+          clearPrefix() (limpa prefixo 'rss-app')
         </button>
       </div>
     </div>
 
     <app-json-section
-      title="Debug do LocalStorage (Persistência)"
-      [data]="settings"
+      [title]="'Chave no sessionStorage: ' + activeCartStorageKey()"
+      [data]="cartStore.state()"
     />
-  </div>
-} @else {
-  <div class="loading-state">
-    <p>Carregando configurações persistidas...</p>
-  </div>
-}
+  }
+
+  <!-- ABA 3: TTL curto (15 segundos) -->
+  @if (activeTab() === 'ttl') {
+    @let filters = filtersStore.state();
+
+    <div class="card-preview light">
+      <div class="card-header">
+        <div>
+          <h3>Filtros com Expiração Automática (TTL)</h3>
+          <small class="subtitle">
+            <code>storage: 'local'</code> • <code>ttlMs: {{ filtersTtlSeconds }}s</code> (padrão da
+            lib: 7 dias)
+          </small>
+        </div>
+        <span class="badge" [class.active]="filtersActiveInStorage()">
+          {{ filtersActiveInStorage() ? 'Ativo no Storage' : 'Sem registro / Expirado' }}
+        </span>
+      </div>
+
+      <div class="info-group">
+        <label for="filter-query">Termo de busca:</label>
+        <input
+          id="filter-query"
+          type="text"
+          [ngModel]="filters.query"
+          (ngModelChange)="updateFilters({ query: $event })"
+          placeholder="Ex.: angular signals"
+        />
+      </div>
+
+      <div class="info-group">
+        <label for="filter-category">Categoria:</label>
+        <select
+          id="filter-category"
+          [ngModel]="filters.category"
+          (ngModelChange)="updateFilters({ category: $event })"
+        >
+          <option value="all">Todas</option>
+          <option value="books">Livros</option>
+          <option value="courses">Cursos</option>
+          <option value="tools">Ferramentas</option>
+        </select>
+      </div>
+
+      <p class="status-banner">{{ ttlStatusMessage() }}</p>
+
+      <div class="card-footer">
+        <button
+          type="button"
+          class="btn-action"
+          (click)="updateFilters({ onlyActive: !filters.onlyActive })"
+        >
+          Somente ativos: {{ filters.onlyActive ? 'Sim' : 'Não' }}
+        </button>
+        <button type="button" class="btn-action" (click)="checkTtlStatus()">
+          Verificar Expiração (hasCustomKey)
+        </button>
+        <button type="button" class="btn-reset" (click)="clearFilters()">clearStore()</button>
+      </div>
+    </div>
+
+    <app-json-section
+      title="Payload bruto no localStorage (envelope __rssTtl + expiresAt)"
+      [data]="rawTtlStoragePayload()"
+    />
+  }
+
+  <!-- ABA 4: Memória + Estado Primitivo + initialEmit: false + emit: false -->
+  @if (activeTab() === 'memory') {
+    <div class="card-preview light">
+      <div class="card-header">
+        <div>
+          <h3>Contador Volátil em Memória</h3>
+          <small class="subtitle">
+            <code>storage: 'memory'</code> • <code>initialEmit: false</code> • Estado primitivo
+            (<code>number</code>)
+          </small>
+        </div>
+        <span class="badge" [class.active]="counterStore.isEven()">
+          {{ counterStore.isEven() ? 'Par' : 'Ímpar' }}
+        </span>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-box">
+          <span>Valor atual (<code>state()</code>)</span>
+          <strong>{{ counterStore.state() }}</strong>
+        </div>
+        <div class="metric-box">
+          <span>Emissões recebidas em <code>state$</code></span>
+          <strong>{{ counterEmissionsLog().length }}</strong>
+        </div>
+      </div>
+
+      <p class="hint">
+        Como <code>initialEmit: false</code>, o stream <code>state$</code> começa sem emitir, mesmo
+        com <code>state()</code> já hidratado em <code>0</code>. O botão silencioso usa
+        <code>&#123; emit: false &#125;</code>: atualiza o Signal sem disparar <code>state$</code>.
+      </p>
+
+      @if (primitiveGuardMessage(); as guardMsg) {
+        <p class="error-banner">{{ guardMsg }}</p>
+      }
+
+      <div class="card-footer">
+        <button type="button" class="btn-action" (click)="counterStore.increment(false)">
+          +1 (emit: true)
+        </button>
+        <button type="button" class="btn-action" (click)="counterStore.increment(true)">
+          +1 Silencioso (emit: false)
+        </button>
+        <button type="button" class="btn-action" (click)="counterStore.decrement()">-1</button>
+        <button type="button" class="btn-action" (click)="testPrimitivePartialGuard()">
+          Testar updatePartialState()
+        </button>
+        <button type="button" class="btn-reset" (click)="counterStore.resetState(); clearCounterLog()">
+          Resetar
+        </button>
+      </div>
+    </div>
+
+    <app-json-section
+      title="Histórico de emissões de state$ (storage: 'memory')"
+      [data]="{ valorAtual: counterStore.state(), emissoesRxJs: counterEmissionsLog() }"
+    />
+  }
+
+  <!-- Exemplos de código correspondentes à aba ativa -->
+  @let codeExample = currentCodeExample();
+  <section class="code-examples-section">
+    <h3>Código deste exemplo</h3>
+    <app-code-snippet [title]="codeExample.storeTitle" [code]="codeExample.storeCode" />
+    <app-code-snippet
+      [title]="codeExample.usageTitle"
+      [code]="codeExample.usageCode"
+      [language]="codeExample.usageLanguage"
+    />
+  </section>
+</div>

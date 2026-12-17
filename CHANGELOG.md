@@ -4,6 +4,41 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 2026-12-16
+### Adicionado
+- Suporte nativo a **Angular Signals** (`state: Signal<DeepReadonly<T>>` e `select(selector): Signal<R>` 100% lazy para campos de classe ES2022) e seletor RxJS `select$(selector, comparator?)` com `distinctUntilChanged`.
+- Tipo `DeepReadonly<T>` alinhado ao congelamento recursivo interno (`Object.freeze`).
+- Configuração global via DI com `RSS_STATE_STORE_CONFIG` e `provideStateStoreConfig(...)` (com sobrescrita por store e fallback seguro fora de contexto DI).
+- Atualização funcional `update((current) => next)` e opções `{ emit, persist }` em `StateUpdateOptions`.
+- Arquitetura plugável com `StorageAdapter`, `MemoryStorageAdapter` e `WebStorageAdapter.createSafe()` (100% seguro para SSR / `@angular/ssr` e navegadores com storage bloqueado).
+- Expiração automática por TTL com padrão de 7 dias (`DEFAULT_STATE_STORE_TTL_MS`, desabilitável com `ttlMs: null` ou configurável globalmente em `provideStateStoreConfig`), sincronização entre abas (`syncTabs`), mesclagem automática de novos campos com `initialState()` e callback de erros (`onError`).
+- Limpeza segura por escopo: `clearStore()`, `clearPrefix()`, `removeCustomKey()` e `StorageService.hasItem()`.
+- Implementação de `OnDestroy` para remoção de listener de eventos `storage` e conclusão segura do `Subject`.
+- Configuração estrita de ESLint (`eslint.config.mjs`), licença MIT (`LICENSE`) incluída no pacote publicado e workflow de CI (`.github/workflows/ci.yml`) com lint, cobertura mínima e build.
+
+### Alterado
+- `OptionStateStore` simplificada para 5 opções diretas (`storage`, `initialEmit`, `ttlMs`, `syncTabs`, `onError`) sem genérico `<T>`.
+- `state$` agora retorna `Observable<DeepReadonly<T>>` (sem `undefined` indevido) e `getState()` retorna `DeepReadonly<T>`.
+- `peerDependencies` enxutas: `@angular/core` `>=17.0.0 <23.0.0` e `rxjs` `^7.5.0` (removida dependência não utilizada `@angular/common`).
+- JSDocs públicos padronizados em inglês no bundle `.d.ts` e remoção de `StateCloneUtil` interno da API pública.
+- `vitest.config.ts` movido para `projects/rss-state-store/vitest.config.ts` e atualização para Vitest 4 (`^4.0.8`), restaurando `ng test` para todo o workspace.
+- Workflows `.github/workflows/ci.yml` e `.github/workflows/publish-lib.yml` em Node 22 executando lint, cobertura, `ng test`, `npm pack --dry-run` e builds.
+- Documentação corrigida para refletir o nome real do pacote npm (`@rssbr/state-store`) e todos os novos recursos.
+
+### Removido (Breaking Changes)
+- Opção legada `useLocalStorage` em `OptionStateStore` e parâmetro booleano em `StorageService` (substituídos por `storage: 'local' | 'session' | 'memory' | StorageAdapter`).
+- Método destrutivo global `clearAllStorages()` em `StateStoreService` e `StorageService` (substituído por `clearStore()`, `clearPrefix()` e `StorageService.clear()`).
+
+### Corrigido
+- Isolamento estrito de prefixo (`${prefix}:`) em `StorageService.getKeys()` e `clear()`, evitando colisão entre prefixos parecidos (ex.: `app` vs `app-admin`).
+- Correspondência exata em `hasCustomKey()` (eliminando falsos positivos por `.includes()`).
+- Preservação de valores *falsy* válidos (`0`, `false`, `""`) na leitura do storage e hidratação.
+- `hasCustomKey()` agora respeita `ttlMs`, expurgando chaves expiradas e retornando `false`.
+- `clearPrefix()` sincroniza o estado em memória para `initialState()`.
+- `handleCrossTabStorageEvent()` valida `event.storageArea === window.localStorage` para ignorar eventos do `sessionStorage`.
+- Validações de entrada no construtor (`prefixKey`, `key`, `ttlMs > 0`) e erro explícito (`TypeError`) ao chamar `updatePartialState()` em estados não-objeto.
+- Inicialização preguiçosa segura que evita `undefined` com `initialEmit: false` e com campos de subclasse ES2022 usados em `initialState()`.
+
 ## [1.2.0] - 2026-03-27
 ### Adicionado
 - Compatibilidade com Angular 13+ através de `peerDependencies` atualizadas.

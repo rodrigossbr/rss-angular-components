@@ -29,13 +29,15 @@
     "ng": "ng",
     "start": "ng serve --open",
     "build": "ng build",
+    "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-components/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "build:lib:rss-state-store": "ng build rss-state-store",
+    "lint:lib:rss-state-store": "eslint \"projects/rss-state-store/src/**/*.ts\"",
     "publish:lib:rss-state-store": "npm run update-readme:lib:rss-state-store && npm run build:lib:rss-state-store && cd dist/rss-state-store && npm publish --access public --provenance --registry=https://registry.npmjs.org/",
-    "test:lib:rss-state-store": "vitest run",
-    "test:lib:watch:rss-state-store": "vitest",
-    "test:coverage:rss-state-store": "vitest run --coverage",
+    "test:lib:rss-state-store": "vitest run --config projects/rss-state-store/vitest.config.ts",
+    "test:lib:watch:rss-state-store": "vitest --config projects/rss-state-store/vitest.config.ts",
+    "test:coverage:rss-state-store": "vitest run --config projects/rss-state-store/vitest.config.ts --coverage",
     "test:coverage:open:rss-state-store": "open-cli coverage/index.html",
     "update-readme:lib:rss-state-store": "node scripts/update-readme-version.js"
   },
@@ -50,10 +52,6 @@
         }
       }
     ]
-  },
-  "overrides": {
-    "vitest": "^1.6.0",
-    "zone.js": "~0.15.0"
   },
   "private": true,
   "packageManager": "npm@11.6.1",
@@ -71,13 +69,16 @@
     "@angular/build": "^21.1.2",
     "@angular/cli": "^21.1.2",
     "@angular/compiler-cli": "^21.1.0",
-    "@angular/platform-browser-dynamic": "^21.1.0",
-    "@vitest/coverage-v8": "^1.6.0",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^4.0.8",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^10.17.0",
     "jsdom": "^27.1.0",
     "ng-packagr": "^21.2.0",
     "open-cli": "^8.0.0",
     "typescript": "~5.9.2",
-    "vitest": "^1.6.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.0.8",
     "zone.js": "~0.15.0"
   }
 }

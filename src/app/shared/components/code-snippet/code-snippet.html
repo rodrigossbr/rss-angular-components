@@ -1,0 +1,12 @@
+<section class="code-card">
+  <header class="code-head">
+    <div class="code-meta">
+      <h4>{{ title() }}</h4>
+      <span class="lang-badge">{{ language() }}</span>
+    </div>
+    <button type="button" class="copy-btn" (click)="copyCode()">
+      {{ copied() ? 'Copiado!' : 'Copiar' }}
+    </button>
+  </header>
+  <pre><code>{{ code() }}</code></pre>
+</section>

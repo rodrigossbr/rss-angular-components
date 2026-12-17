@@ -1,6 +1,6 @@
 {
   "name": "@rssbr/state-store",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/main/projects/rss-state-store#readme",
@@ -12,21 +12,24 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
   },
-  "description": "Uma biblioteca leve e reativa para gerenciamento de estado em aplicações Angular.",
+  "description": "Lightweight, SSR-safe reactive state management library for Angular (Signals + RxJS) with automatic persistence, TTL, and cross-tab sync.",
   "keywords": [
     "angular",
+    "signals",
     "state-management",
     "rxjs",
     "store",
     "reactive",
+    "ssr",
+    "zoneless",
+    "persistence",
+    "localstorage",
+    "sessionstorage",
     "rssbr",
-    "frontend",
-    "typescript",
-    "observable-store"
+    "typescript"
   ],
   "peerDependencies": {
-    "@angular/common": ">=13.0.0 <22.0.0",
-    "@angular/core": ">=13.0.0 <22.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0",
     "rxjs": "^7.5.0"
   },
   "dependencies": {

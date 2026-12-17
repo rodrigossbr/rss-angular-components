@@ -1,32 +1,49 @@
-# @rss-state-store 🚀
+# @rssbr/state-store 🚀
 
-![npm version](https://img.shields.io/badge/version-1.2.1-blue)
+![npm version](https://img.shields.io/badge/version-2.0.0-blue)
+[![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
+![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-Uma biblioteca leve e reativa para gerenciamento de estado no Angular 13+, focada em persistência automática e simplicidade.
+> **Read in English:** [README.md](./README.md)
 
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+Biblioteca leve, **segura para SSR** e sem boilerplate para gerenciamento de estado reativo em **Angular 17+** (pronta para Zoneless e Signals), combinando **Angular Signals + RxJS** com persistência automática, expiração (TTL), imutabilidade profunda e sincronização entre abas.
 
-## 📋 Características
+---
 
-- **Reatividade com RxJS:** Baseada em `ReplaySubject` para garantir que novos inscritos recebam o último estado.
-- **Persistência Automática:** Suporte nativo para `localStorage` e `sessionStorage`.
-- **Prefixação de Chaves:** Evita colisão de dados entre diferentes aplicações ou módulos.
-- **Totalmente Tipada:** Desenvolvida em TypeScript para máxima segurança em tempo de compilação.
-- **Testada com Vitest:** Alta performance e confiabilidade nos testes unitários.
+## ✨ Características
 
-## ⚙️ Instalação (Uso Local)
+- **Signals + RxJS de primeira classe:** Signal reativo `state()`, seletores computados `select()` (100% lazy), Observable `state$` e `select$()` com `distinctUntilChanged`.
+- **Segura para SSR e Modo Privado:** Fallback automático para `MemoryStorageAdapter` quando `window` ou Web Storage não estão acessíveis (`@angular/ssr`, `SecurityError`, iframes restritos).
+- **Storage Plugável (`StorageAdapter`):** Suporte nativo a `'session'`, `'local'`, `'memory'` ou adaptadores customizados (criptografia, cookies, mocks).
+- **Persistência Inteligente com TTL Padrão de 7 Dias:** Preenche automaticamente novos campos a partir de `initialState()` e expira dados antigos após 7 dias por padrão (`DEFAULT_STATE_STORE_TTL_MS`), ou use `ttlMs: null` para persistência permanente em JSON puro.
+- **Sincronização entre Abas (`syncTabs`):** Atualiza automaticamente o estado em todas as abas abertas quando o `localStorage` muda.
+- **Imutabilidade por Padrão (`DeepReadonly<T>`):** Clone profundo + `Object.freeze` recursivo evita mutações acidentais em tempo de compilação e execução.
+- **Configuração Global via DI (`provideStateStoreConfig`):** Defina padrões globais (`storage`, `initialEmit`, `syncTabs`, `onError`) uma única vez no `app.config.ts` e sobrescreva por store.
+- **Isolamento Estrito de Prefixo e Limpeza Segura:** Correspondência exata em `hasCustomKey`, além de `clearStore()` e `clearPrefix()`.
 
-No seu projeto principal, importe através do path mapeado no `tsconfig.json`:
+---
 
-```typescript
-import { StateStoreService } from 'rss-state-store';
+## 📦 Instalação
+
+```bash
+npm install @rssbr/state-store
 ```
 
-## 🚀 Como usar
+### Matriz de Compatibilidade Angular
 
-### 1. Defina o seu Modelo de Estado
-Crie uma interface que represente os dados que você deseja armazenar.
+| `@rssbr/state-store` | Versão do Angular | Branch | Comando de Instalação | Status |
+| :--- | :---: | :---: | :--- | :--- |
+| **`2.x`** (`latest`) | `>= 17.0.0 < 23.0.0` | `main` | `npm install @rssbr/state-store` | Ativa (Signals + RxJS, SSR-safe) |
+| **`1.x`** (`v1-lts`) | `13.x – 21.x` | `v1.x` | `npm install @rssbr/state-store@^1.2.1` | Manutenção / Legado (RxJS) |
+
+---
+
+## 🚀 Como Usar
+
+### 1. Defina o Modelo de Estado
 
 ```typescript
 export interface UserSettings {
@@ -37,59 +54,156 @@ export interface UserSettings {
 ```
 
 ### 2. Crie a sua Store
-Estenda a classe StateStoreService e implemente o método initialState().
+
+Estenda `StateStoreService<T>` e implemente `initialState()`:
 
 ```typescript
 import { Injectable } from '@angular/core';
-import { StateStoreService } from 'rss-state-store';
+import { StateStoreService } from '@rssbr/state-store';
 
 @Injectable({ providedIn: 'root' })
 export class UserSettingsStore extends StateStoreService<UserSettings> {
-  constructor() {
-    super('rss-app', 'user-settings', { useLocalStorage: true });
+  // Seletor Signal computado, memoizado e lazy
+  public readonly theme = this.select((state) => state.theme);
+
+  public constructor() {
+    super('my-app', 'user-settings', {
+      storage: 'local',
+      syncTabs: true,
+    });
   }
 
   public override initialState(): UserSettings {
     return {
       theme: 'light',
       username: 'Visitante',
-      notificationsEnabled: true
+      notificationsEnabled: true,
     };
   }
 
-  // Métodos customizados para sua regra de negócio
   public toggleTheme(): void {
-    const newTheme = this.getState().theme === 'light' ? 'dark' : 'light';
-    this.updatePartialState({ theme: newTheme });
+    this.update((current) => ({
+      ...current,
+      theme: current.theme === 'light' ? 'dark' : 'light',
+    }));
   }
 }
 ```
 
-### 3. Utilize no Componente
-Use o novo Control Flow do Angular (@if) e o pipe async.
+### 3. Consuma no Componente (Signals ou RxJS)
+
+**Com Angular Signals (recomendado):**
+
+```html
+@let settings = settingsStore.state();
+
+<div [class.dark]="settingsStore.theme() === 'dark'">
+  <h1>Olá, {{ settings.username }}!</h1>
+  <button (click)="settingsStore.toggleTheme()">Trocar Tema</button>
+</div>
+```
+
+**Ou com RxJS (`state$` / `select$`):**
 
 ```html
 @if (settingsStore.state$ | async; as settings) {
-  <div [class.dark]="settings.theme === 'dark'">
-    <h1>Olá, {{ settings.username }}!</h1>
-    <button (click)="settingsStore.toggleTheme()">Trocar Tema</button>
-  </div>
+  <h1>Olá, {{ settings.username }}!</h1>
 }
 ```
 
-## 🛠️ API Principal
+---
 
-### `StateStoreService<T>`
+## ⚙️ Opções de Configuração (`OptionStateStore`)
 
-| Método | Descrição |
-| :--- | :--- |
-| `state$` | Observable que emite o estado atual reativamente. |
-| `getState()` | Retorna o snapshot síncrono do estado atual. |
-| `updateState(newState)` | Substitui o estado completo. |
-| `updatePartialState(partial)` | Mescla o estado atual com as novas propriedades (Merge). |
-| `resetState()` | Volta a store para o valor definido em `initialState`. |
-| `setCustomKey(key)` | Altera a chave de persistência dinamicamente (ex: ID do usuário). |
+| Opção | Tipo | Padrão | Descrição |
+| :--- | :--- | :---: | :--- |
+| `storage` | `'session' \| 'local' \| 'memory' \| StorageAdapter` | `'session'` | Mecanismo de persistência ou `StorageAdapter` customizado. |
+| `initialEmit` | `boolean` | `true` | Emite o estado inicial imediatamente no `state$` (`state()` e `getState()` sempre permanecem hidratados). |
+| `ttlMs` | `number \| null` | `604800000` *(7 dias)* | Tempo de vida em milissegundos antes de expirar (`DEFAULT_STATE_STORE_TTL_MS`), ou `null` para nunca expirar. |
+| `syncTabs` | `boolean` | `false` | Sincroniza o estado entre abas via eventos `storage` da `window` (`storage: 'local'`). |
+| `onError` | `(error: unknown, context: StorageErrorContext) => void` | `console.error` | Callback customizado para erros (ex.: Sentry/telemetria). |
 
+---
+
+## 🛠️ Referência da API (`StateStoreService<T>`)
+
+| Membro | Retorno | Descrição |
+| :--- | :--- | :--- |
+| `state` | `Signal<DeepReadonly<T>>` | Signal somente leitura com o estado atual profundamente imutável. |
+| `state$` | `Observable<DeepReadonly<T>>` | Observable reativo que emite atualizações do estado. |
+| `getState()` | `DeepReadonly<T>` | Snapshot síncrono profundamente imutável do estado atual. |
+| `select(selector)` | `Signal<R>` | Signal derivado e memoizado via `computed`. |
+| `select$(selector, comparator?)` | `Observable<R>` | Observable derivado com `distinctUntilChanged`. |
+| `updateState(newState, options?)` | `void` | Substitui o estado completo (`{ emit?: boolean; persist?: boolean }`). |
+| `updatePartialState(partial, options?)` | `void` | Mescla propriedades parciais em um estado de objeto plano. |
+| `update(updater, options?)` | `void` | Atualização funcional `(current) => next`. |
+| `resetState(options?)` | `void` | Redefine o estado para `initialState()` e persiste. |
+| `clearStore(options?)` | `void` | Remove apenas a chave desta store do storage e restaura `initialState()`. |
+| `clearPrefix(options?)` | `void` | Remove todas as chaves do `prefixKey` da aplicação e restaura `initialState()`. |
+| `setCustomKey(key)` | `void` | Altera a chave de contexto (ex.: ID de usuário) e recarrega do storage. |
+| `getCustomKey()` | `string` | Retorna a chave customizada ativa. |
+| `hasCustomKey(key)` | `boolean` | Verifica com correspondência exata se há estado não expirado salvo para a chave. |
+| `removeCustomKey(key)` | `void` | Remove os dados salvos da chave customizada (e reseta se for a ativa). |
+
+---
+
+## 🧩 Exemplos Avançados
+
+### Configuração Global via DI (`app.config.ts`)
+
+```typescript
+import { ApplicationConfig } from '@angular/core';
+import { provideStateStoreConfig } from '@rssbr/state-store';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideStateStoreConfig({
+      storage: 'local',
+      syncTabs: true,
+      onError: (error, context) => console.warn('[StateStore]', context, error),
+    }),
+  ],
+};
+```
+
+### Chaves Dinâmicas por Contexto (`customKey`)
+
+Segmente o estado por usuário, tenant ou ID de registro com chaves no formato `rss-app:1:user-settings`, `rss-app:2:user-settings`, `rss-app:3:user-settings`:
+
+```typescript
+// Persiste em "rss-app:1:user-settings"
+settingsStore.setCustomKey('1');
+settingsStore.updatePartialState({ theme: 'dark', username: 'Alice' });
+
+// Troca o contexto para "rss-app:2:user-settings" (estado isolado)
+settingsStore.setCustomKey('2');
+settingsStore.updatePartialState({ theme: 'light', username: 'Bob' });
+
+// Verificação exata (não gera falso positivo com "10" ou "12")
+settingsStore.hasCustomKey('1'); // true
+settingsStore.hasCustomKey('3'); // false
+
+// Remove apenas "rss-app:1:user-settings"
+settingsStore.removeCustomKey('1');
+```
+
+### TTL Customizado ou Persistência Permanente
+
+```typescript
+// Expiração customizada de 30 minutos
+super('my-app', 'search-filters', {
+  storage: 'local',
+  ttlMs: 1000 * 60 * 30,
+});
+
+// Persistência permanente (nunca expira, grava JSON puro)
+super('my-app', 'user-preferences', {
+  storage: 'local',
+  ttlMs: null,
+});
+```
+
+---
 
 <div align="center">
   <hr>

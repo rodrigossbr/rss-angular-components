@@ -1,56 +1,66 @@
 # Guia de Contribuição e Release
 
-Este documento descreve o processo para publicar uma nova versão da biblioteca `@rssbr/state-store`.
-
-## Processo de Release
-
-O processo é semi-automatizado. A sua única responsabilidade manual é atualizar o número da versão no `package.json` e criar a tag no Git. O resto é feito pela automação do GitHub Actions.
+Este documento descreve o fluxo de qualidade e publicação da biblioteca `@rssbr/state-store`.
 
 ---
 
-### Passo 1: Atualizar a Versão no `package.json`
+## Estratégia de Branches
 
-Antes de tudo, decida qual será a nova versão seguindo o versionamento semântico (SemVer):
+| Branch | Linha | Dist-tag npm | Angular suportado |
+| :--- | :--- | :---: | :--- |
+| **`main`** | `2.x` (ativa) | `latest` | `>= 17.0.0 < 23.0.0` (Signals + RxJS) |
+| **`v1.x`** | `1.x` (manutenção) | `v1-lts` | `13.x – 21.x` (RxJS) |
 
-*   **MAJOR** (`1.x.x` -> `2.0.0`): Para mudanças que quebram a compatibilidade (breaking changes).
-*   **MINOR** (`x.1.x` -> `x.2.0`): Para novas funcionalidades que não quebram a compatibilidade.
-*   **PATCH** (`x.x.1` -> `x.x.2`): Para correções de bugs que não quebram a compatibilidade.
+---
 
-1.  Abra o arquivo: `projects/rss-state-store/package.json`.
-2.  Altere a propriedade `version` para o novo número. Ex: `"version": "1.1.0"` -> `"version": "1.2.0"`.
-3.  Salve o arquivo.
+## Verificação Local Obrigatória
 
-### Passo 2: Criar o Commit e a Tag no Git
+Antes de abrir PR ou gerar uma release, execute:
 
-1.  Adicione o `package.json` modificado e crie um commit:
-    ```bash
-    git add projects/rss-state-store/package.json
-    git commit -m "release: v1.2.0" 
-    # (Use a nova versão na mensagem do commit)
-    ```
+```bash
+npm run lint:lib:rss-state-store
+npm run test:coverage:rss-state-store
+npx ng test --watch=false
+npm run build:lib:rss-state-store
+npm run build
+```
 
-2.  Crie uma tag Git que **corresponda exatamente** à nova versão, prefixada com `v`:
-    ```bash
-    git tag v1.2.0
-    ```
+---
 
-### Passo 3: Enviar para o GitHub
+## Processo de Release
 
-1.  Envie o commit e a tag para o repositório remoto:
-    ```bash
-    git push
-    git push origin v1.2.0
-    ```
+O processo é automatizado via GitHub Actions ([`.github/workflows/publish-lib.yml`](./.github/workflows/publish-lib.yml)).
 
-### O que Acontece a Seguir (A Magia do CI/CD)
+### Passo 1: Atualizar Versão e Changelog
 
-Ao enviar a nova tag para o GitHub, o workflow `publish-lib.yml` será acionado automaticamente e fará o seguinte:
+1. Atualize `"version"` em `projects/rss-state-store/package.json` seguindo [SemVer](https://semver.org/lang/pt-BR/):
+   - **MAJOR** (`1.x.x` → `2.0.0`): breaking changes.
+   - **MINOR** (`2.0.x` → `2.1.0`): novas funcionalidades retrocompatíveis.
+   - **PATCH** (`2.0.0` → `2.0.1` ou `1.2.1` → `1.2.2` na branch `v1.x`): correções de bugs.
+2. Documente as mudanças no [`CHANGELOG.md`](./CHANGELOG.md).
+3. *(Opcional)* Atualize os badges de versão localmente com `npm run update-readme:lib:rss-state-store`.
 
-1.  **Instala as dependências.**
-2.  **Executa o script `publish:lib:rss-state-store`**, que por sua vez:
-    *   Executa o script `update-readme:lib:rss-state-store` para atualizar a versão em todos os 4 arquivos `README.md`.
-    *   Compila a biblioteca em modo de produção.
-    *   Publica o pacote na NPM.
-3.  **Cria um novo commit** com a mensagem `docs: Update README versions [skip ci]` contendo os `README.md` atualizados e o envia de volta para o seu repositório.
+### Passo 2: Commit, Tag e Push
 
-Pronto! A nova versão estará publicada e a documentação, atualizada.
+A tag Git **deve corresponder exatamente** à versão em `projects/rss-state-store/package.json` prefixada com `v` (o workflow valida e aborta em caso de divergência):
+
+```bash
+git add .
+git commit -m "release: v2.0.0"
+git tag v2.0.0
+git push origin main
+git push origin v2.0.0
+```
+
+> Para patches de manutenção da linha `1.x`, faça o mesmo fluxo na branch `v1.x` (ex.: `v1.2.2`). O workflow detecta automaticamente versões `1.*`, publica com `--tag v1-lts` (sem sobrescrever `latest`) e envia eventuais atualizações de README para `v1.x`.
+
+### O que o CI/CD faz automaticamente
+
+Ao receber a tag `v*`, o workflow `publish-lib.yml`:
+1. Valida correspondência entre a tag Git e `package.json` e define o canal (`latest`/`main` ou `v1-lts`/`v1.x`).
+2. Instala dependências com `npm ci` (Node 22).
+3. Executa o ESLint estrito (`lint:lib:rss-state-store`).
+4. Executa os testes unitários exigindo os thresholds de cobertura (`test:coverage:rss-state-store`).
+5. Atualiza as versões nos READMEs e compila o pacote APF (`build:lib:rss-state-store`).
+6. Publica no npm com `--provenance` na dist-tag correta.
+7. Faz commit/push dos READMEs apenas se houver alterações pendentes.

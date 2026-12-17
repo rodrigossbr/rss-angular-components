@@ -20,22 +20,61 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Validate version, release channel, and target branch
+        id: release
+        run: |
+          VERSION=$(node -p "require('./projects/rss-state-store/package.json').version")
+
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            EXPECTED_TAG="v${VERSION}"
+            if [[ "${{ github.ref_name }}" != "$EXPECTED_TAG" ]]; then
+              echo "::error::Git tag '${{ github.ref_name }}' does not match package.json version '${VERSION}' (expected '${EXPECTED_TAG}')."
+              exit 1
+            fi
+          fi
+
+          if [[ "$VERSION" == 1.* ]]; then
+            echo "npm_tag=v1-lts" >> "$GITHUB_OUTPUT"
+            echo "target_branch=v1.x" >> "$GITHUB_OUTPUT"
+          else
+            echo "npm_tag=latest" >> "$GITHUB_OUTPUT"
+            echo "target_branch=main" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Validated version $VERSION"
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build and Publish Library
-        run: npm run publish:lib:rss-state-store
+      - name: Lint library
+        run: npm run lint:lib:rss-state-store
+
+      - name: Run tests and enforce coverage thresholds
+        run: npm run test:coverage:rss-state-store
+
+      - name: Update READMEs and Build Library
+        run: |
+          npm run update-readme:lib:rss-state-store
+          npm run build:lib:rss-state-store
+
+      - name: Publish to npm
+        run: |
+          cd dist/rss-state-store
+          npm publish --access public --provenance --tag "${{ steps.release.outputs.npm_tag }}" --registry=https://registry.npmjs.org/
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Commit and Push README changes
+      - name: Commit and Push README changes (if any)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "docs: Update README versions [skip ci]" || echo "No changes to commit"
-          # Forçamos o push para o branch 'main' em vez da tag
-          git push origin HEAD:main
+          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git commit -m "docs: Update README versions [skip ci]"
+            git push origin "HEAD:${{ steps.release.outputs.target_branch }}"
+          else
+            echo "README versions are already up to date. Skipping commit/push."
+          fi

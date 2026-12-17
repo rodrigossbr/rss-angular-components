@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint @rssbr/state-store
+        run: npm run lint:lib:rss-state-store
+
+      - name: Run library tests and enforce coverage thresholds
+        run: npm run test:coverage:rss-state-store
+
+      - name: Run Angular workspace tests (demo + library)
+        run: npx ng test --watch=false
+
+      - name: Build library
+        run: npm run build:lib:rss-state-store
+
+      - name: Verify npm package tarball
+        run: cd dist/rss-state-store && npm pack --dry-run
+
+      - name: Build demo application
+        run: npm run build

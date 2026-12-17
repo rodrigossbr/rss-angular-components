@@ -1,16 +1,14 @@
-import {Component, Input} from '@angular/core';
-import {JsonPipe} from "@angular/common";
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-json-section',
-    imports: [
-        JsonPipe
-    ],
+  imports: [JsonPipe],
   templateUrl: './json-section.html',
   styleUrl: './json-section.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JsonSection {
-
-  @Input() public title: string = 'Dados:';
-  @Input() public data: object = {};
+  public readonly title = input('Dados:');
+  public readonly data = input<unknown>({});
 }

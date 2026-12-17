@@ -5,12 +5,13 @@ Este é um workspace monorepo desenvolvido em **Angular 21**, projetado como um 
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![SCSS](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
 
 ## 📚 Bibliotecas Disponíveis
 
 | Biblioteca | Versão  | NPM | Descrição |
 | :--- |:--------| :--- | :--- |
-| **`rss-state-store`** | `1.2.1` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo com persistência automática, compatível com Angular 13+. |
+| **`rss-state-store`** | `2.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
@@ -48,12 +49,21 @@ Utilize os comandos abaixo para gerenciar o workspace através do terminal:
 
 ## 🧪 Qualidade e Testes
 
-A qualidade do código é garantida através do Vitest, que é o padrão de testes deste workspace.
+A qualidade do código é garantida com ESLint estrito (`typescript-eslint` + `angular-eslint`) e Vitest com cobertura V8 e thresholds mínimos:
 
-  ```bash
-  # Executar todos os testes do projeto
-  npm test 
-  ```
+```bash
+# Executar ESLint estrito na biblioteca
+npm run lint:lib:rss-state-store
+
+# Executar testes da biblioteca com relatório de cobertura
+npm run test:coverage:rss-state-store
+
+# Executar todos os testes do workspace (app demo + biblioteca)
+npx ng test --watch=false
+
+# Compilar o pacote da biblioteca (APF)
+npm run build:lib:rss-state-store
+```
 
 <div align="center">
   <hr>

@@ -1,112 +1,138 @@
+import { MemoryStorageAdapter } from '../../adapters/memory-storage/memory-storage.adapter';
+import { WebStorageAdapter } from '../../adapters/web-storage/web-storage.adapter';
+import { StorageAdapter } from '../../models/storage-adapter.model';
+import {
+  StorageErrorContext,
+  StorageErrorHandler,
+  StorageServiceOptions,
+} from '../../models/storage-service-options.model';
+import { StorageType } from '../../models/storage-type.model';
+
+const DEFAULT_ERROR_HANDLER: StorageErrorHandler = (
+  error: unknown,
+  context: StorageErrorContext,
+): void => {
+  console.error(`[rss-state-store] Storage ${context} error:`, error);
+};
+
 /**
- * @class StorageService
- * @description Serviço utilitário para manipulação de Storage (Local e Session) do navegador.
- * Fornece uma camada de abstração com suporte a prefixos para evitar colisão de chaves.
+ * Prefixed, SSR-safe JSON storage wrapper supporting pluggable `StorageAdapter`s
+ * and configurable error handling.
  */
 export class StorageService {
-  /** @private Armazena a instância do storage selecionado (localStorage ou sessionStorage). */
-  private readonly storage: Storage;
-
-  /** @private Prefixo aplicado a todas as chaves gerenciadas por esta instância. */
+  private readonly adapter: StorageAdapter;
   private readonly prefix: string;
+  private readonly onError: StorageErrorHandler;
 
   /**
-   * @constructor
-   * @param {string} prefix O prefixo a ser utilizado em todas as chaves (ex: 'app-nome').
-   * @param {boolean} useLocalStorage Define se deve usar localStorage (true) ou sessionStorage (false). Padrão: false.
+   * @param prefix Non-empty namespace prefix prepended to every managed key (e.g., `'my-app'`).
+   * @param storage Storage backend (`'session' | 'local' | 'memory'`) or a custom `StorageAdapter`.
+   * @param options Optional error handler override.
    */
-  public constructor(prefix: string, useLocalStorage: boolean = false) {
+  public constructor(
+    prefix: string,
+    storage: StorageType | StorageAdapter = 'session',
+    options?: StorageServiceOptions,
+  ) {
+    if (!prefix.trim()) {
+      throw new Error('[rss-state-store] Storage prefix must be a non-empty string.');
+    }
     this.prefix = prefix;
-    this.storage = useLocalStorage ? localStorage : sessionStorage;
+    this.adapter = StorageService.resolveAdapter(storage);
+    this.onError = options?.onError ?? DEFAULT_ERROR_HANDLER;
   }
 
   /**
-   * @method setItem
-   * @description Armazena um item no storage. O valor é automaticamente convertido para JSON.
-   * @template T O tipo do valor a ser armazenado.
-   * @param {string} key A chave identificadora do item.
-   * @param {T} value O valor a ser armazenado (objeto, array, string, etc).
+   * Resolves the full namespaced storage key (`prefix:key`).
    */
-  public setItem<T>(key: string, value: T): void {
+  public getFullKey(key: string): string {
+    return `${this.prefix}:${key}`;
+  }
+
+  /**
+   * Serializes as JSON and persists a value under the namespaced key.
+   */
+  public setItem(key: string, value: unknown): void {
     try {
-      const fullKey = this.getKey(key);
-      const stringValue = JSON.stringify(value);
-      this.storage.setItem(fullKey, stringValue);
-    } catch (e) {
-      console.error('Error saving to storage:', e);
+      const fullKey = this.getFullKey(key);
+      this.adapter.setItem(fullKey, JSON.stringify(value));
+    } catch (error) {
+      this.onError(error, 'write');
     }
   }
 
   /**
-   * @method getItem
-   * @description Recupera um item do storage e realiza o parse do JSON para o tipo original.
-   * @template T O tipo esperado do valor a ser retornado.
-   * @param {string} key A chave identificadora do item.
-   * @returns {T | null} O valor convertido para o tipo T ou null caso não exista ou ocorra um erro de parsing.
+   * Retrieves and parses a JSON value from storage.
+   * Returns `null` when the key does not exist or parsing fails.
    */
-  public getItem<T>(key: string): T | null {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
+  public getItem<T = unknown>(key: string): T | null {
     try {
-      const fullKey = this.getKey(key);
-      const value = this.storage.getItem(fullKey);
-      return value ? (JSON.parse(value) as T) : null;
-    } catch (e) {
-      console.error('Error reading from storage:', e);
+      const fullKey = this.getFullKey(key);
+      const raw = this.adapter.getItem(fullKey);
+      return raw !== null ? (JSON.parse(raw) as T) : null;
+    } catch (error) {
+      this.onError(error, 'read');
       return null;
     }
   }
 
   /**
-   * @method getKeys
-   * @description Retorna todas as chaves presentes no storage que possuem o prefixo definido nesta instância.
-   * @returns {string[]} Array de chaves (strings) filtradas pelo prefixo.
+   * Checks whether an exact entry exists for the given key.
+   */
+  public hasItem(key: string): boolean {
+    try {
+      return this.adapter.getItem(this.getFullKey(key)) !== null;
+    } catch (error) {
+      this.onError(error, 'read');
+      return false;
+    }
+  }
+
+  /**
+   * Returns all keys in the underlying storage belonging strictly to this instance's prefix (`prefix:*`).
    */
   public getKeys(): string[] {
-    return Object.keys(this.storage).filter((key) => {
-      return key.startsWith(this.prefix);
-    });
+    try {
+      const prefixWithSeparator = `${this.prefix}:`;
+      return this.adapter.keys().filter((key) => key.startsWith(prefixWithSeparator));
+    } catch (error) {
+      this.onError(error, 'read');
+      return [];
+    }
   }
 
   /**
-   * @method removeItem
-   * @description Remove um item específico do storage utilizando a chave e o prefixo.
-   * @param {string} key A chave do item a ser removido.
+   * Removes a single namespaced item from storage.
    */
   public removeItem(key: string): void {
-    const fullKey = this.getKey(key);
-    this.storage.removeItem(fullKey);
+    try {
+      this.adapter.removeItem(this.getFullKey(key));
+    } catch (error) {
+      this.onError(error, 'remove');
+    }
   }
 
   /**
-   * @method clear
-   * @description Remove todos os itens do storage que começam com o prefixo definido nesta instância.
-   * Útil para limpar o estado de um módulo específico sem afetar outros dados do domínio.
+   * Removes all items strictly matching this instance's prefix (`prefix:*`).
    */
   public clear(): void {
-    Object.keys(this.storage).forEach((key) => {
-      if (key.startsWith(this.prefix)) {
-        this.storage.removeItem(key);
+    try {
+      for (const key of this.getKeys()) {
+        this.adapter.removeItem(key);
       }
-    });
+    } catch (error) {
+      this.onError(error, 'clear');
+    }
   }
 
-  /**
-   * @method clearAllStorages
-   * @description Método destrutivo que limpa completamente o localStorage e sessionStorage do navegador.
-   * @warning Use com cautela, pois apaga dados de todos os prefixos e aplicações no mesmo domínio.
-   */
-  public clearAllStorages(): void {
-    localStorage.clear();
-    sessionStorage.clear();
-  }
-
-  /**
-   * @private
-   * @method getKey
-   * @description Gera a chave completa concatenando o prefixo e a chave fornecida.
-   * @param {string} key Chave base.
-   * @returns {string} Chave formatada como `prefixo:chave`.
-   */
-  private getKey(key: string): string {
-    return `${this.prefix}:${key}`;
+  private static resolveAdapter(storage: StorageType | StorageAdapter): StorageAdapter {
+    if (typeof storage === 'string') {
+      if (storage === 'memory') {
+        return new MemoryStorageAdapter();
+      }
+      return WebStorageAdapter.createSafe(storage);
+    }
+    return storage;
   }
 }

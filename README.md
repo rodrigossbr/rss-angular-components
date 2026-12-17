@@ -5,12 +5,13 @@ This is a monorepo workspace developed in **Angular 21**, designed as a technica
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![SCSS](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
 
 ## 📚 Available Libraries
 
 | Library | Version | NPM | Description |
 | :--- |:--------| :--- | :--- |
-| **`rss-state-store`** | `1.2.1` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Reactive state management with automatic persistence, compatible with Angular 13+. |
+| **`rss-state-store`** | `2.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Lightweight SSR-safe reactive state management (Signals + RxJS) with persistence, TTL & cross-tab sync (Angular 17+). |
 
 ## 📂 Workspace Structure
 
@@ -48,12 +49,21 @@ Use the commands below to manage the workspace through the terminal:
 
 ## 🧪 Quality and Testing
 
-Code quality is ensured through Vitest, which is the testing standard for this workspace.
+Code quality is enforced with strict ESLint (`typescript-eslint` + `angular-eslint`) and Vitest with V8 coverage thresholds:
 
-  ```bash
-  # Run all project tests
-  npm test 
-  ```
+```bash
+# Lint the library with strict TypeScript & Angular rules
+npm run lint:lib:rss-state-store
+
+# Run library tests with coverage report
+npm run test:coverage:rss-state-store
+
+# Run all workspace tests (demo app + library)
+npx ng test --watch=false
+
+# Build the library package (APF)
+npm run build:lib:rss-state-store
+```
 
 <div align="center">
   <hr>
