@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
           cache: 'npm'
 
       - name: Validate version, release channel, and target branch
@@ -60,12 +59,10 @@ jobs:
           npm run update-readme:lib:rss-state-store
           npm run build:lib:rss-state-store
 
-      - name: Publish to npm
+      - name: Publish to npm (Trusted Publishing / OIDC)
         run: |
           cd dist/rss-state-store
           npm publish --access public --provenance --tag "${{ steps.release.outputs.npm_tag }}" --registry=https://registry.npmjs.org/
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Commit and Push README changes (if any)
         run: |

@@ -62,5 +62,5 @@ Ao receber a tag `v*`, o workflow `publish-lib.yml`:
 3. Executa o ESLint estrito (`lint:lib:rss-state-store`).
 4. Executa os testes unitários exigindo os thresholds de cobertura (`test:coverage:rss-state-store`).
 5. Atualiza as versões nos READMEs e compila o pacote APF (`build:lib:rss-state-store`).
-6. Publica no npm com `--provenance` na dist-tag correta.
+6. Publica no npm via **Trusted Publishing (OIDC)** com `--provenance` na dist-tag correta (sem necessidade de `NPM_TOKEN`).
 7. Faz commit/push dos READMEs apenas se houver alterações pendentes.
