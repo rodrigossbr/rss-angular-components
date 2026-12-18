@@ -72,5 +72,8 @@ npm run build:lib:rss-state-store
   <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
   </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+  </a>
   <p>© 2026 All rights reserved.</p>
 </div>
