@@ -48,7 +48,7 @@
   @if (activeTab() === 'settings') {
     @let settings = settingsStore.state();
 
-    <div class="card-preview" [ngClass]="settingsStore.theme()">
+    <div [class]="'card-preview ' + settingsStore.theme()">
       <div class="card-header">
         <div>
           <h3>Preferências do Usuário</h3>

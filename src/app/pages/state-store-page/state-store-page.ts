@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgClass, TitleCasePipe } from '@angular/common';
+import { CurrencyPipe, TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +16,7 @@ export type DemoTab = 'settings' | 'cart' | 'ttl' | 'memory';
 
 @Component({
   selector: 'app-state-store-page',
-  imports: [TitleCasePipe, CurrencyPipe, FormsModule, NgClass, JsonSection, CodeSnippet],
+  imports: [TitleCasePipe, CurrencyPipe, FormsModule, JsonSection, CodeSnippet],
   templateUrl: './state-store-page.html',
   styleUrl: './state-store-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
