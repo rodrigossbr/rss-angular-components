@@ -41,7 +41,7 @@ jobs:
             echo "target_branch=v1.x" >> "$GITHUB_OUTPUT"
           else
             echo "npm_tag=latest" >> "$GITHUB_OUTPUT"
-            echo "target_branch=main" >> "$GITHUB_OUTPUT"
+            echo "target_branch=master" >> "$GITHUB_OUTPUT"
           fi
           echo "Validated version $VERSION"
 

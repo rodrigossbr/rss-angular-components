@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/main/projects/rss-audio/logo.png" alt="@rssbr/audio" width="220" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/master/projects/rss-audio/logo.png" alt="@rssbr/audio" width="220" />
 </div>
 
 # @rssbr/audio 🔊

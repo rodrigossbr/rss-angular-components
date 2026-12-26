@@ -62,7 +62,7 @@ jobs:
           git add README.md README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md
           if [[ -n "$(git status --porcelain)" ]]; then
             git commit -m "docs: Update @rssbr/audio README versions [skip ci]"
-            git push origin "HEAD:main"
+            git push origin "HEAD:master"
           else
             echo "README versions are already up to date. Skipping commit/push."
           fi

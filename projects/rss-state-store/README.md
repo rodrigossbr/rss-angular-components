@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/main/projects/rss-state-store/logo.png" alt="@rssbr/state-store" width="220" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/master/projects/rss-state-store/logo.png" alt="@rssbr/state-store" width="220" />
 </div>
 
 # @rssbr/state-store 🚀
@@ -40,7 +40,7 @@ npm install @rssbr/state-store
 
 | `@rssbr/state-store` | Angular Version | Branch | Install Command | Status |
 | :--- | :---: | :---: | :--- | :--- |
-| **`2.x`** (`latest`) | `>= 17.0.0 < 23.0.0` | `main` | `npm install @rssbr/state-store` | Active (Signals + RxJS, SSR-safe) |
+| **`2.x`** (`latest`) | `>= 17.0.0 < 23.0.0` | `master` | `npm install @rssbr/state-store` | Active (Signals + RxJS, SSR-safe) |
 | **`1.x`** (`v1-lts`) | `13.x – 21.x` | `v1.x` | `npm install @rssbr/state-store@^1.2.1` | Maintenance / Legacy (RxJS) |
 
 ---

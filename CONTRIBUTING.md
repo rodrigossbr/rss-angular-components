@@ -8,7 +8,7 @@ Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rs
 
 | Branch | Linha | Dist-tag npm | Angular suportado |
 | :--- | :--- | :---: | :--- |
-| **`main`** | `2.x` (ativa) | `latest` | `>= 17.0.0 < 23.0.0` (Signals + RxJS) |
+| **`master`** | `2.x` (ativa) | `latest` | `>= 17.0.0 < 23.0.0` (Signals + RxJS) |
 | **`v1.x`** | `1.x` (manutenção) | `v1-lts` | `13.x – 21.x` (RxJS) |
 
 ---
@@ -48,7 +48,7 @@ A tag Git **deve corresponder exatamente** à versão em `projects/rss-state-sto
 git add .
 git commit -m "release: v2.0.0"
 git tag v2.0.0
-git push origin main
+git push origin master
 git push origin v2.0.0
 ```
 
@@ -57,7 +57,7 @@ git push origin v2.0.0
 ### O que o CI/CD faz automaticamente
 
 Ao receber a tag `v*`, o workflow `publish-lib.yml`:
-1. Valida correspondência entre a tag Git e `package.json` e define o canal (`latest`/`main` ou `v1-lts`/`v1.x`).
+1. Valida correspondência entre a tag Git e `package.json` e define o canal (`latest`/`master` ou `v1-lts`/`v1.x`).
 2. Instala dependências com `npm ci` (Node 22).
 3. Executa o ESLint estrito (`lint:lib:rss-state-store`).
 4. Executa os testes unitários exigindo os thresholds de cobertura (`test:coverage:rss-state-store`).
@@ -90,6 +90,6 @@ Após a primeira publicação:
 git add .
 git commit -m "release(audio): audio-v1.0.1"
 git tag audio-v1.0.1
-git push origin main
+git push origin master
 git push origin audio-v1.0.1
 ```
