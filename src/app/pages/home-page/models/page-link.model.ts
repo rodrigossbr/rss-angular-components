@@ -1,5 +1,9 @@
 export interface PageLink {
-  path: string;
-  title: string;
-  description: string;
+  readonly path: string;
+  readonly title: string;
+  readonly packageName: string;
+  readonly version: string;
+  readonly icon: string;
+  readonly npmUrl: string;
+  readonly description: string;
 }

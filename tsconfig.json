@@ -14,11 +14,15 @@
     "paths": {
       "rss-state-store": [
         "./projects/rss-state-store/src/public-api.ts"
+      ],
+      "rss-audio": [
+        "./projects/rss-audio/src/public-api.ts"
       ]
     },
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "resolveJsonModule": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -39,6 +43,12 @@
     },
     {
       "path": "./projects/rss-state-store/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-audio/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-audio/tsconfig.spec.json"
     }
   ]
 }

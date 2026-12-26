@@ -11,19 +11,18 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
   },
-  "description": "Monorepo de componentes e bibliotecas Angular de alta performance, incluindo gerenciamento de estado e integração com Keycloak.",
+  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store e @rssbr/audio) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
   "keywords": [
     "angular",
     "monorepo",
-    "nx",
     "state-management",
-    "keycloak-angular",
-    "sso",
+    "audio",
+    "web-audio-api",
+    "signals",
     "typescript-library",
     "reactive-programming",
     "rssbr",
-    "design-system",
-    "infrastructure"
+    "ssr"
   ],
   "scripts": {
     "ng": "ng",
@@ -39,7 +38,15 @@
     "test:lib:watch:rss-state-store": "vitest --config projects/rss-state-store/vitest.config.ts",
     "test:coverage:rss-state-store": "vitest run --config projects/rss-state-store/vitest.config.ts --coverage",
     "test:coverage:open:rss-state-store": "open-cli coverage/index.html",
-    "update-readme:lib:rss-state-store": "node scripts/update-readme-version.js"
+    "update-readme:lib:rss-state-store": "node scripts/update-readme-version.js rss-state-store",
+    "build:lib:rss-audio": "ng build rss-audio",
+    "lint:lib:rss-audio": "eslint \"projects/rss-audio/src/**/*.ts\"",
+    "publish:lib:rss-audio": "npm run update-readme:lib:rss-audio && npm run build:lib:rss-audio && cd dist/rss-audio && npm publish --access public --provenance --registry=https://registry.npmjs.org/",
+    "test:lib:rss-audio": "vitest run --config projects/rss-audio/vitest.config.ts",
+    "test:lib:watch:rss-audio": "vitest --config projects/rss-audio/vitest.config.ts",
+    "test:coverage:rss-audio": "vitest run --config projects/rss-audio/vitest.config.ts --coverage",
+    "test:coverage:open:rss-audio": "open-cli coverage/rss-audio/index.html",
+    "update-readme:lib:rss-audio": "node scripts/update-readme-version.js rss-audio"
   },
   "prettier": {
     "printWidth": 100,

@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./logo.png" alt="@rssbr/state-store" width="220" />
+</div>
+
 # @rssbr/state-store 🚀
 
 ![npm version](https://img.shields.io/badge/version-2.0.0-blue)

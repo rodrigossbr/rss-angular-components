@@ -100,6 +100,32 @@
           }
         }
       }
+    },
+    "rss-audio": {
+      "projectType": "library",
+      "root": "projects/rss-audio",
+      "sourceRoot": "projects/rss-audio/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/rss-audio/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/rss-audio/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/rss-audio/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

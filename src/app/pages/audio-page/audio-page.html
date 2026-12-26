@@ -1,0 +1,162 @@
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img ngSrc="img/audio-icon.png" width="44" height="44" priority alt="@rssbr/audio" />
+      <div>
+        <h2>&#64;rssbr/audio — Demonstração Interativa</h2>
+        <p>
+          Serviço de áudio e sintetizador Web Audio API zero-dependency e SSR-safe para Angular, com
+          Signals, persistência de <code>isMuted</code> e <code>volume</code>, sincronização entre abas,
+          throttling por ação e presets integrados.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Controles Globais (AudioSettingsService)</h3>
+        <small class="subtitle">
+          Persistido automaticamente no <code>localStorage</code> com sincronização entre abas.
+        </small>
+      </div>
+      <span class="badge" [class.active]="!player.isMuted()">
+        {{ player.isMuted() ? 'Mudo (OFF)' : 'Som Ativo (ON)' }}
+      </span>
+    </div>
+
+    <div class="controls-grid">
+      <div class="volume-control">
+        <label for="master-volume">
+          Volume Master: <strong>{{ player.volume() | percent }}</strong>
+        </label>
+        <input
+          id="master-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          [ngModel]="player.volume()"
+          (ngModelChange)="onVolumeChange($event)"
+        />
+      </div>
+
+      <div class="control-actions">
+        <button type="button" class="btn-action" (click)="player.toggleMute()">
+          {{ player.isMuted() ? 'Ativar Som' : 'Silenciar' }}
+        </button>
+        <button type="button" class="btn-reset" (click)="settings.reset()">
+          Resetar Configurações
+        </button>
+      </div>
+    </div>
+
+    <p class="status-banner">Última ação: {{ lastPlayed() }}</p>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Soundboard de Presets (AudioPlayerService)</h3>
+        <small class="subtitle">
+          Clique nos botões para sintetizar sons instantaneamente sem carregar arquivos MP3/OGG.
+        </small>
+      </div>
+    </div>
+
+    <div class="soundboard-grid">
+      @for (preset of presets; track preset.name) {
+        <button type="button" class="preset-btn" (click)="playPreset(preset)">
+          <span class="preset-name">{{ preset.label }}</span>
+          <span class="preset-tag">{{ preset.category }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Laboratório de Síntese (playSynth)</h3>
+        <small class="subtitle">
+          Monte um tom customizado com oscilador e rampa exponencial de frequência.
+        </small>
+      </div>
+    </div>
+
+    <div class="synth-form">
+      <div class="field">
+        <label for="wave-select">Onda</label>
+        <select
+          id="wave-select"
+          [ngModel]="waveType()"
+          (ngModelChange)="waveType.set($event)"
+        >
+          @for (type of oscillatorTypes; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="start-freq">Freq. Inicial: {{ startFreq() }} Hz</label>
+        <input
+          id="start-freq"
+          type="range"
+          min="80"
+          max="1400"
+          step="10"
+          [ngModel]="startFreq()"
+          (ngModelChange)="startFreq.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="end-freq">Freq. Final: {{ endFreq() }} Hz</label>
+        <input
+          id="end-freq"
+          type="range"
+          min="40"
+          max="1400"
+          step="10"
+          [ngModel]="endFreq()"
+          (ngModelChange)="endFreq.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="duration-range">Duração: {{ duration() }} s</label>
+        <input
+          id="duration-range"
+          type="range"
+          min="0.04"
+          max="0.6"
+          step="0.02"
+          [ngModel]="duration()"
+          (ngModelChange)="duration.set($event)"
+        />
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button type="button" class="btn-primary" (click)="playCustomSynth()">
+        Tocar Som Customizado
+      </button>
+    </div>
+  </section>
+
+  <app-json-section
+    title="Estado Global Persistido (AudioSettingsService.state())"
+    [data]="settings.state()"
+  />
+
+  <section class="code-examples-section">
+    <h3>Exemplos de Código</h3>
+    <app-code-snippet title="Configuração global (app.config.ts)" [code]="providerCode" />
+    <app-code-snippet
+      title="Serviço de áudio tipado estendendo AudioService<T>"
+      [code]="customServiceCode"
+    />
+  </section>
+</div>

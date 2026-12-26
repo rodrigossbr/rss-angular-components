@@ -1,17 +1,26 @@
-# rss-angular-components 🧪
+<div align="center">
+  <img src="./public/img/logo-full.png" alt="RSS Angular Components" width="240" />
+  <h1>RSS Angular Components</h1>
+  <p><strong>Monorepo de bibliotecas Angular open-source e playground interativo sob o escopo <code>@rssbr/*</code> — Signals, SSR-safe, Zoneless e cobertura acima de 95%</strong></p>
 
-Este é um workspace monorepo desenvolvido em **Angular 21**, projetado como um laboratório técnico para a criação de bibliotecas e componentes reutilizáveis de alta performance. O projeto utiliza as práticas mais modernas do ecossistema Angular para garantir escalabilidade e manutenibilidade.
+  <p><a href="./README.md">Read in English</a></p>
 
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![SCSS](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=for-the-badge&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/)
+  [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)
+  [![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+  [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow.svg?style=flat-square)](./LICENSE)
+</div>
+
+---
 
 ## 📚 Bibliotecas Disponíveis
 
 | Biblioteca | Versão  | NPM | Descrição |
 | :--- |:--------| :--- | :--- |
 | **`rss-state-store`** | `2.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
+| **`rss-audio`** | `1.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
@@ -19,10 +28,12 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
 
 ### 🏗️ Bibliotecas (`/projects`)
 * **`rss-state-store`**: Biblioteca core para gerenciamento de estado reativo disponível no escopo `@rssbr`.
+* **`rss-audio`**: Biblioteca zero-dependency de áudio e síntese Web Audio API disponível no escopo `@rssbr`.
 
 ### 🖥️ Aplicação de Demo (`/src/app`)
 * **`pages/`**: Páginas dedicadas a testar as funcionalidades em tempo real.
   * `state-store-page`: Demonstração prática da biblioteca de estado.
+  * `audio-page`: Soundboard interativo de presets Web Audio, controles de volume/mute e laboratório de síntese.
   * `home-page` / `welcome-page`: Interfaces de navegação inicial.
 * **`shared/`**: Componentes de suporte reutilizáveis dentro da demo como o `json-section`.
 

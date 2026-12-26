@@ -13,6 +13,10 @@ export const routes: Routes = [
       {
         path: 'state-store',
         loadComponent: () => import('./pages/state-store-page/state-store-page').then(c => c.StateStorePage)
+      },
+      {
+        path: 'audio',
+        loadComponent: () => import('./pages/audio-page/audio-page').then(c => c.AudioPage)
       }
     ]
   },

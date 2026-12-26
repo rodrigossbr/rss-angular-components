@@ -1,24 +1,69 @@
-import {Component} from '@angular/core';
-import {PageLink} from './models/page-link.model';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
+import rootPkg from '../../../../package.json';
+import audioPkg from '../../../../projects/rss-audio/package.json';
+import stateStorePkg from '../../../../projects/rss-state-store/package.json';
+import { PlaygroundThemeService } from '../../shared/services/playground-theme/playground-theme.service';
+import { PageLink } from './models/page-link.model';
 
 @Component({
   selector: 'app-home-page',
-  imports: [
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet
-  ],
+  imports: [NgOptimizedImage, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
+  private readonly router = inject(Router);
+  protected readonly themeService = inject(PlaygroundThemeService);
 
-  protected demos: PageLink[] = [
+  protected readonly appVersion = rootPkg.version;
+  protected readonly currentYear = new Date().getFullYear();
+  protected readonly mobileMenuOpen = signal(false);
+
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  protected readonly isHomeRoute = computed(() => {
+    const cleanUrl = this.currentUrl().split(/[?#]/)[0];
+    return cleanUrl === '' || cleanUrl === '/';
+  });
+
+  protected readonly demos: readonly PageLink[] = [
     {
       path: '/state-store',
       title: 'State Store',
-      description: 'Gerenciamento de estado reativo e performático usando Angular Signals.'
-    }
+      packageName: '@rssbr/state-store',
+      version: stateStorePkg.version,
+      icon: 'img/state-store-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/state-store',
+      description: 'Gerenciamento de estado reativo leve e SSR-safe com Signals e RxJS.',
+    },
+    {
+      path: '/audio',
+      title: 'Audio',
+      packageName: '@rssbr/audio',
+      version: audioPkg.version,
+      icon: 'img/audio-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/audio',
+      description: 'Serviço de áudio e sintetizador Web Audio API zero-dependency com Signals.',
+    },
   ];
+
+  protected toggleMobileMenu(): void {
+    this.mobileMenuOpen.update((open) => !open);
+  }
+
+  protected closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
 }

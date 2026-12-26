@@ -1,1 +1,345 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --font-main: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, sfmono-regular, menlo, consolas, monospace;
+
+  /* Exact RSS Brand palette (Royal Cobalt -> Ocean Cyan -> Emerald) */
+  --brand-cobalt: #1d4ed8;
+  --brand-blue: #3b82f6;
+  --brand-cyan: #0ea5e9;
+  --brand-teal: #0d9488;
+  --brand-emerald: #10b981;
+  --brand-gradient: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 52%, #10b981 100%);
+  --brand-gradient-vivid: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 50%, #10b981 100%);
+
+  /* Dark theme (default) */
+  color-scheme: dark;
+  --app-bg: #090f1d;
+  --app-surface: #0f172a;
+  --app-surface-alt: #162238;
+  --app-surface-hover: #1e2d48;
+  --app-toolbar-bg: rgba(15, 23, 42, 0.86);
+  --app-border: #23334f;
+  --app-border-strong: #334a70;
+  --app-text: #f1f5f9;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #94a3b8;
+  --app-primary: #38bdf8;
+  --app-primary-strong: #0ea5e9;
+  --app-primary-soft: rgba(14, 165, 233, 0.14);
+  --app-accent: #10b981;
+  --app-accent-soft: rgba(16, 185, 129, 0.14);
+  --app-danger: #f87171;
+  --app-danger-bg: rgba(239, 68, 68, 0.12);
+  --app-danger-border: rgba(248, 113, 113, 0.32);
+  --app-info-bg: rgba(14, 165, 233, 0.12);
+  --app-info-text: #7dd3fc;
+  --app-code-bg: #070d19;
+  --app-code-header: #111c33;
+  --app-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --app-glow: 0 0 24px rgba(14, 165, 233, 0.22);
+}
+
+html.light-theme {
+  color-scheme: light;
+  --app-bg: #f3f6fb;
+  --app-surface: #ffffff;
+  --app-surface-alt: #f8fafc;
+  --app-surface-hover: #eef2f8;
+  --app-toolbar-bg: rgba(255, 255, 255, 0.88);
+  --app-border: #cbd5e1;
+  --app-border-strong: #94a3b8;
+  --app-text: #0f172a;
+  --app-text-secondary: #334155;
+  --app-text-muted: #64748b;
+  --app-primary: #1d4ed8;
+  --app-primary-strong: #0284c7;
+  --app-primary-soft: rgba(29, 78, 216, 0.1);
+  --app-accent: #0d9488;
+  --app-accent-soft: rgba(13, 148, 136, 0.12);
+  --app-danger: #dc2626;
+  --app-danger-bg: #fef2f2;
+  --app-danger-border: #fecaca;
+  --app-info-bg: #eff6ff;
+  --app-info-text: #1d4ed8;
+  --app-code-bg: #0f172a;
+  --app-code-header: #1e293b;
+  --app-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --app-glow: 0 8px 24px rgba(29, 78, 216, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-action,
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-primary {
+  padding: 10px 18px;
+  border: none;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.26);
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-secondary {
+  padding: 10px 18px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text);
+
+  &:hover {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+  }
+}
+
+.btn-action {
+  padding: 8px 14px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+
+  &:hover {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+  }
+
+  &.selected {
+    border-color: var(--app-primary);
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+  }
+
+  &.small {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+.btn-reset {
+  padding: 8px 14px;
+  border: 1px solid var(--app-danger-border);
+  background: var(--app-danger-bg);
+  color: var(--app-danger);
+
+  &:hover {
+    border-color: var(--app-danger);
+  }
+
+  &.small {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+.demo-container {
+  max-width: 840px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.demo-header {
+  margin-bottom: 22px;
+
+  .demo-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    img {
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+  }
+
+  h2 {
+    color: var(--app-text);
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: var(--app-text-muted);
+    font-size: 0.94rem;
+    margin: 0;
+    line-height: 1.55;
+  }
+}
+
+.card-preview {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0 0 4px;
+  }
+}
+
+.subtitle {
+  color: var(--app-text-muted);
+  font-size: 0.82rem;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--app-surface-alt);
+  color: var(--app-text-muted);
+  white-space: nowrap;
+
+  &.active {
+    background: var(--app-accent-soft);
+    color: var(--app-accent);
+  }
+}
+
+.status-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--app-info-bg);
+  color: var(--app-info-text);
+  font-size: 0.88rem;
+  margin: 14px 0 0;
+}
+
+.error-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--app-danger-bg);
+  color: var(--app-danger);
+  font-size: 0.85rem;
+  margin: 14px 0 0;
+}
+
+.code-examples-section {
+  margin-top: 24px;
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--app-text);
+    font-size: 1rem;
+  }
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
+  font-size: 0.82rem;
+  color: var(--app-text-muted);
+
+  .footer-copy,
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+
+  .footer-copy strong {
+    color: var(--app-text-secondary);
+  }
+
+  .footer-version {
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+  }
+
+  .footer-links a {
+    color: var(--app-text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--app-primary);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .app-footer {
+    flex-direction: column;
+    text-align: center;
+
+    .footer-copy,
+    .footer-links {
+      justify-content: center;
+    }
+  }
+}

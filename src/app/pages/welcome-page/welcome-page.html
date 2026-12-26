@@ -1,7 +1,100 @@
-<div class="welcome-container">
-  <h1>Bem-vindo ao RSS Angular Components!</h1>
-  <p>
-    Selecione um componente ou técnica no menu lateral para visualizar as demonstrações.<br>
-    Este laboratório foi construído para explorar as melhores práticas do Angular moderno.
-  </p>
+<div class="landing-page">
+  <section class="hero-section">
+    <div class="hero-inner">
+      <img
+        class="hero-logo"
+        ngSrc="img/logo-icon.png"
+        width="108"
+        height="108"
+        priority
+        alt="Logo RSS Angular Components"
+      />
+      <span class="hero-pill">Open-Source Angular Suite &bull; &#64;rssbr/*</span>
+      <h1 class="hero-title">RSS Angular Components</h1>
+      <p class="hero-subtitle">
+        Bibliotecas Angular modulares, leves e prontas para produção. Explore os recursos abaixo
+        para testar cada biblioteca em tempo real direto no navegador.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/state-store" class="btn-primary">Explorar Recursos →</a>
+        <a
+          href="https://github.com/rodrigossbr/rss-angular-components"
+          target="_blank"
+          rel="noopener"
+          class="btn-secondary"
+        >
+          Ver Código no GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="libraries" aria-labelledby="libraries-heading">
+    <div class="section-header">
+      <h2 id="libraries-heading">Bibliotecas &amp; Exemplos Interativos</h2>
+      <p>
+        Cada pacote é independente, publicado no npm sob o escopo <code>&#64;rssbr</code> e conta com
+        uma demonstração interativa com exemplos de código copiáveis.
+      </p>
+    </div>
+
+    <div class="libraries-grid">
+      @for (lib of libraries; track lib.id) {
+        <article class="library-card">
+          <div class="library-head">
+            <img [ngSrc]="lib.icon" width="56" height="56" [alt]="lib.packageName" />
+            <div class="library-title-group">
+              <div class="library-name-row">
+                <h3>{{ lib.title }}</h3>
+                <span class="version-pill">v{{ lib.version }}</span>
+              </div>
+              <span class="package-name">{{ lib.packageName }}</span>
+            </div>
+          </div>
+
+          <p class="library-summary">{{ lib.summary }}</p>
+
+          <div class="highlights-row">
+            @for (tag of lib.highlights; track tag) {
+              <span class="highlight-chip">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="install-box">
+            <code>{{ lib.installCmd }}</code>
+            <button type="button" class="copy-btn" (click)="copyInstall(lib)">
+              {{ copiedId() === lib.id ? 'Copiado!' : 'Copiar' }}
+            </button>
+          </div>
+
+          <div class="library-actions">
+            <a [routerLink]="lib.route" class="btn-primary small">Explorar Recursos →</a>
+            <a [href]="lib.npmUrl" target="_blank" rel="noopener" class="btn-secondary small">
+              Pacote no npm ↗
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section-block pillars-section" aria-labelledby="pillars-heading">
+    <div class="section-header">
+      <h2 id="pillars-heading">Construído para o Angular Moderno</h2>
+      <p>
+        Padrões consistentes de engenharia aplicados em todas as bibliotecas da suíte RSS.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      @for (pillar of pillars; track pillar.title) {
+        <div class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">{{ pillar.icon }}</span>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
 </div>

@@ -8,7 +8,7 @@ export default tseslint.config(
     ignores: ['dist/**', 'coverage/**', '.angular/**', 'node_modules/**', 'scripts/**'],
   },
   {
-    files: ['projects/rss-state-store/src/**/*.ts'],
+    files: ['projects/rss-state-store/src/**/*.ts', 'projects/rss-audio/src/**/*.ts'],
     extends: [
       eslint.configs.recommended,
       ...tseslint.configs.strictTypeChecked,
@@ -57,7 +57,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['projects/rss-state-store/src/**/*.spec.ts'],
+    files: ['projects/rss-state-store/src/**/*.spec.ts', 'projects/rss-audio/src/**/*.spec.ts'],
     rules: {
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/unbound-method': 'off',

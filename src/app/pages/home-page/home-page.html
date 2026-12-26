@@ -1,30 +1,140 @@
-<div class="layout-container">
+<div class="app-shell">
+  <header class="top-navbar">
+    <div class="navbar-left">
+      @if (!isHomeRoute()) {
+        <button
+          type="button"
+          class="icon-btn mobile-only"
+          (click)="toggleMobileMenu()"
+          aria-label="Alternar menu de bibliotecas"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      }
 
-  <aside class="sidebar">
-    <div class="brand">
-      <h2>🚀 RSS</h2>
-      <p>Angular Components</p>
+      <a routerLink="/" class="brand-link" (click)="closeMobileMenu()">
+        <img ngSrc="img/logo-icon.png" width="34" height="34" priority alt="RSS Angular Components" />
+        <span class="brand-name">RSS Angular</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="active"
+          class="nav-link"
+        >
+          Início
+        </a>
+        @for (demo of demos; track demo.path) {
+          <a [routerLink]="demo.path" routerLinkActive="active" class="nav-link">
+            {{ demo.title }}
+          </a>
+        }
+      </nav>
     </div>
 
-    <nav class="menu">
-      <a routerLink="/"
-         [routerLinkActiveOptions]="{exact: true}"
-         routerLinkActive="active"
-         class="menu-item">Início</a>
+    <div class="navbar-right">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="themeService.toggleTheme()"
+        [attr.aria-label]="themeService.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [title]="themeService.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+      >
+        @if (themeService.isDark()) {
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        }
+      </button>
 
-      <div class="menu-divider">Demonstrações</div>
+      <a
+        class="github-link"
+        href="https://github.com/rodrigossbr/rss-angular-components"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub
+      </a>
+    </div>
+  </header>
 
-      @for (demo of demos; track demo.path) {
-        <a [routerLink]="demo.path"
-           routerLinkActive="active"
-           class="menu-item">
-          {{ demo.title }}
-        </a>
-      }
-    </nav>
-  </aside>
+  <div class="shell-body" [class.with-sidebar]="!isHomeRoute()">
+    @if (!isHomeRoute()) {
+      <aside class="docs-sidebar" [class.open]="mobileMenuOpen()" aria-label="Bibliotecas">
+        <div class="sidebar-section">Bibliotecas &#64;rssbr</div>
+        <nav class="sidebar-nav">
+          @for (demo of demos; track demo.path) {
+            <a
+              [routerLink]="demo.path"
+              routerLinkActive="active"
+              class="sidebar-item"
+              (click)="closeMobileMenu()"
+            >
+              <img [ngSrc]="demo.icon" width="26" height="26" [alt]="demo.packageName" />
+              <div class="sidebar-item-meta">
+                <span class="sidebar-title">{{ demo.title }}</span>
+                <span class="sidebar-pkg">{{ demo.packageName }}</span>
+              </div>
+              <span class="sidebar-version">v{{ demo.version }}</span>
+            </a>
+          }
+        </nav>
 
-  <main class="content">
-    <router-outlet></router-outlet>
-  </main>
+        <div class="sidebar-section">Links</div>
+        <nav class="sidebar-nav">
+          <a routerLink="/" class="sidebar-link-simple" (click)="closeMobileMenu()">
+            ← Voltar para Home
+          </a>
+          <a
+            href="https://www.npmjs.com/~rodrigossbr"
+            target="_blank"
+            rel="noopener"
+            class="sidebar-link-simple"
+          >
+            Pacotes no npm ↗
+          </a>
+        </nav>
+      </aside>
+    }
+
+    <main class="main-area" [class.docs-content]="!isHomeRoute()">
+      <div class="view-container">
+        <router-outlet />
+      </div>
+
+      <footer class="app-footer">
+        <div class="footer-copy">
+          <span>
+            &copy; {{ currentYear }} <strong>RSS Angular Components</strong>
+            <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+          </span>
+          <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="mailto:rodrigoss.br@gmail.com">rodrigoss.br&#64;gmail.com</a>
+          <a href="https://github.com/rodrigossbr/rss-angular-components" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a href="https://www.npmjs.com/~rodrigossbr" target="_blank" rel="noopener">npm</a>
+          <a
+            href="https://github.com/rodrigossbr/rss-angular-components/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener"
+          >
+            Licença MIT
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
 </div>

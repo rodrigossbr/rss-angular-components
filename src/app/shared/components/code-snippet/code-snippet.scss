@@ -1,12 +1,12 @@
 :host {
   display: block;
-  margin-top: 20px;
+  margin-top: 16px;
 
   .code-card {
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #334155;
-    background: #0f172a;
+    border: 1px solid var(--app-border);
+    background: var(--app-code-bg);
   }
 
   .code-head {
@@ -14,8 +14,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 14px;
-    background: #1e293b;
-    border-bottom: 1px solid #334155;
+    background: var(--app-code-header);
+    border-bottom: 1px solid var(--app-border);
   }
 
   .code-meta {
@@ -25,7 +25,7 @@
 
     h4 {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #e2e8f0;
       font-weight: 600;
     }
@@ -36,22 +36,24 @@
     border-radius: 999px;
     font-size: 0.7rem;
     text-transform: uppercase;
-    background: #334155;
-    color: #93c5fd;
-    font-weight: 600;
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+    font-weight: 700;
   }
 
   .copy-btn {
     padding: 4px 10px;
     border-radius: 6px;
-    border: 1px solid #475569;
+    border: 1px solid #334a70;
     background: transparent;
     color: #e2e8f0;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    font-weight: 600;
     cursor: pointer;
 
     &:hover {
-      background: #334155;
+      border-color: var(--brand-cyan);
+      color: #ffffff;
     }
   }
 
@@ -59,6 +61,7 @@
     margin: 0;
     padding: 14px 16px;
     overflow-x: auto;
+    font-family: var(--font-mono);
     font-size: 0.82rem;
     line-height: 1.55;
     color: #e2e8f0;

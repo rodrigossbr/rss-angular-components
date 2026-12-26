@@ -4,6 +4,14 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+### Adicionado
+- Nova biblioteca **`@rssbr/audio` (`v1.0.0`)** em `projects/rss-audio`: serviço de áudio híbrido (`HTMLAudioElement` + sintetizador Web Audio API) zero-dependency e SSR-safe com Signals (`AudioSettingsService`, `AudioService<T>`, `AudioPlayerService`, `provideRssAudio`, `AUDIO_PRESETS`), persistência de mute/volume com sincronização entre abas e throttling por ação.
+- Workflow dedicado de publicação npm `.github/workflows/publish-audio.yml` (disparado por tags `audio-v*`) e integração da nova biblioteca no `.github/workflows/ci.yml` e em `scripts/update-readme-version.js`.
+- Nova página de demonstração interativa **`/audio`** com soundboard de 10 presets, controles globais de volume/mute e laboratório de síntese customizada.
+- Nova identidade visual **RSS** (paleta Cobalto → Ciano → Esmeralda com alternância de tema Escuro/Claro persistida via `@rssbr/state-store`), layout de documentação inspirado no Angular Material (navbar superior + sidebar contextual nas libs) e nova página inicial explicativa.
+- Logos oficiais otimizados (`public/img/*`, `public/favicon.png`, `projects/rss-state-store/logo.png` e `projects/rss-audio/logo.png`) integrados aos pacotes npm e a todos os READMEs bilíngues.
+
 ## [2.0.0] - 2026-12-16
 ### Adicionado
 - Suporte nativo a **Angular Signals** (`state: Signal<DeepReadonly<T>>` e `select(selector): Signal<R>` 100% lazy para campos de classe ES2022) e seletor RxJS `select$(selector, comparator?)` com `distinctUntilChanged`.

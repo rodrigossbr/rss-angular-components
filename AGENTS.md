@@ -1,6 +1,6 @@
 # AGENTS.md — rss-angular-components
 
-Stack: Angular 21 (`@angular/core@^21.1.0`), RxJS 7.8, TypeScript 5.9 (strict), SCSS, Vitest (`projects/rss-state-store/` library `@rssbr/state-store` + `src/` demo app).
+Stack: Angular 21 (`@angular/core@^21.1.0`), RxJS 7.8, TypeScript 5.9 (strict), SCSS, Vitest (`projects/rss-state-store/` `@rssbr/state-store`, `projects/rss-audio/` `@rssbr/audio`, and `src/` demo app).
 
 ## Angular v21 Rules
 - Target Angular v21 only — do NOT use v22-only APIs (`@Service` decorator, stable Signal Forms).
@@ -13,5 +13,5 @@ Stack: Angular 21 (`@angular/core@^21.1.0`), RxJS 7.8, TypeScript 5.9 (strict), 
 - Use the `angular-cli` MCP (`search_documentation`, `find_examples`, `get_best_practices`) on demand instead of guessing APIs.
 
 ## Project Conventions
-- Library (`projects/rss-state-store/src/`): keep API minimal, SSR-safe, exported via `public-api.ts`; ESLint enforces explicit member accessibility (including constructors) and strict `member-ordering`.
-- Validate after edits: `npm run lint:lib:rss-state-store && npm run test:lib:rss-state-store && npm run build:lib:rss-state-store` (plus `npm run build` for demo changes).
+- Libraries (`projects/rss-state-store/src/`, `projects/rss-audio/src/`): keep APIs minimal, SSR-safe, exported via `public-api.ts`; place every tested unit in its own dedicated folder; ESLint enforces explicit member accessibility (including constructors) and strict `member-ordering`.
+- Validate after edits: `npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run test:coverage:rss-state-store && npm run test:coverage:rss-audio && npm run build:lib:rss-state-store && npm run build:lib:rss-audio` (plus `npx ng test --watch=false && npm run build` for demo changes).

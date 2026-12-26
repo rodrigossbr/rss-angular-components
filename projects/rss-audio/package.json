@@ -1,0 +1,41 @@
+{
+  "name": "@rssbr/audio",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/main/projects/rss-audio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "directory": "projects/rss-audio"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular audio and Web Audio API synthesizer service with Signals, global mute/volume persistence, cross-tab sync, throttling, and built-in UI/retro presets.",
+  "keywords": [
+    "angular",
+    "audio",
+    "sound",
+    "web-audio-api",
+    "synthesizer",
+    "sfx",
+    "signals",
+    "zoneless",
+    "ssr",
+    "mute",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/core": ">=17.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
