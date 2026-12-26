@@ -1,6 +1,6 @@
 # Guia de Contribuição e Release
 
-Este documento descreve o fluxo de qualidade e publicação da biblioteca `@rssbr/state-store`.
+Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rssbr/state-store` e `@rssbr/audio`.
 
 ---
 
@@ -64,3 +64,32 @@ Ao receber a tag `v*`, o workflow `publish-lib.yml`:
 5. Atualiza as versões nos READMEs e compila o pacote APF (`build:lib:rss-state-store`).
 6. Publica no npm via **Trusted Publishing (OIDC)** com `--provenance` na dist-tag correta (sem necessidade de `NPM_TOKEN`).
 7. Faz commit/push dos READMEs apenas se houver alterações pendentes.
+
+---
+
+## Processo de Release — `@rssbr/audio`
+
+O workflow dedicado é [`.github/workflows/publish-audio.yml`](./.github/workflows/publish-audio.yml), disparado por tags `audio-v*` (ex.: `audio-v1.0.0`).
+
+### Primeira publicação no npm (criação do pacote)
+
+Como o **Trusted Publishing (OIDC)** do npm só pode ser configurado depois que o pacote já existe no registro, a primeira publicação (`1.0.0`) deve ser feita localmente autenticado no npm:
+
+```bash
+npm login
+npm run publish:lib:rss-audio
+```
+
+Após a primeira publicação:
+1. Acesse `https://www.npmjs.com/package/@rssbr/audio/access` → **Publishing access / Trusted Publisher**.
+2. Adicione o repositório `rodrigossbr/rss-angular-components` com o workflow `publish-audio.yml`.
+
+### Releases seguintes (100% automatizadas via GitHub Actions)
+
+```bash
+git add .
+git commit -m "release(audio): audio-v1.0.1"
+git tag audio-v1.0.1
+git push origin main
+git push origin audio-v1.0.1
+```

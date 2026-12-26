@@ -28,6 +28,7 @@
     "typescript"
   ],
   "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
     "@angular/core": ">=17.0.0 <23.0.0"
   },
   "dependencies": {

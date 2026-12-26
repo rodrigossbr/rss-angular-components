@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./logo.png" alt="@rssbr/state-store" width="220" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/main/projects/rss-state-store/logo.png" alt="@rssbr/state-store" width="220" />
 </div>
 
 # @rssbr/state-store 🚀

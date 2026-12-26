@@ -1,12 +1,15 @@
 <div align="center">
-  <img src="./logo.png" alt="@rssbr/audio" width="220" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/main/projects/rss-audio/logo.png" alt="@rssbr/audio" width="220" />
 </div>
 
 # @rssbr/audio 🔊
 
 ![npm version](https://img.shields.io/badge/version-1.0.0-blue)
+[![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/audio)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
 <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
@@ -14,7 +17,7 @@ Zero-dependency, SSR-safe Angular audio and **Web Audio API synthesizer** librar
 
 ## Features
 
-- **Zero runtime dependencies** (only `@angular/core >=17.0.0 <23.0.0` peer dependency).
+- **Zero runtime dependencies** (only `@angular/core` and `@angular/common >=17.0.0 <23.0.0` peer dependencies).
 - **Dual engine:** play standard audio files (`HTMLAudioElement`) or synthesize sounds natively with the **Web Audio API** (oscillators, frequency ramps, delays, and filtered white noise).
 - **Signals-first global state (`AudioSettingsService`):** reactive `isMuted()` and `volume()` signals persisted to `localStorage`, `sessionStorage`, or `memory`, with automatic cross-tab sync.
 - **Built-in presets (`AUDIO_PRESETS` & `AudioPlayerService`):** `click`, `pop`, `success`, `warning`, `error`, `notification`, `coin`, `laser`, `explosion`, `levelUp`.
