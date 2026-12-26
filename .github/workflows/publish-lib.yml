@@ -1,4 +1,4 @@
-name: Publish @rssbr/state-store
+name: Publish @rssbr Libraries
 
 on:
   push:
@@ -6,12 +6,17 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  id-token: write
+  contents: write
+
 jobs:
-  publish:
+  publish-state-store:
+    name: Publish @rssbr/state-store
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: write
+    outputs:
+      published: ${{ steps.check.outputs.should_publish }}
+      target_branch: ${{ steps.check.outputs.target_branch }}
 
     steps:
       - uses: actions/checkout@v4
@@ -23,18 +28,17 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
-      - name: Validate version, release channel, and target branch
-        id: release
+      - name: Check if @rssbr/state-store version needs publishing
+        id: check
         run: |
-          VERSION=$(node -p "require('./projects/rss-state-store/package.json').version")
-
-          if [[ "${{ github.ref_type }}" == "tag" ]]; then
-            EXPECTED_TAG="v${VERSION}"
-            if [[ "${{ github.ref_name }}" != "$EXPECTED_TAG" ]]; then
-              echo "::error::Git tag '${{ github.ref_name }}' does not match package.json version '${VERSION}' (expected '${EXPECTED_TAG}')."
-              exit 1
-            fi
+          if [[ ! -f projects/rss-state-store/package.json ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "projects/rss-state-store not found — skipping."
+            exit 0
           fi
+
+          PKG_NAME=$(node -p "require('./projects/rss-state-store/package.json').name")
+          VERSION=$(node -p "require('./projects/rss-state-store/package.json').version")
 
           if [[ "$VERSION" == 1.* ]]; then
             echo "npm_tag=v1-lts" >> "$GITHUB_OUTPUT"
@@ -43,35 +47,137 @@ jobs:
             echo "npm_tag=latest" >> "$GITHUB_OUTPUT"
             echo "target_branch=master" >> "$GITHUB_OUTPUT"
           fi
-          echo "Validated version $VERSION"
+
+          PUBLISHED=$(npm view "${PKG_NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+          if [[ "$PUBLISHED" == "$VERSION" ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${VERSION} is already published on npm — skipping."
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${PKG_NAME}@${VERSION} — will publish."
+          fi
 
       - name: Install dependencies
+        if: steps.check.outputs.should_publish == 'true'
         run: npm ci
 
-      - name: Lint library
+      - name: Lint @rssbr/state-store
+        if: steps.check.outputs.should_publish == 'true'
         run: npm run lint:lib:rss-state-store
 
       - name: Run tests and enforce coverage thresholds
+        if: steps.check.outputs.should_publish == 'true'
         run: npm run test:coverage:rss-state-store
 
       - name: Update READMEs and Build Library
+        if: steps.check.outputs.should_publish == 'true'
         run: |
           npm run update-readme:lib:rss-state-store
           npm run build:lib:rss-state-store
 
-      - name: Publish to npm (Trusted Publishing / OIDC)
+      - name: Publish @rssbr/state-store to npm (OIDC)
+        if: steps.check.outputs.should_publish == 'true'
         run: |
           cd dist/rss-state-store
-          npm publish --access public --provenance --tag "${{ steps.release.outputs.npm_tag }}" --registry=https://registry.npmjs.org/
+          npm publish --access public --provenance --tag "${{ steps.check.outputs.npm_tag }}" --registry=https://registry.npmjs.org/
+
+  publish-audio:
+    name: Publish @rssbr/audio
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.check.outputs.should_publish }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Check if @rssbr/audio version needs publishing
+        id: check
+        run: |
+          if [[ ! -f projects/rss-audio/package.json ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "projects/rss-audio not found — skipping."
+            exit 0
+          fi
+
+          PKG_NAME=$(node -p "require('./projects/rss-audio/package.json').name")
+          VERSION=$(node -p "require('./projects/rss-audio/package.json').version")
+
+          PUBLISHED=$(npm view "${PKG_NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+          if [[ "$PUBLISHED" == "$VERSION" ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${VERSION} is already published on npm — skipping."
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${PKG_NAME}@${VERSION} — will publish."
+          fi
+
+      - name: Install dependencies
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm ci
+
+      - name: Lint @rssbr/audio
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run lint:lib:rss-audio
+
+      - name: Run tests and enforce coverage thresholds
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run test:coverage:rss-audio
+
+      - name: Update READMEs and Build Library
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          npm run update-readme:lib:rss-audio
+          npm run build:lib:rss-audio
+
+      - name: Publish @rssbr/audio to npm (OIDC)
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          cd dist/rss-audio
+          npm publish --access public --provenance --registry=https://registry.npmjs.org/
+
+  sync-readmes:
+    name: Sync README versions
+    needs: [publish-state-store, publish-audio]
+    if: >-
+      success() && (
+        needs.publish-state-store.outputs.published == 'true' ||
+        needs.publish-audio.outputs.published == 'true'
+      )
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish-state-store.outputs.target_branch || 'master' }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Update README versions for published libraries
+        run: |
+          if [[ "${{ needs.publish-state-store.outputs.published }}" == "true" ]]; then
+            npm run update-readme:lib:rss-state-store
+          fi
+          if [[ "${{ needs.publish-audio.outputs.published }}" == "true" ]]; then
+            npm run update-readme:lib:rss-audio
+          fi
 
       - name: Commit and Push README changes (if any)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md
+          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md 2>/dev/null || true
           if [[ -n "$(git status --porcelain)" ]]; then
             git commit -m "docs: Update README versions [skip ci]"
-            git push origin "HEAD:${{ steps.release.outputs.target_branch }}"
+            git push origin "HEAD:${{ needs.publish-state-store.outputs.target_branch || 'master' }}"
           else
             echo "README versions are already up to date. Skipping commit/push."
           fi

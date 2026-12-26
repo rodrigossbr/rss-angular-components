@@ -7,7 +7,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Unreleased]
 ### Adicionado
 - Nova biblioteca **`@rssbr/audio` (`v1.0.0`)** em `projects/rss-audio`: serviço de áudio híbrido (`HTMLAudioElement` + sintetizador Web Audio API) zero-dependency e SSR-safe com Signals (`AudioSettingsService`, `AudioService<T>`, `AudioPlayerService`, `provideRssAudio`, `AUDIO_PRESETS`), persistência de mute/volume com sincronização entre abas e throttling por ação.
-- Workflow dedicado de publicação npm `.github/workflows/publish-audio.yml` (disparado por tags `audio-v*`) e integração da nova biblioteca no `.github/workflows/ci.yml` e em `scripts/update-readme-version.js`.
+- Workflow unificado `.github/workflows/publish-lib.yml` com detecção automática de versão no registro npm (publica somente a(s) biblioteca(s) cuja versão mudou ao criar uma tag `v*`) e integração da nova biblioteca no `.github/workflows/ci.yml` e em `scripts/update-readme-version.js`.
 - Nova página de demonstração interativa **`/audio`** com soundboard de 10 presets, controles globais de volume/mute e laboratório de síntese customizada.
 - Nova identidade visual **RSS** (paleta Cobalto → Ciano → Esmeralda com alternância de tema Escuro/Claro persistida via `@rssbr/state-store`), layout de documentação inspirado no Angular Material (navbar superior + sidebar contextual nas libs) e nova página inicial explicativa.
 - Logos oficiais otimizados (`public/img/*`, `public/favicon.png`, `projects/rss-state-store/logo.png` e `projects/rss-audio/logo.png`) integrados aos pacotes npm e a todos os READMEs bilíngues.

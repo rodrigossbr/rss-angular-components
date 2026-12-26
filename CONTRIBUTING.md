@@ -8,8 +8,8 @@ Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rs
 
 | Branch | Linha | Dist-tag npm | Angular suportado |
 | :--- | :--- | :---: | :--- |
-| **`master`** | `2.x` (ativa) | `latest` | `>= 17.0.0 < 23.0.0` (Signals + RxJS) |
-| **`v1.x`** | `1.x` (manutenção) | `v1-lts` | `13.x – 21.x` (RxJS) |
+| **`master`** | `2.x` (`@rssbr/state-store`) / `1.x` (`@rssbr/audio`) | `latest` | `>= 17.0.0 < 23.0.0` (Signals) |
+| **`v1.x`** | `1.x` (`@rssbr/state-store`, manutenção) | `v1-lts` | `13.x – 21.x` (RxJS) |
 
 ---
 
@@ -19,77 +19,55 @@ Antes de abrir PR ou gerar uma release, execute:
 
 ```bash
 npm run lint:lib:rss-state-store
+npm run lint:lib:rss-audio
 npm run test:coverage:rss-state-store
+npm run test:coverage:rss-audio
 npx ng test --watch=false
 npm run build:lib:rss-state-store
+npm run build:lib:rss-audio
 npm run build
 ```
 
 ---
 
-## Processo de Release
+## Processo de Release (Monorepo Inteligente)
 
-O processo é automatizado via GitHub Actions ([`.github/workflows/publish-lib.yml`](./.github/workflows/publish-lib.yml)).
+A publicação de **todas as bibliotecas** é automatizada por um único workflow: [`.github/workflows/publish-lib.yml`](./.github/workflows/publish-lib.yml).
+
+Ao receber qualquer tag **`v*`** (ou execução manual via `workflow_dispatch`), o workflow verifica automaticamente no registro npm se a versão declarada no `package.json` de cada biblioteca já existe:
+- **Se a versão já estiver publicada no npm:** a biblioteca é **pulada** com segurança.
+- **Se a versão for nova:** executa `lint` → `test:coverage` → `update-readme` → `build` → `npm publish --provenance` apenas para a(s) biblioteca(s) alterada(s), e no final sincroniza os READMEs em um único commit.
 
 ### Passo 1: Atualizar Versão e Changelog
 
-1. Atualize `"version"` em `projects/rss-state-store/package.json` seguindo [SemVer](https://semver.org/lang/pt-BR/):
-   - **MAJOR** (`1.x.x` → `2.0.0`): breaking changes.
-   - **MINOR** (`2.0.x` → `2.1.0`): novas funcionalidades retrocompatíveis.
-   - **PATCH** (`2.0.0` → `2.0.1` ou `1.2.1` → `1.2.2` na branch `v1.x`): correções de bugs.
-2. Documente as mudanças no [`CHANGELOG.md`](./CHANGELOG.md).
-3. *(Opcional)* Atualize os badges de versão localmente com `npm run update-readme:lib:rss-state-store`.
+1. Atualize `"version"` apenas na(s) biblioteca(s) que receberam alterações (`projects/rss-state-store/package.json` e/ou `projects/rss-audio/package.json`) seguindo [SemVer](https://semver.org/lang/pt-BR/).
+2. *(Opcional)* Atualize também `"version"` no `package.json` raiz do monorepo se desejar refletir a nova tag no rodapé do site demo.
+3. Documente as mudanças no [`CHANGELOG.md`](./CHANGELOG.md).
 
 ### Passo 2: Commit, Tag e Push
 
-A tag Git **deve corresponder exatamente** à versão em `projects/rss-state-store/package.json` prefixada com `v` (o workflow valida e aborta em caso de divergência):
-
 ```bash
 git add .
-git commit -m "release: v2.0.0"
-git tag v2.0.0
+git commit -m "release: v2.1.0"
+git tag v2.1.0
 git push origin master
-git push origin v2.0.0
+git push origin v2.1.0
 ```
 
-> Para patches de manutenção da linha `1.x`, faça o mesmo fluxo na branch `v1.x` (ex.: `v1.2.2`). O workflow detecta automaticamente versões `1.*`, publica com `--tag v1-lts` (sem sobrescrever `latest`) e envia eventuais atualizações de README para `v1.x`.
-
-### O que o CI/CD faz automaticamente
-
-Ao receber a tag `v*`, o workflow `publish-lib.yml`:
-1. Valida correspondência entre a tag Git e `package.json` e define o canal (`latest`/`master` ou `v1-lts`/`v1.x`).
-2. Instala dependências com `npm ci` (Node 22).
-3. Executa o ESLint estrito (`lint:lib:rss-state-store`).
-4. Executa os testes unitários exigindo os thresholds de cobertura (`test:coverage:rss-state-store`).
-5. Atualiza as versões nos READMEs e compila o pacote APF (`build:lib:rss-state-store`).
-6. Publica no npm via **Trusted Publishing (OIDC)** com `--provenance` na dist-tag correta (sem necessidade de `NPM_TOKEN`).
-7. Faz commit/push dos READMEs apenas se houver alterações pendentes.
+> Para patches de manutenção da linha `1.x` do `@rssbr/state-store`, faça o mesmo fluxo na branch `v1.x` (ex.: `v1.2.2`). O workflow detecta automaticamente versões `1.*`, publica com `--tag v1-lts` (sem sobrescrever `latest`) e pula `rss-audio` se a pasta não existir nessa branch.
 
 ---
 
-## Processo de Release — `@rssbr/audio`
+## Primeira Publicação de uma Nova Biblioteca no npm
 
-O workflow dedicado é [`.github/workflows/publish-audio.yml`](./.github/workflows/publish-audio.yml), disparado por tags `audio-v*` (ex.: `audio-v1.0.0`).
-
-### Primeira publicação no npm (criação do pacote)
-
-Como o **Trusted Publishing (OIDC)** do npm só pode ser configurado depois que o pacote já existe no registro, a primeira publicação (`1.0.0`) deve ser feita localmente autenticado no npm:
+Como o **Trusted Publishing (OIDC)** do npm só pode ser configurado depois que o pacote existe no registro, para a **primeira publicação** de um novo pacote (ex.: `@rssbr/audio@1.0.0`):
 
 ```bash
 npm login
 npm run publish:lib:rss-audio
 ```
 
-Após a primeira publicação:
-1. Acesse `https://www.npmjs.com/package/@rssbr/audio/access` → **Publishing access / Trusted Publisher**.
-2. Adicione o repositório `rodrigossbr/rss-angular-components` com o workflow `publish-audio.yml`.
-
-### Releases seguintes (100% automatizadas via GitHub Actions)
-
-```bash
-git add .
-git commit -m "release(audio): audio-v1.0.1"
-git tag audio-v1.0.1
-git push origin master
-git push origin audio-v1.0.1
-```
+Depois que o pacote existir no npm:
+1. Acesse `https://www.npmjs.com/package/@rssbr/audio/access` → **Trusted Publisher**.
+2. Vincule o repositório `rodrigossbr/rss-angular-components` ao workflow **`publish-lib.yml`**.
+3. A partir daí, todas as versões seguintes de ambas as libs são publicadas automaticamente por tags `v*` via `publish-lib.yml` (sem `NPM_TOKEN`), publicando somente a lib cuja versão mudou.
