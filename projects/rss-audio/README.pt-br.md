@@ -4,7 +4,7 @@
 
 # @rssbr/audio 🔊
 
-![npm version](https://img.shields.io/badge/version-1.0.0-blue)
+![npm version](https://img.shields.io/badge/version-1.0.1-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio)
 [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/audio)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)

@@ -4,13 +4,16 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [2.0.1] - 2026-12-26 (`@rssbr/state-store@2.0.1` · `@rssbr/audio@1.0.1`)
 ### Adicionado
-- Nova biblioteca **`@rssbr/audio` (`v1.0.0`)** em `projects/rss-audio`: serviço de áudio híbrido (`HTMLAudioElement` + sintetizador Web Audio API) zero-dependency e SSR-safe com Signals (`AudioSettingsService`, `AudioService<T>`, `AudioPlayerService`, `provideRssAudio`, `AUDIO_PRESETS`), persistência de mute/volume com sincronização entre abas e throttling por ação.
+- Nova biblioteca **`@rssbr/audio` (`v1.0.0` → `v1.0.1`)** em `projects/rss-audio`: serviço de áudio híbrido (`HTMLAudioElement` + sintetizador Web Audio API) zero-dependency e SSR-safe com Signals (`AudioSettingsService`, `AudioService<T>`, `AudioPlayerService`, `provideRssAudio`, `AUDIO_PRESETS`), persistência de mute/volume com sincronização entre abas e throttling por ação.
 - Workflow unificado `.github/workflows/publish-lib.yml` com detecção automática de versão no registro npm (publica somente a(s) biblioteca(s) cuja versão mudou ao criar uma tag `v*`) e integração da nova biblioteca no `.github/workflows/ci.yml` e em `scripts/update-readme-version.js`.
 - Nova página de demonstração interativa **`/audio`** com soundboard de 10 presets, controles globais de volume/mute e laboratório de síntese customizada.
 - Nova identidade visual **RSS** (paleta Cobalto → Ciano → Esmeralda com alternância de tema Escuro/Claro persistida via `@rssbr/state-store`), layout de documentação inspirado no Angular Material (navbar superior + sidebar contextual nas libs) e nova página inicial explicativa.
-- Logos oficiais otimizados (`public/img/*`, `public/favicon.png`, `projects/rss-state-store/logo.png` e `projects/rss-audio/logo.png`) integrados aos pacotes npm e a todos os READMEs bilíngues.
+- Logos oficiais otimizados (`public/img/*`, `public/favicon.png`, `projects/rss-state-store/logo.png` e `projects/rss-audio/logo.png`) integrados a todos os READMEs bilíngues com URLs absolutas compatíveis com GitHub e npmjs.com.
+
+### Corrigido
+- Removido `README.pt-br.md` dos assets do tarball npm em `projects/rss-state-store/ng-package.json` e `projects/rss-audio/ng-package.json` para garantir renderização correta de `README.md` no `npmjs.com` (mantendo link direto para `README.pt-br.md` no GitHub).
 
 ## [2.0.0] - 2026-12-16
 ### Adicionado

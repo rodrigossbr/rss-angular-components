@@ -4,14 +4,14 @@
 
 # @rssbr/state-store 🚀
 
-![npm version](https://img.shields.io/badge/version-2.0.0-blue)
+![npm version](https://img.shields.io/badge/version-2.0.1-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-> **Leia em Português:** [README.pt-br.md](./README.pt-br.md)
+> **Leia em Português:** [README.pt-br.md](https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-state-store/README.pt-br.md)
 
 A lightweight, **SSR-safe**, zero-boilerplate reactive state management library for **Angular 17+** (Zoneless & Signals ready), combining **Angular Signals + RxJS** with automatic persistence, TTL expiration, deep immutability, and cross-tab synchronization.
 
