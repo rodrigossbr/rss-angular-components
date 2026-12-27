@@ -4,6 +4,19 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.2] - 2026-12-26 (`@rssbr/state-store@2.0.2` · `@rssbr/audio@1.0.2`)
+### Adicionado
+- ESLint estrito estendido para toda a aplicação demo (`src/**/*.ts`) com scripts `lint:demo` e `lint` unificado, integrados ao workflow `.github/workflows/ci.yml`.
+- Padronização das stores da demo em pastas individuais (`stores/cart`, `stores/search-filters`, `stores/user-settings`, `stores/volatile-counter`) com testes unitários dedicados e cobertura ampliada dos componentes.
+
+### Alterado
+- `AudioService` (`@rssbr/audio`) refatorado internamente para `Map<T, RegisteredHtmlAudio>`, limpando corretamente elementos de áudio antigos ao sobrescrever uma ação de arquivo por síntese e atingindo **100% de cobertura** (Statements, Branches, Functions e Lines) nas duas bibliotecas.
+- `App` configurado explicitamente com `ChangeDetectionStrategy.OnPush` e documentação raiz atualizada com os comandos completos de ambas as bibliotecas.
+
+### Corrigido
+- Corrigidos os links do site demo para a organização oficial no npm (`https://www.npmjs.com/org/rssbr`).
+- Corrigido o link relativo `./LICENSE` no `README.md` de `@rssbr/state-store` para URL absoluta do GitHub (compatível com a página do pacote no `npmjs.com`).
+
 ## [2.0.1] - 2026-12-26 (`@rssbr/state-store@2.0.1` · `@rssbr/audio@1.0.1`)
 ### Adicionado
 - Nova biblioteca **`@rssbr/audio` (`v1.0.0` → `v1.0.1`)** em `projects/rss-audio`: serviço de áudio híbrido (`HTMLAudioElement` + sintetizador Web Audio API) zero-dependency e SSR-safe com Signals (`AudioSettingsService`, `AudioService<T>`, `AudioPlayerService`, `provideRssAudio`, `AUDIO_PRESETS`), persistência de mute/volume com sincronização entre abas e throttling por ação.

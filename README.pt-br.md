@@ -19,8 +19,8 @@
 
 | Biblioteca | Versão  | NPM | Descrição |
 | :--- |:--------| :--- | :--- |
-| **`rss-state-store`** | `2.0.1` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
-| **`rss-audio`** | `1.0.1` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
+| **`rss-state-store`** | `2.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
+| **`rss-audio`** | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
