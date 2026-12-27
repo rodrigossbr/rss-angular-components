@@ -9,8 +9,14 @@ describe('CodeSnippet', () => {
     }).compileComponents();
   });
 
-  it('should render title, language, code, and copy to clipboard', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('should render title, language, code, copy to clipboard, and handle errors/missing clipboard', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('fail'));
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
       configurable: true,
@@ -28,5 +34,18 @@ describe('CodeSnippet', () => {
     await fixture.componentInstance.copyCode();
     expect(writeText).toHaveBeenCalledWith('const x = 1;');
     expect(fixture.componentInstance.copied()).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(fixture.componentInstance.copied()).toBe(false);
+
+    await fixture.componentInstance.copyCode();
+    expect(fixture.componentInstance.copied()).toBe(false);
+
+    Object.defineProperty(navigator, 'clipboard', {
+      value: undefined,
+      configurable: true,
+    });
+    await fixture.componentInstance.copyCode();
+    expect(fixture.componentInstance.copied()).toBe(false);
   });
 });

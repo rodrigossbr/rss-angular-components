@@ -63,17 +63,19 @@ Use the commands below to manage the workspace through the terminal:
 Code quality is enforced with strict ESLint (`typescript-eslint` + `angular-eslint`) and Vitest with V8 coverage thresholds:
 
 ```bash
-# Lint the library with strict TypeScript & Angular rules
-npm run lint:lib:rss-state-store
+# Lint libraries and demo app with strict TypeScript & Angular rules
+npm run lint
 
-# Run library tests with coverage report
+# Run library tests with coverage reports
 npm run test:coverage:rss-state-store
+npm run test:coverage:rss-audio
 
-# Run all workspace tests (demo app + library)
+# Run all workspace tests (demo app + libraries)
 npx ng test --watch=false
 
-# Build the library package (APF)
+# Build library packages (APF)
 npm run build:lib:rss-state-store
+npm run build:lib:rss-audio
 ```
 
 <div align="center">

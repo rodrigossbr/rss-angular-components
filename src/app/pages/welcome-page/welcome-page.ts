@@ -90,8 +90,10 @@ export class WelcomePage {
   ];
 
   protected copyInstall(lib: LibraryCard): void {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(lib.installCmd).catch(() => undefined);
+    const clipboard =
+      typeof navigator !== 'undefined' ? (navigator as Partial<Navigator>).clipboard : undefined;
+    if (clipboard) {
+      void clipboard.writeText(lib.installCmd).catch(() => undefined);
     }
     this.copiedId.set(lib.id);
     setTimeout(() => {

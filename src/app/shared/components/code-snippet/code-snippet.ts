@@ -13,11 +13,13 @@ export class CodeSnippet {
   public readonly copied = signal(false);
 
   public async copyCode(): Promise<void> {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) {
+    const clipboard =
+      typeof navigator !== 'undefined' ? (navigator as Partial<Navigator>).clipboard : undefined;
+    if (!clipboard) {
       return;
     }
     try {
-      await navigator.clipboard.writeText(this.code());
+      await clipboard.writeText(this.code());
       this.copied.set(true);
       setTimeout(() => {
         this.copied.set(false);

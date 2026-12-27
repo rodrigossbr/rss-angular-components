@@ -44,5 +44,13 @@ describe('AudioPage', () => {
     muteBtn?.click();
     await fixture.whenStable();
     expect(player.isMuted()).toBe(true);
+
+    const slider = el.querySelector<HTMLInputElement>('input[type="range"]');
+    if (slider) {
+      slider.value = '0.4';
+      slider.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+    }
+    expect(player.volume()).toBeCloseTo(0.4);
   });
 });

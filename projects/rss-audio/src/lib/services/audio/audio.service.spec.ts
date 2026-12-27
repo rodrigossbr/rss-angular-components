@@ -313,4 +313,34 @@ describe('AudioService', () => {
     }).not.toThrow();
     noHtmlAudioService.ngOnDestroy();
   });
+
+  it('should cover default file options, Date.now throttle fallback, non-promise play, and closed context', () => {
+    TestBed.configureTestingModule({
+      providers: [TestAudioService],
+    });
+    const service = TestBed.inject(TestAudioService);
+
+    service.registerAction({
+      action: 'dynamic',
+      path: 'assets/default.ogg',
+    });
+    const defaultAudio = createdAudios[createdAudios.length - 1];
+    expect(defaultAudio.loop).toBe(false);
+    expect(defaultAudio.volume).toBeCloseTo(1);
+
+    defaultAudio.play.mockReturnValueOnce(undefined);
+    service.play('dynamic');
+    expect(defaultAudio.play).toHaveBeenCalledTimes(1);
+
+    service.setVolume(0.5);
+    TestBed.tick();
+    expect(defaultAudio.volume).toBeCloseTo(0.5);
+
+    service.play('throttled');
+    expect(mockCtx.createOscillator).toHaveBeenCalledTimes(1);
+
+    mockCtx.state = 'closed';
+    service.ngOnDestroy();
+    expect(mockCtx.close).not.toHaveBeenCalled();
+  });
 });

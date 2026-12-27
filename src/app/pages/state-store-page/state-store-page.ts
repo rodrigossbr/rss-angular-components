@@ -7,10 +7,10 @@ import { JsonSection } from '../../shared/components/json-section/json-section';
 import { STATE_STORE_CODE_EXAMPLES } from './data/code-examples.data';
 import { CartItem } from './models/cart.model';
 import { SearchFiltersState } from './models/search-filters.model';
-import { CartStore } from './stores/cart.store';
-import { FILTERS_DEMO_TTL_MS, SearchFiltersStore } from './stores/search-filters.store';
-import { UserSettingsStore } from './stores/user-settings.store';
-import { VolatileCounterStore } from './stores/volatile-counter.store';
+import { CartStore } from './stores/cart/cart.store';
+import { FILTERS_DEMO_TTL_MS, SearchFiltersStore } from './stores/search-filters/search-filters.store';
+import { UserSettingsStore } from './stores/user-settings/user-settings.store';
+import { VolatileCounterStore } from './stores/volatile-counter/volatile-counter.store';
 
 export type DemoTab = 'settings' | 'cart' | 'ttl' | 'memory';
 

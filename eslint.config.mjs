@@ -57,7 +57,29 @@ export default tseslint.config(
     },
   },
   {
-    files: ['projects/rss-state-store/src/**/*.spec.ts', 'projects/rss-audio/src/**/*.spec.ts'],
+    files: ['src/**/*.ts'],
+    extends: [
+      eslint.configs.recommended,
+      ...tseslint.configs.strictTypeChecked,
+      ...tseslint.configs.stylisticTypeChecked,
+      ...angular.configs.tsRecommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-extraneous-class': 'off',
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        { allowNumber: true, allowBoolean: true },
+      ],
+    },
+  },
+  {
+    files: ['projects/rss-state-store/src/**/*.spec.ts', 'projects/rss-audio/src/**/*.spec.ts', 'src/**/*.spec.ts'],
     rules: {
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/unbound-method': 'off',

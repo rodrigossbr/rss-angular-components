@@ -9,6 +9,11 @@ interface WebkitWindow {
   webkitAudioContext?: typeof AudioContext;
 }
 
+interface RegisteredHtmlAudio {
+  readonly element: HTMLAudioElement;
+  readonly baseVolume: number;
+}
+
 const MIN_RAMP_VALUE = 0.001;
 
 @Injectable()
@@ -18,7 +23,7 @@ export abstract class AudioService<T extends string> implements OnDestroy {
 
   protected readonly settings = inject(AudioSettingsService);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly sounds: Partial<Record<T, HTMLAudioElement>> = {};
+  private readonly sounds = new Map<T, RegisteredHtmlAudio>();
   private readonly actions: Partial<Record<T, AudioAction<T>>> = {};
   private readonly lastPlayedAt: Partial<Record<T, number>> = {};
   private audioContext: AudioContext | null = null;
@@ -53,14 +58,20 @@ export abstract class AudioService<T extends string> implements OnDestroy {
 
   public registerAction(action: AudioAction<T>): void {
     this.actions[action.action] = action;
-    if (!('path' in action) || !this.isBrowser() || typeof Audio === 'undefined') {
+    if (!('path' in action)) {
+      this.sounds.delete(action.action);
       return;
     }
 
+    if (!this.isBrowser() || typeof Audio === 'undefined') {
+      return;
+    }
+
+    const baseVolume = this.clampUnit(action.volume ?? 1);
     const audio = new Audio(action.path);
     audio.loop = action.loop ?? false;
-    audio.volume = this.clampUnit(action.volume ?? 1) * this.volume();
-    this.sounds[action.action] = audio;
+    audio.volume = baseVolume * this.volume();
+    this.sounds.set(action.action, { element: audio, baseVolume });
   }
 
   public play(keyAction: T, options?: AudioPlayOptions): void {
@@ -168,10 +179,10 @@ export abstract class AudioService<T extends string> implements OnDestroy {
 
   public stop(keyAction?: T): void {
     if (keyAction !== undefined) {
-      const sound = this.sounds[keyAction];
+      const sound = this.sounds.get(keyAction);
       if (sound) {
-        sound.pause();
-        sound.currentTime = 0;
+        sound.element.pause();
+        sound.element.currentTime = 0;
       }
       return;
     }
@@ -204,17 +215,16 @@ export abstract class AudioService<T extends string> implements OnDestroy {
 
   protected playAction(action: AudioAction<T>, volumeOverride?: number): void {
     if ('path' in action) {
-      const sound = this.sounds[action.action];
+      const sound = this.sounds.get(action.action);
       if (!sound) {
         return;
       }
 
-      const baseVolume = this.clampUnit(action.volume ?? 1);
       const overrideScale = volumeOverride !== undefined ? this.clampUnit(volumeOverride) : 1;
-      sound.volume = this.clampUnit(baseVolume * overrideScale * this.volume());
-      sound.currentTime = 0;
+      sound.element.volume = this.clampUnit(sound.baseVolume * overrideScale * this.volume());
+      sound.element.currentTime = 0;
 
-      const playResult = sound.play() as Promise<void> | undefined;
+      const playResult = sound.element.play() as Promise<void> | undefined;
       void playResult?.catch(() => undefined);
       return;
     }
@@ -223,11 +233,9 @@ export abstract class AudioService<T extends string> implements OnDestroy {
   }
 
   protected stopAllSounds(): void {
-    Object.values<HTMLAudioElement | undefined>(this.sounds).forEach((sound) => {
-      if (sound) {
-        sound.pause();
-        sound.currentTime = 0;
-      }
+    this.sounds.forEach(({ element }) => {
+      element.pause();
+      element.currentTime = 0;
     });
   }
 
@@ -239,12 +247,8 @@ export abstract class AudioService<T extends string> implements OnDestroy {
   }
 
   private syncFileVolumes(masterVolume: number): void {
-    (Object.keys(this.sounds) as T[]).forEach((key) => {
-      const sound = this.sounds[key];
-      const action = this.actions[key];
-      if (sound && action && 'path' in action) {
-        sound.volume = this.clampUnit((action.volume ?? 1) * masterVolume);
-      }
+    this.sounds.forEach(({ element, baseVolume }) => {
+      element.volume = this.clampUnit(baseVolume * masterVolume);
     });
   }
 

@@ -67,6 +67,16 @@ describe('StateStorePage', () => {
 
     component.removeActiveUserCart();
     expect(component.savedCartUsers()['1']).toBe(false);
+
+    // Entradas vazias devem ser ignoradas
+    component.switchCartUser('   ');
+    component.customKeyInput.set('   ');
+    component.applyCustomKeyInput();
+    expect(component.activeCartUser()).toBe('1');
+
+    component.addToCart(product);
+    component.clearAllAppPrefix();
+    expect(component.cartStore.totalItems()).toBe(0);
   });
 
   it('should switch to ttl tab, persist filters with TTL envelope, and inspect status', () => {
@@ -82,6 +92,13 @@ describe('StateStorePage', () => {
 
     component.clearFilters();
     expect(component.filtersStore.state().query).toBe('');
+
+    component.checkTtlStatus();
+    expect(component.ttlStatusMessage()).toContain('expirado');
+
+    localStorage.setItem('rss-app:search-filters', '{invalid-json');
+    component.refreshTtlInspection();
+    expect(component.rawTtlStoragePayload()).toBe('{invalid-json');
   });
 
   it('should switch to memory tab and demonstrate initialEmit=false, silent updates, and primitive guard', () => {
@@ -101,5 +118,9 @@ describe('StateStorePage', () => {
 
     component.testPrimitivePartialGuard();
     expect(component.primitiveGuardMessage()).toContain('plain object states');
+
+    component.clearCounterLog();
+    expect(component.counterEmissionsLog()).toEqual([]);
+    expect(component.primitiveGuardMessage()).toBeNull();
   });
 });

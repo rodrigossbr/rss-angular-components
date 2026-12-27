@@ -63,17 +63,19 @@ Utilize os comandos abaixo para gerenciar o workspace através do terminal:
 A qualidade do código é garantida com ESLint estrito (`typescript-eslint` + `angular-eslint`) e Vitest com cobertura V8 e thresholds mínimos:
 
 ```bash
-# Executar ESLint estrito na biblioteca
-npm run lint:lib:rss-state-store
+# Executar ESLint estrito nas bibliotecas e no app demo
+npm run lint
 
-# Executar testes da biblioteca com relatório de cobertura
+# Executar testes das bibliotecas com relatório de cobertura
 npm run test:coverage:rss-state-store
+npm run test:coverage:rss-audio
 
-# Executar todos os testes do workspace (app demo + biblioteca)
+# Executar todos os testes do workspace (app demo + bibliotecas)
 npx ng test --watch=false
 
-# Compilar o pacote da biblioteca (APF)
+# Compilar os pacotes das bibliotecas (APF)
 npm run build:lib:rss-state-store
+npm run build:lib:rss-audio
 ```
 
 <div align="center">

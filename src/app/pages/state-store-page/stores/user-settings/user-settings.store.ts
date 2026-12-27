@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StateStoreService } from 'rss-state-store';
-import { UserSettings } from '../models/user-settings.model';
+import { UserSettings } from '../../models/user-settings.model';
 
 @Injectable({
   providedIn: 'root',

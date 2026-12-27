@@ -29,6 +29,9 @@ jobs:
       - name: Lint @rssbr/audio
         run: npm run lint:lib:rss-audio
 
+      - name: Lint demo application
+        run: npm run lint:demo
+
       - name: Run @rssbr/state-store tests and enforce coverage thresholds
         run: npm run test:coverage:rss-state-store
 

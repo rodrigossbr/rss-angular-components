@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StateStoreService } from 'rss-state-store';
-import { SearchFiltersState } from '../models/search-filters.model';
+import { SearchFiltersState } from '../../models/search-filters.model';
 
 export const FILTERS_DEMO_TTL_MS = 15_000;
 

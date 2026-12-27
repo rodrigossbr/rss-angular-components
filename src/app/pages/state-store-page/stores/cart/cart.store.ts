@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { StateStoreService } from 'rss-state-store';
-import { CartItem, CartState } from '../models/cart.model';
+import { CartItem, CartState } from '../../models/cart.model';
 
 @Injectable({
   providedIn: 'root',
