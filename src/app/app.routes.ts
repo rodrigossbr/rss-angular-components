@@ -17,6 +17,11 @@ export const routes: Routes = [
       {
         path: 'audio',
         loadComponent: () => import('./pages/audio-page/audio-page').then(c => c.AudioPage)
+      },
+      {
+        path: 'image-viewer',
+        loadComponent: () =>
+          import('./pages/image-viewer-page/image-viewer-page').then(c => c.ImageViewerPage)
       }
     ]
   },

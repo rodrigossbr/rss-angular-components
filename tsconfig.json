@@ -17,6 +17,9 @@
       ],
       "rss-audio": [
         "./projects/rss-audio/src/public-api.ts"
+      ],
+      "rss-image-viewer": [
+        "./projects/rss-image-viewer/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -49,6 +52,12 @@
     },
     {
       "path": "./projects/rss-audio/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-image-viewer/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-image-viewer/tsconfig.spec.json"
     }
   ]
 }

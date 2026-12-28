@@ -37,7 +37,8 @@ describe('WelcomePage', () => {
     expect(el.textContent).toContain('RSS Angular Components');
     expect(el.textContent).toContain('@rssbr/state-store');
     expect(el.textContent).toContain('@rssbr/audio');
-    expect(el.querySelectorAll('.library-card')).toHaveLength(2);
+    expect(el.textContent).toContain('@rssbr/image-viewer');
+    expect(el.querySelectorAll('.library-card')).toHaveLength(3);
     expect(el.querySelectorAll('.pillar-card')).toHaveLength(4);
 
     const copyBtn = el.querySelector<HTMLButtonElement>('.copy-btn');

@@ -21,6 +21,7 @@
 | :--- |:--------| :--- | :--- |
 | **`rss-state-store`** | `2.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Lightweight SSR-safe reactive state management (Signals + RxJS) with persistence, TTL & cross-tab sync (Angular 17+). |
 | **`rss-audio`** | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Zero-dependency SSR-safe Angular audio & Web Audio API synthesizer with Signals, global mute/volume sync, throttling, and built-in presets (Angular 17+). |
+| **`rss-image-viewer`** | `1.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer) | Zero-dependency SSR-safe Angular image gallery, e-commerce hover magnifier lens & fullscreen lightbox with Signals, zoom, 90° rotation, 60 FPS pointer pan, and keyboard shortcuts (Angular 17+). |
 
 ## 📂 Workspace Structure
 
@@ -29,11 +30,13 @@ The project is organized to separate infrastructure libraries from demonstration
 ### 🏗️ Libraries (`/projects`)
 * **`rss-state-store`**: Core library for reactive state management available in the `@rssbr` scope.
 * **`rss-audio`**: Zero-dependency audio playback and Web Audio API synthesizer library available in the `@rssbr` scope.
+* **`rss-image-viewer`**: Zero-dependency image viewer, hover magnifier, and fullscreen lightbox library available in the `@rssbr` scope.
 
 ### 🖥️ Demo Application (`/src/app`)
 * **`pages/`**: Pages dedicated to testing functionalities in real-time.
   * `state-store-page`: Practical demonstration of the state library.
   * `audio-page`: Interactive Web Audio soundboard, volume/mute controls, and custom synth playground.
+  * `image-viewer-page`: Interactive gallery, hover magnifier lens, and lightbox playground with live controls.
   * `home-page` / `welcome-page`: Initial navigation interfaces.
 * **`shared/`**: Reusable support components within the demo, such as `json-section`.
 
@@ -69,6 +72,7 @@ npm run lint
 # Run library tests with coverage reports
 npm run test:coverage:rss-state-store
 npm run test:coverage:rss-audio
+npm run test:coverage:rss-image-viewer
 
 # Run all workspace tests (demo app + libraries)
 npx ng test --watch=false
@@ -76,6 +80,7 @@ npx ng test --watch=false
 # Build library packages (APF)
 npm run build:lib:rss-state-store
 npm run build:lib:rss-audio
+npm run build:lib:rss-image-viewer
 ```
 
 <div align="center">

@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map, startWith } from 'rxjs';
 import rootPkg from '../../../../package.json';
 import audioPkg from '../../../../projects/rss-audio/package.json';
+import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundThemeService } from '../../shared/services/playground-theme/playground-theme.service';
 import { PageLink } from './models/page-link.model';
@@ -56,6 +57,15 @@ export class HomePage {
       icon: 'img/audio-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/audio',
       description: 'Serviço de áudio e sintetizador Web Audio API zero-dependency com Signals.',
+    },
+    {
+      path: '/image-viewer',
+      title: 'Image Viewer',
+      packageName: '@rssbr/image-viewer',
+      version: imageViewerPkg.version,
+      icon: 'img/image-viewer-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/image-viewer',
+      description: 'Galeria de imagens, lupa no hover e lightbox com zoom, rotação e pan.',
     },
   ];
 

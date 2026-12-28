@@ -1,0 +1,43 @@
+{
+  "name": "@rssbr/image-viewer",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/master/projects/rss-image-viewer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "directory": "projects/rss-image-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular image viewer & lightbox component with Signals, e-commerce hover magnifier lens, multi-position thumbnails, wheel/button zoom, 90-degree rotation, 60 FPS pointer drag-to-pan, and full keyboard navigation.",
+  "keywords": [
+    "angular",
+    "image-viewer",
+    "gallery",
+    "lightbox",
+    "magnifier",
+    "zoom",
+    "pan",
+    "draggable",
+    "signals",
+    "zoneless",
+    "ssr",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

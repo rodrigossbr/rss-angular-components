@@ -21,6 +21,7 @@
 | :--- |:--------| :--- | :--- |
 | **`rss-state-store`** | `2.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
 | **`rss-audio`** | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
+| **`rss-image-viewer`** | `1.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer) | Visualizador de imagens e lightbox zero-dependency e SSR-safe com Signals, lupa magnifier no hover, miniaturas em 5 posições, zoom por botão/scroll, rotação 90°, pan 60 FPS e teclado (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
@@ -29,11 +30,13 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
 ### 🏗️ Bibliotecas (`/projects`)
 * **`rss-state-store`**: Biblioteca core para gerenciamento de estado reativo disponível no escopo `@rssbr`.
 * **`rss-audio`**: Biblioteca zero-dependency de áudio e síntese Web Audio API disponível no escopo `@rssbr`.
+* **`rss-image-viewer`**: Biblioteca zero-dependency de galeria de imagens, lupa no hover e lightbox em tela cheia disponível no escopo `@rssbr`.
 
 ### 🖥️ Aplicação de Demo (`/src/app`)
 * **`pages/`**: Páginas dedicadas a testar as funcionalidades em tempo real.
   * `state-store-page`: Demonstração prática da biblioteca de estado.
   * `audio-page`: Soundboard interativo de presets Web Audio, controles de volume/mute e laboratório de síntese.
+  * `image-viewer-page`: Galeria interativa com lupa magnifier no hover, lightbox e controles ao vivo de perspectiva e miniaturas.
   * `home-page` / `welcome-page`: Interfaces de navegação inicial.
 * **`shared/`**: Componentes de suporte reutilizáveis dentro da demo como o `json-section`.
 
@@ -69,6 +72,7 @@ npm run lint
 # Executar testes das bibliotecas com relatório de cobertura
 npm run test:coverage:rss-state-store
 npm run test:coverage:rss-audio
+npm run test:coverage:rss-image-viewer
 
 # Executar todos os testes do workspace (app demo + bibliotecas)
 npx ng test --watch=false
@@ -76,6 +80,7 @@ npx ng test --watch=false
 # Compilar os pacotes das bibliotecas (APF)
 npm run build:lib:rss-state-store
 npm run build:lib:rss-audio
+npm run build:lib:rss-image-viewer
 ```
 
 <div align="center">

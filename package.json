@@ -1,6 +1,6 @@
 {
   "name": "rss-angular-components",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-angular-components#readme",
@@ -11,13 +11,16 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
   },
-  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store e @rssbr/audio) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
+  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio e @rssbr/image-viewer) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
   "keywords": [
     "angular",
     "monorepo",
     "state-management",
     "audio",
     "web-audio-api",
+    "image-viewer",
+    "lightbox",
+    "zoom",
     "signals",
     "typescript-library",
     "reactive-programming",
@@ -31,7 +34,7 @@
     "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-components/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:demo",
+    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:demo",
     "lint:demo": "eslint \"src/**/*.ts\"",
     "build:lib:rss-state-store": "ng build rss-state-store",
     "lint:lib:rss-state-store": "eslint \"projects/rss-state-store/src/**/*.ts\"",
@@ -49,7 +52,16 @@
     "test:lib:watch:rss-audio": "vitest --config projects/rss-audio/vitest.config.ts",
     "test:coverage:rss-audio": "vitest run --config projects/rss-audio/vitest.config.ts --coverage",
     "test:coverage:open:rss-audio": "open-cli coverage/rss-audio/index.html",
-    "update-readme:lib:rss-audio": "node scripts/update-readme-version.js rss-audio"
+    "update-readme:lib:rss-audio": "node scripts/update-readme-version.js rss-audio",
+    "build:lib:rss-image-viewer": "ng build rss-image-viewer",
+    "lint:lib:rss-image-viewer": "eslint \"projects/rss-image-viewer/src/**/*.ts\"",
+    "pack:lib:rss-image-viewer": "npm run build:lib:rss-image-viewer && cd dist/rss-image-viewer && npm pack --dry-run",
+    "publish:lib:rss-image-viewer": "npm run lint:lib:rss-image-viewer && npm run test:coverage:rss-image-viewer && npm run update-readme:lib:rss-image-viewer && npm run build:lib:rss-image-viewer && cd dist/rss-image-viewer && npm publish --access public --registry=https://registry.npmjs.org/",
+    "test:lib:rss-image-viewer": "ng test rss-image-viewer --watch=false",
+    "test:lib:watch:rss-image-viewer": "ng test rss-image-viewer",
+    "test:coverage:rss-image-viewer": "ng test rss-image-viewer --watch=false --coverage",
+    "test:coverage:open:rss-image-viewer": "open-cli coverage/rss-image-viewer/index.html",
+    "update-readme:lib:rss-image-viewer": "node scripts/update-readme-version.js rss-image-viewer"
   },
   "prettier": {
     "printWidth": 100,

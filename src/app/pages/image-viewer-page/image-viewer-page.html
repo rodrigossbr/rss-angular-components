@@ -1,0 +1,145 @@
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img
+        ngSrc="img/image-viewer-icon.png"
+        width="44"
+        height="44"
+        priority
+        alt="@rssbr/image-viewer"
+      />
+      <div>
+        <h2>&#64;rssbr/image-viewer — Demonstração Interativa</h2>
+        <p>
+          Galeria de imagens, lupa magnifier estilo e-commerce e lightbox em tela cheia
+          zero-dependency e SSR-safe para Angular, com Signals, zoom por botão/scroll, rotação 90°,
+          arraste (pan) a 60 FPS com Pointer Events e atalhos de teclado.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Configuração ao Vivo</h3>
+        <small class="subtitle">
+          Ajuste a posição das miniaturas, a perspectiva, a escala da lupa e os recursos do lightbox
+          em tempo real.
+        </small>
+      </div>
+      <span class="badge active">Zero-Dependency</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="field">
+        <label for="iv-size">Perspectiva (<code>size</code>)</label>
+        <select id="iv-size" [ngModel]="size()" (ngModelChange)="size.set($event)">
+          @for (s of sizes; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="iv-pos">Miniaturas (<code>thumbnailPosition</code>)</label>
+        <select
+          id="iv-pos"
+          [ngModel]="thumbnailPosition()"
+          (ngModelChange)="thumbnailPosition.set($event)"
+        >
+          @for (pos of positions; track pos) {
+            <option [value]="pos">{{ pos }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="iv-zoom">
+          Escala da Lupa: <strong>{{ magnifierScale() }}x</strong>
+        </label>
+        <input
+          id="iv-zoom"
+          type="range"
+          min="1.5"
+          max="4"
+          step="0.5"
+          [ngModel]="magnifierScale()"
+          (ngModelChange)="magnifierScale.set(+$event)"
+        />
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="enableMagnifier()"
+          (ngModelChange)="enableMagnifier.set($event)"
+        />
+        <span>Lupa no Hover</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="enableLightbox()"
+          (ngModelChange)="enableLightbox.set($event)"
+        />
+        <span>Lightbox Expandido</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="enableRotate()"
+          (ngModelChange)="enableRotate.set($event)"
+        />
+        <span>Rotação 90°</span>
+      </label>
+    </div>
+
+    <p class="status-banner">Último evento: {{ lastEvent() }}</p>
+  </section>
+
+  <section class="card-preview viewer-stage-card">
+    <div class="card-header">
+      <div>
+        <h3>Visualizador Interativo (<code>&lt;rss-image-viewer&gt;</code>)</h3>
+        <small class="subtitle">
+          Passe o cursor sobre a imagem para ativar a lupa ou clique para abrir o lightbox (atalhos:
+          <code>Esc</code>, <code>←</code>, <code>→</code>, <code>+</code>, <code>-</code>,
+          <code>R</code>, <code>0</code> e scroll do mouse).
+        </small>
+      </div>
+      <span class="badge">Imagem {{ selectedIndex() + 1 }} / {{ gallery.length }}</span>
+    </div>
+
+    <div class="viewer-host">
+      <rss-image-viewer
+        [images]="gallery"
+        [(selectedIndex)]="selectedIndex"
+        [size]="size()"
+        [thumbnailPosition]="thumbnailPosition()"
+        [enableMagnifier]="enableMagnifier()"
+        [magnifierScale]="magnifierScale()"
+        [enableLightbox]="enableLightbox()"
+        [enableRotate]="enableRotate()"
+        (imageSelected)="onImageSelected($event)"
+        (lightboxOpened)="onLightboxOpened($event)"
+        (lightboxClosed)="onLightboxClosed()"
+      />
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Como usar</h3>
+        <small class="subtitle">Instale com <code>npm install &#64;rssbr/image-viewer</code></small>
+      </div>
+    </div>
+
+    <pre class="code-box"><code>{{ usageSnippet }}</code></pre>
+  </section>
+</div>

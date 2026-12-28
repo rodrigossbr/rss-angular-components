@@ -4,6 +4,13 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] - 2026-12-27 (`@rssbr/image-viewer@1.0.0`)
+### Adicionado
+- Nova biblioteca **`@rssbr/image-viewer` (`v1.0.0`)** em `projects/rss-image-viewer`: visualizador de imagens e lightbox standalone zero-dependency e SSR-safe com Signals (`RssImageViewerComponent`, `RssThumbnailListComponent`, `RssImageLightboxComponent`, `RssZoomControlsComponent`, `RssDraggableDirective`).
+- Recursos completos: lupa magnifier no hover via `getBoundingClientRect()`, miniaturas em 5 posições (`left`, `right`, `bottom`, `top`, `none`), perspectivas (`small`, `medium`, `large`, `responsive`), zoom por botão e scroll do mouse, rotação ±90°, pan a 60 FPS com Pointer Events (`translate3d`), atalhos de teclado (`Esc`, `←`, `→`, `+`, `-`, `R`, `0`) e estilização por variáveis CSS (`--rss-iv-*`).
+- Nova página de demonstração interativa **`/image-viewer`** com galeria de imagens, controles ao vivo de perspectiva/miniaturas/lupa/rotação e novo card na página inicial.
+- Integração de `@rssbr/image-viewer` no `.github/workflows/ci.yml`, `.github/workflows/publish-lib.yml` (publicação condicional no npm por versão), `package.json`, `angular.json`, `tsconfig.json`, `eslint.config.mjs` e documentação bilíngue.
+
 ## [2.0.2] - 2026-12-26 (`@rssbr/state-store@2.0.2` · `@rssbr/audio@1.0.2`)
 ### Adicionado
 - ESLint estrito estendido para toda a aplicação demo (`src/**/*.ts`) com scripts `lint:demo` e `lint` unificado, integrados ao workflow `.github/workflows/ci.yml`.

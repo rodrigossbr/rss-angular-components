@@ -126,6 +126,32 @@
           }
         }
       }
+    },
+    "rss-image-viewer": {
+      "projectType": "library",
+      "root": "projects/rss-image-viewer",
+      "sourceRoot": "projects/rss-image-viewer/src",
+      "prefix": "rss",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/rss-image-viewer/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/rss-image-viewer/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/rss-image-viewer/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

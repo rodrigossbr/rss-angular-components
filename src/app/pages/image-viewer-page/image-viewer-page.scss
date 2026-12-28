@@ -1,0 +1,78 @@
+.demo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    color: var(--app-text-secondary);
+  }
+
+  select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface-alt);
+    color: var(--app-text);
+    font-size: 0.88rem;
+  }
+}
+
+.toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewer-stage-card {
+  overflow: visible;
+}
+
+.viewer-host {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  --rss-iv-surface: var(--app-surface-alt);
+  --rss-iv-border: var(--app-border);
+  --rss-iv-accent: var(--app-primary);
+  --rss-iv-text: var(--app-text);
+  --rss-iv-muted: var(--app-text-secondary);
+}
+
+.code-box {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #080e1c;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}

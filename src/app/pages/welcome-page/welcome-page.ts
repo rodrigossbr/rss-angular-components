@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import audioPkg from '../../../../projects/rss-audio/package.json';
+import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 
 interface LibraryCard {
@@ -86,6 +87,19 @@ export class WelcomePage {
       summary:
         'Motor de áudio zero-dependency com suporte híbrido para arquivos de som e sintetizador Web Audio API nativo (osciladores, rampas e ruído filtrado), controle global de mute/volume com Signals, throttling por ação e 10 presets prontos.',
       highlights: ['Zero-Dependency', 'Web Audio Synth', '10 Presets UI/Retro', 'Throttling'],
+    },
+    {
+      id: 'image-viewer',
+      title: 'Image Viewer',
+      packageName: '@rssbr/image-viewer',
+      version: imageViewerPkg.version,
+      icon: 'img/image-viewer-icon.png',
+      route: '/image-viewer',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/image-viewer',
+      installCmd: 'npm install @rssbr/image-viewer',
+      summary:
+        'Visualizador de imagens e lightbox zero-dependency e SSR-safe para Angular, com lupa magnifier estilo e-commerce no hover, miniaturas em 5 posições, zoom por botão/scroll, rotação 90°, pan a 60 FPS com Pointer Events e atalhos de teclado.',
+      highlights: ['Lupa no Hover', 'Lightbox + Zoom', 'Pan 60 FPS', 'Zero-Dependency'],
     },
   ];
 
