@@ -33,7 +33,10 @@
 
     <div class="controls-row">
       <div class="field">
-        <label for="iv-size">Perspectiva (<code>size</code>)</label>
+        <label for="iv-size">
+          <span>Perspectiva</span>
+          <code>size</code>
+        </label>
         <select id="iv-size" [ngModel]="size()" (ngModelChange)="size.set($event)">
           @for (s of sizes; track s) {
             <option [value]="s">{{ s }}</option>
@@ -42,7 +45,10 @@
       </div>
 
       <div class="field">
-        <label for="iv-pos">Miniaturas (<code>thumbnailPosition</code>)</label>
+        <label for="iv-pos">
+          <span>Miniaturas</span>
+          <code>thumbnailPosition</code>
+        </label>
         <select
           id="iv-pos"
           [ngModel]="thumbnailPosition()"
@@ -55,7 +61,10 @@
       </div>
 
       <div class="field">
-        <label for="iv-mag-pos">Quadro de Zoom (<code>magnifierPosition</code>)</label>
+        <label for="iv-mag-pos">
+          <span>Quadro de Zoom</span>
+          <code>magnifierPosition</code>
+        </label>
         <select
           id="iv-mag-pos"
           [ngModel]="magnifierPosition()"
@@ -69,7 +78,10 @@
 
       <div class="field">
         <label for="iv-zoom">
-          Escala da Lupa: <strong>{{ magnifierScale() }}x</strong>
+          <span>
+            Escala da Lupa: <strong>{{ magnifierScale() }}x</strong>
+          </span>
+          <code>magnifierScale</code>
         </label>
         <input
           id="iv-zoom"
