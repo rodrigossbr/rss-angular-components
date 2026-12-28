@@ -48,7 +48,7 @@ describe('RssDraggableDirective', () => {
 
     // Pointer up ends drag; subsequent move does nothing
     document.dispatchEvent(new MouseEvent('pointerup'));
-    document.dispatchEvent(new MouseEvent('pointerup'));
+    document.dispatchEvent(new MouseEvent('pointercancel'));
     document.dispatchEvent(new MouseEvent('pointermove', { clientX: 100, clientY: 100 }));
     expect(fixture.componentInstance.lastPos()).toEqual({ x: 35, y: 50 });
 

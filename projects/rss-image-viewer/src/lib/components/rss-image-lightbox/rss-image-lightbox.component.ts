@@ -275,7 +275,7 @@ export class RssImageLightboxComponent {
       return null;
     }
     const clamped = this.clampIndex(this.activeIndex(), list.length);
-    return list[clamped] ?? null;
+    return list[clamped];
   });
 
   protected readonly imageTransform = computed(() => {

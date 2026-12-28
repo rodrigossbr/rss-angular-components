@@ -236,6 +236,17 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
           display: none;
         }
       }
+
+      @media (max-width: 768px) {
+        .rss-iv-container {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .rss-iv-stage {
+          width: 100% !important;
+        }
+      }
     `,
   ],
 })
@@ -255,7 +266,7 @@ export class RssImageViewerComponent {
 
   public readonly lightboxOpen = signal<boolean>(false);
 
-  protected readonly stageRef = viewChild<ElementRef<HTMLDivElement>>('stageRef');
+  protected readonly stageRef = viewChild.required<ElementRef<HTMLDivElement>>('stageRef');
   protected readonly hovering = signal<boolean>(false);
   protected readonly lensPos = signal<RssPoint>({ x: 0, y: 0 });
   protected readonly stageRect = signal<{ readonly width: number; readonly height: number }>({
@@ -276,7 +287,7 @@ export class RssImageViewerComponent {
     if (list.length === 0) {
       return null;
     }
-    return list[this.safeSelectedIndex()] ?? null;
+    return list[this.safeSelectedIndex()];
   });
 
   protected readonly stageWidthPx = computed<number | null>(() => {
@@ -362,12 +373,7 @@ export class RssImageViewerComponent {
       return;
     }
 
-    const stage = this.stageRef()?.nativeElement;
-    if (!stage) {
-      return;
-    }
-
-    const rect = stage.getBoundingClientRect();
+    const rect = this.stageRef().nativeElement.getBoundingClientRect();
     const width = rect.width || (this.stageWidthPx() ?? 600);
     const height = rect.height || this.stageHeightPx();
     this.stageRect.set({ width, height });

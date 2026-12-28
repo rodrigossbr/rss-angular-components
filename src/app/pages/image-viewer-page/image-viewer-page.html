@@ -132,14 +132,20 @@
     </div>
   </section>
 
-  <section class="card-preview">
-    <div class="card-header">
-      <div>
-        <h3>Como usar</h3>
-        <small class="subtitle">Instale com <code>npm install &#64;rssbr/image-viewer</code></small>
-      </div>
-    </div>
+  <app-json-section
+    title="Estado Reativo Atual do Visualizador (Signals)"
+    [data]="viewerStateSnapshot()"
+  />
 
-    <pre class="code-box"><code>{{ usageSnippet }}</code></pre>
+  <section class="code-examples-section">
+    <h3>Exemplos de Código</h3>
+    <app-code-snippet
+      title="Galeria completa com lupa e lightbox (<rss-image-viewer>)"
+      [code]="usageSnippet"
+    />
+    <app-code-snippet
+      title="Uso avulso da diretiva [rssDraggable] (Pointer Events 60 FPS)"
+      [code]="draggableSnippet"
+    />
   </section>
 </div>

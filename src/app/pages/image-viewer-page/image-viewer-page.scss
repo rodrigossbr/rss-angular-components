@@ -66,13 +66,13 @@
   --rss-iv-muted: var(--app-text-secondary);
 }
 
-.code-box {
-  margin: 0;
-  padding: 14px;
-  border-radius: 10px;
-  background: #080e1c;
-  color: #e2e8f0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  overflow-x: auto;
+.code-examples-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
 }

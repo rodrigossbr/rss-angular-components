@@ -58,5 +58,10 @@ describe('RssThumbnailListComponent', () => {
 
     el.querySelector<HTMLButtonElement>('[aria-label="Imagem anterior"]')?.click();
     expect(selectSpy).toHaveBeenLastCalledWith(1);
+
+    // Single image hides navigation buttons
+    fixture.componentRef.setInput('images', [SAMPLE_IMAGES[0]]);
+    fixture.detectChanges();
+    expect(el.querySelector('.rss-thumb-nav')).toBeNull();
   });
 });
