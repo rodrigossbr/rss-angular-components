@@ -1,0 +1,215 @@
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img ngSrc="img/camera-icon.png" width="44" height="44" priority alt="@rssbr/camera" />
+      <div>
+        <h2>&#64;rssbr/camera — Demonstração Interativa</h2>
+        <p>
+          Biblioteca de câmera inline e tela cheia zero-dependency e SSR-safe para Angular com
+          Signals, troca de câmeras WebRTC, overlays vetoriais de enquadramento
+          (documento/cartão/selfie/grade), contagem regressiva, lanterna e processamento Canvas.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Configuração ao Vivo</h3>
+        <small class="subtitle">
+          Ajuste o guia de enquadramento, a câmera, o temporizador e o formato de saída antes de
+          capturar.
+        </small>
+      </div>
+      <span class="badge active">Zero-Dependency</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="field">
+        <label for="cam-overlay">
+          <span>Guia / Moldura</span>
+          <code>overlay</code>
+        </label>
+        <select id="cam-overlay" [ngModel]="overlay()" (ngModelChange)="overlay.set($event)">
+          @for (ov of overlays; track ov) {
+            <option [value]="ov">{{ ov }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cam-facing">
+          <span>Câmera</span>
+          <code>facingMode</code>
+        </label>
+        <select id="cam-facing" [ngModel]="facingMode()" (ngModelChange)="facingMode.set($event)">
+          @for (mode of facingModes; track mode) {
+            <option [value]="mode">{{ mode }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cam-timer">
+          <span>Temporizador</span>
+          <code>countdownSeconds</code>
+        </label>
+        <select
+          id="cam-timer"
+          [ngModel]="countdownSeconds()"
+          (ngModelChange)="countdownSeconds.set(+$event)"
+        >
+          @for (sec of countdownOptions; track sec) {
+            <option [value]="sec">{{ sec === 0 ? 'Imediato (0s)' : sec + ' segundos' }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cam-format">
+          <span>Formato</span>
+          <code>imageFormat</code>
+        </label>
+        <select
+          id="cam-format"
+          [ngModel]="imageFormat()"
+          (ngModelChange)="imageFormat.set($event)"
+        >
+          @for (fmt of formats; track fmt) {
+            <option [value]="fmt">{{ fmt }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="requireConfirmation()"
+          (ngModelChange)="requireConfirmation.set($event)"
+        />
+        <span>Confirmar antes de salvar</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="mirrorFrontCamera()"
+          (ngModelChange)="mirrorFrontCamera.set($event)"
+        />
+        <span>Espelhar Selfie</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="shutterSoundEnabled()"
+          (ngModelChange)="shutterSoundEnabled.set($event)"
+        />
+        <span>Som de Obturador (&#64;rssbr/audio)</span>
+      </label>
+    </div>
+
+    <div class="toggles-row actions-bar">
+      <button type="button" class="action-pill primary" (click)="startSimulatedCamera()">
+        ▶ Modo Câmera Simulada (Sem Webcam)
+      </button>
+      <button type="button" class="action-pill" (click)="openFullscreen()">
+        ⛶ Abrir em Tela Cheia
+      </button>
+    </div>
+
+    <p class="status-banner">Último evento: {{ lastEvent() }}</p>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Câmera Interativa (<code>&lt;rss-camera&gt;</code>)</h3>
+        <small class="subtitle">
+          Clique em <strong>Ativar Câmera</strong> para usar sua webcam real (HTTPS/localhost) ou
+          use o <strong>Modo Câmera Simulada</strong> acima para testar captura e overlays sem
+          hardware.
+        </small>
+      </div>
+      <span class="badge">{{ captures().length }} captura(s)</span>
+    </div>
+
+    <div class="camera-stage-host">
+      <rss-camera
+        #cameraCmp
+        [(facingMode)]="facingMode"
+        [overlay]="overlay()"
+        [countdownSeconds]="countdownSeconds()"
+        [imageFormat]="imageFormat()"
+        [requireConfirmation]="requireConfirmation()"
+        [mirrorFrontCamera]="mirrorFrontCamera()"
+        (shutter)="onShutter()"
+        (captured)="onCaptured($event)"
+        (cameraError)="onCameraError($event)"
+      />
+    </div>
+  </section>
+
+  @if (fullscreenOpen()) {
+    <rss-camera
+      #fullscreenCameraCmp
+      [fullscreen]="true"
+      [autoStart]="true"
+      [(facingMode)]="facingMode"
+      [overlay]="overlay()"
+      [countdownSeconds]="countdownSeconds()"
+      [imageFormat]="imageFormat()"
+      [requireConfirmation]="requireConfirmation()"
+      [mirrorFrontCamera]="mirrorFrontCamera()"
+      (shutter)="onShutter()"
+      (captured)="onCaptured($event)"
+      (cameraError)="onCameraError($event)"
+      (closed)="closeFullscreen()"
+    />
+  }
+
+  @if (capturedGallery().length > 0) {
+    <section class="card-preview gallery-card">
+      <div class="card-header">
+        <div>
+          <h3>Fotos Capturadas (Integrado com <code>&lt;rss-image-viewer&gt;</code>)</h3>
+          <small class="subtitle">
+            Passe o mouse para usar a lupa ou clique para expandir no lightbox do
+            <code>&#64;rssbr/image-viewer</code>.
+          </small>
+        </div>
+        <button type="button" class="action-pill" (click)="clearCaptures()">Limpar Galeria</button>
+      </div>
+
+      <div class="captured-viewer-host">
+        <rss-image-viewer
+          [images]="capturedGallery()"
+          [(selectedIndex)]="selectedCaptureIndex"
+          size="medium"
+          thumbnailPosition="bottom"
+          magnifierPosition="inside"
+        />
+      </div>
+    </section>
+  }
+
+  <app-json-section
+    title="Estado Reativo Atual da Câmera (Signals)"
+    [data]="cameraStateSnapshot()"
+  />
+
+  <section class="code-examples-section">
+    <h3>Exemplos de Código</h3>
+    <app-code-snippet
+      title="Captura inline ou fullscreen com overlay (<rss-camera>)"
+      [code]="componentSnippet"
+    />
+    <app-code-snippet
+      title="Uso headless do serviço reativo (RssCameraService)"
+      [code]="serviceSnippet"
+    />
+  </section>
+</div>

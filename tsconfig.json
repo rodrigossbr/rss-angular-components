@@ -20,6 +20,9 @@
       ],
       "rss-image-viewer": [
         "./projects/rss-image-viewer/src/public-api.ts"
+      ],
+      "rss-camera": [
+        "./projects/rss-camera/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -58,6 +61,12 @@
     },
     {
       "path": "./projects/rss-image-viewer/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-camera/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-camera/tsconfig.spec.json"
     }
   ]
 }

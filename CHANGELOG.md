@@ -4,6 +4,14 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.0] - 2026-12-28 (`@rssbr/camera@1.0.0`)
+### Adicionado
+- Nova biblioteca **`@rssbr/camera` (`v1.0.0`)** em `projects/rss-camera`: câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals (`RssCameraComponent`, `RssCameraOverlayComponent`, `RssCameraService`, `RssImageProcessorService`).
+- Recursos completos: troca real de câmeras frontal/traseira e seleção por `deviceId`, fallback automático em `OverconstrainedError`, overlays SVG embutidos (`document`, `card`, `selfie`, `grid`, `none` + `overlayUrl`), temporizador com contagem regressiva, flash visual de captura, controle de lanterna (`torch`), pré-visualização com confirmação/refazer, espelhamento de selfie e processamento via Canvas (`jpeg`/`png`/`webp` + `Blob`).
+- Ícone (`public/img/camera-icon.png`) e logo transparente (`public/img/camera-logo.png` e `projects/rss-camera/logo.png`) exclusivos na identidade visual da suíte RSS.
+- Nova página de demonstração **`/camera`** com câmera real, **Modo Câmera Simulada (Canvas Stream)** para testar sem webcam, som de obturador integrado ao `@rssbr/audio`, galeria das capturas no `<rss-image-viewer>` e novo card na página inicial.
+- Integração completa de `@rssbr/camera` em `angular.json`, `tsconfig.json`, `package.json`, `eslint.config.mjs`, `.github/workflows/ci.yml`, `.github/workflows/publish-lib.yml` e documentação bilíngue.
+
 ## [2.1.2] - 2026-12-28 (`@rssbr/image-viewer@1.0.2`)
 ### Adicionado
 - Novo input configurável **`magnifierPosition`** (`'right' | 'left' | 'top' | 'bottom' | 'inside'`) em `RssImageViewerComponent`, permitindo escolher onde o quadro de zoom da lupa aparece no modo normal (incluindo zoom interno `inside`), com seletor ao vivo no playground `/image-viewer`.

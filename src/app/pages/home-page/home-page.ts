@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map, startWith } from 'rxjs';
 import rootPkg from '../../../../package.json';
 import audioPkg from '../../../../projects/rss-audio/package.json';
+import cameraPkg from '../../../../projects/rss-camera/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundThemeService } from '../../shared/services/playground-theme/playground-theme.service';
@@ -66,6 +67,15 @@ export class HomePage {
       icon: 'img/image-viewer-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/image-viewer',
       description: 'Galeria de imagens, lupa no hover e lightbox com zoom, rotação e pan.',
+    },
+    {
+      path: '/camera',
+      title: 'Camera',
+      packageName: '@rssbr/camera',
+      version: cameraPkg.version,
+      icon: 'img/camera-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/camera',
+      description: 'Câmera WebRTC inline e tela cheia com overlays SVG, timer, lanterna e Canvas.',
     },
   ];
 

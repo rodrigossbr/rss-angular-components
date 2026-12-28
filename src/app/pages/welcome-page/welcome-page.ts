@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import audioPkg from '../../../../projects/rss-audio/package.json';
+import cameraPkg from '../../../../projects/rss-camera/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 
@@ -100,6 +101,19 @@ export class WelcomePage {
       summary:
         'Visualizador de imagens e lightbox zero-dependency e SSR-safe para Angular, com lupa magnifier estilo e-commerce no hover, miniaturas em 5 posições, zoom por botão/scroll, rotação 90°, pan a 60 FPS com Pointer Events e atalhos de teclado.',
       highlights: ['Lupa no Hover', 'Lightbox + Zoom', 'Pan 60 FPS', 'Zero-Dependency'],
+    },
+    {
+      id: 'camera',
+      title: 'Camera',
+      packageName: '@rssbr/camera',
+      version: cameraPkg.version,
+      icon: 'img/camera-icon.png',
+      route: '/camera',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/camera',
+      installCmd: 'npm install @rssbr/camera',
+      summary:
+        'Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca de câmeras frontal/traseira, overlays SVG de enquadramento (documento/cartão/selfie/grade), temporizador, controle de lanterna e processamento Canvas.',
+      highlights: ['WebRTC + Signals', 'Overlays SVG', 'Tela Cheia + Timer', 'Zero-Dependency'],
     },
   ];
 

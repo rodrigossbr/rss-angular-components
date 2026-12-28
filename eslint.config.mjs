@@ -12,6 +12,7 @@ export default tseslint.config(
       'projects/rss-state-store/src/**/*.ts',
       'projects/rss-audio/src/**/*.ts',
       'projects/rss-image-viewer/src/**/*.ts',
+      'projects/rss-camera/src/**/*.ts',
     ],
     extends: [
       eslint.configs.recommended,
@@ -87,6 +88,7 @@ export default tseslint.config(
       'projects/rss-state-store/src/**/*.spec.ts',
       'projects/rss-audio/src/**/*.spec.ts',
       'projects/rss-image-viewer/src/**/*.spec.ts',
+      'projects/rss-camera/src/**/*.spec.ts',
       'src/**/*.spec.ts',
     ],
     rules: {

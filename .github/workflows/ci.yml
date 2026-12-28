@@ -32,6 +32,9 @@ jobs:
       - name: Lint @rssbr/image-viewer
         run: npm run lint:lib:rss-image-viewer
 
+      - name: Lint @rssbr/camera
+        run: npm run lint:lib:rss-camera
+
       - name: Lint demo application
         run: npm run lint:demo
 
@@ -43,6 +46,9 @@ jobs:
 
       - name: Run @rssbr/image-viewer tests with coverage
         run: npm run test:coverage:rss-image-viewer
+
+      - name: Run @rssbr/camera tests with coverage
+        run: npm run test:coverage:rss-camera
 
       - name: Run Angular workspace tests (demo + libraries)
         run: npx ng test --watch=false
@@ -56,11 +62,15 @@ jobs:
       - name: Build @rssbr/image-viewer
         run: npm run build:lib:rss-image-viewer
 
+      - name: Build @rssbr/camera
+        run: npm run build:lib:rss-camera
+
       - name: Verify npm package tarballs
         run: |
           (cd dist/rss-state-store && npm pack --dry-run)
           (cd dist/rss-audio && npm pack --dry-run)
           (cd dist/rss-image-viewer && npm pack --dry-run)
+          (cd dist/rss-camera && npm pack --dry-run)
 
       - name: Build demo application
         run: npm run build

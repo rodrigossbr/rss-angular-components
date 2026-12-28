@@ -22,6 +22,10 @@ export const routes: Routes = [
         path: 'image-viewer',
         loadComponent: () =>
           import('./pages/image-viewer-page/image-viewer-page').then(c => c.ImageViewerPage)
+      },
+      {
+        path: 'camera',
+        loadComponent: () => import('./pages/camera-page/camera-page').then(c => c.CameraPage)
       }
     ]
   },

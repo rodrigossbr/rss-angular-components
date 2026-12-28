@@ -152,6 +152,32 @@
           }
         }
       }
+    },
+    "rss-camera": {
+      "projectType": "library",
+      "root": "projects/rss-camera",
+      "sourceRoot": "projects/rss-camera/src",
+      "prefix": "rss",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/rss-camera/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/rss-camera/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/rss-camera/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }
