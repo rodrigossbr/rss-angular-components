@@ -4,7 +4,7 @@
 
 # @rssbr/camera 📷
 
-![npm version](https://img.shields.io/badge/version-1.0.0-blue)
+![npm version](https://img.shields.io/badge/version-1.0.1-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/camera)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)

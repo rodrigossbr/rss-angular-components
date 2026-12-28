@@ -4,6 +4,15 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.1] - 2026-12-28 (`@rssbr/camera@1.0.1`)
+### Adicionado
+- Portfólio expandido para **11 molduras proporcionais embutidas** em `RssCameraOverlayComponent` (**Documentos & KYC:** `document`, `cnh`, `card`, `passport`, `selfie`, `selfie-document`; **Dispositivos & Eletrônicos:** `smartphone`, `tablet`, `notebook`; **Utilitários:** `qrcode`, `grid`) e constante `RSS_CAMERA_OVERLAY_SPECS` com as especificações técnicas para molduras cadastráveis (`overlayUrl`).
+- Novo output `(stopped)` em `RssCameraComponent`, suporte a moldura cadastrável ao vivo e alternância (toggle) do Modo Câmera Simulada com suporte a Tela Cheia e download de fotos no playground `/camera`.
+
+### Corrigido
+- Corrigida proporção das molduras no modo tela cheia widescreen (guias proporcionais em porcentagem sem corte nem distorção) e bloqueio de scroll do `body` enquanto `[fullscreen]="true"` está ativo.
+- Corrigida sincronização reativa de `[(facingMode)]` com câmera ativa, proteção contra retorno não-Promise em `videoEl.play()` e proteção de teclado (`Space`/`Enter`) sobre botões focados em fullscreen.
+
 ## [2.2.0] - 2026-12-28 (`@rssbr/camera@1.0.0`)
 ### Adicionado
 - Nova biblioteca **`@rssbr/camera` (`v1.0.0`)** em `projects/rss-camera`: câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals (`RssCameraComponent`, `RssCameraOverlayComponent`, `RssCameraService`, `RssImageProcessorService`).
