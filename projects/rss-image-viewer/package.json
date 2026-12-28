@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
-  "description": "Zero-dependency, SSR-safe Angular image viewer & lightbox component with Signals, e-commerce hover magnifier lens, multi-position thumbnails, wheel/button zoom, 90-degree rotation, 60 FPS pointer drag-to-pan, and full keyboard navigation.",
+  "description": "Zero-dependency, SSR-safe Angular image viewer, lightbox & cdkDrag-style [rssDraggable] library with Signals, configurable hover magnifier lens, multi-position thumbnails, wheel/button zoom, 90-degree rotation, 60 FPS pointer pan, and full keyboard navigation.",
   "keywords": [
     "angular",
     "image-viewer",

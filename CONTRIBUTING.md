@@ -1,6 +1,6 @@
 # Guia de Contribuição e Release
 
-Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rssbr/state-store` e `@rssbr/audio`.
+Este documento descreve o fluxo de qualidade e publicação das bibliotecas da suíte `@rssbr/*`: **`@rssbr/state-store`**, **`@rssbr/audio`**, **`@rssbr/image-viewer`** e **`@rssbr/camera`**.
 
 ---
 
@@ -8,7 +8,7 @@ Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rs
 
 | Branch | Linha | Dist-tag npm | Angular suportado |
 | :--- | :--- | :---: | :--- |
-| **`master`** | `2.x` (`@rssbr/state-store`) / `1.x` (`@rssbr/audio`) | `latest` | `>= 17.0.0 < 23.0.0` (Signals) |
+| **`master`** | `2.x` (`@rssbr/state-store`) · `1.x` (`@rssbr/audio`, `@rssbr/image-viewer`, `@rssbr/camera`) | `latest` | `>= 17.0.0 < 23.0.0` (Signals) |
 | **`v1.x`** | `1.x` (`@rssbr/state-store`, manutenção) | `v1-lts` | `13.x – 21.x` (RxJS) |
 
 ---
@@ -18,14 +18,17 @@ Este documento descreve o fluxo de qualidade e publicação das bibliotecas `@rs
 Antes de abrir PR ou gerar uma release, execute:
 
 ```bash
-npm run lint:lib:rss-state-store
-npm run lint:lib:rss-audio
+npm run lint
 npm run test:coverage:rss-state-store
 npm run test:coverage:rss-audio
+npm run test:coverage:rss-image-viewer
+npm run test:coverage:rss-camera
 npx ng test --watch=false
 npm run build:lib:rss-state-store
 npm run build:lib:rss-audio
-npm run build
+npm run build:lib:rss-image-viewer
+npm run build:lib:rss-camera
+npm run build:gh-pages
 ```
 
 ---
@@ -40,7 +43,7 @@ Ao receber qualquer tag **`v*`** (ou execução manual via `workflow_dispatch`),
 
 ### Passo 1: Atualizar Versão e Changelog
 
-1. Atualize `"version"` apenas na(s) biblioteca(s) que receberam alterações (`projects/rss-state-store/package.json` e/ou `projects/rss-audio/package.json`) seguindo [SemVer](https://semver.org/lang/pt-BR/).
+1. Atualize `"version"` apenas na(s) biblioteca(s) que receberam alterações (`projects/<lib>/package.json`) seguindo [SemVer](https://semver.org/lang/pt-BR/).
 2. *(Opcional)* Atualize também `"version"` no `package.json` raiz do monorepo se desejar refletir a nova tag no rodapé do site demo.
 3. Documente as mudanças no [`CHANGELOG.md`](./CHANGELOG.md).
 
@@ -48,26 +51,28 @@ Ao receber qualquer tag **`v*`** (ou execução manual via `workflow_dispatch`),
 
 ```bash
 git add .
-git commit -m "release: v2.1.0"
-git tag v2.1.0
+git commit -m "release: v2.2.1"
+git tag v2.2.1
 git push origin master
-git push origin v2.1.0
+git push origin v2.2.1
 ```
 
-> Para patches de manutenção da linha `1.x` do `@rssbr/state-store`, faça o mesmo fluxo na branch `v1.x` (ex.: `v1.2.2`). O workflow detecta automaticamente versões `1.*`, publica com `--tag v1-lts` (sem sobrescrever `latest`) e pula `rss-audio` se a pasta não existir nessa branch.
+> Para patches de manutenção da linha `1.x` do `@rssbr/state-store`, faça o mesmo fluxo na branch `v1.x` (ex.: `v1.2.2`). O workflow detecta automaticamente versões `1.*`, publica com `--tag v1-lts` (sem sobrescrever `latest`) e pula as bibliotecas que não existirem nessa branch.
 
 ---
 
 ## Primeira Publicação de uma Nova Biblioteca no npm
 
-Como o **Trusted Publishing (OIDC)** do npm só pode ser configurado depois que o pacote existe no registro, para a **primeira publicação** de um novo pacote (ex.: `@rssbr/audio@1.0.0`):
+Como o **Trusted Publishing (OIDC)** do npm só pode ser configurado depois que o pacote existe no registro, para a **primeira publicação** de um novo pacote (ex.: `@rssbr/camera@1.0.0`):
 
 ```bash
-npm login
-npm run publish:lib:rss-audio
+npm login --registry=https://registry.npmjs.org/
+npm run build:lib:rss-camera
+cd dist/rss-camera
+npm publish --access public --registry=https://registry.npmjs.org/
 ```
 
 Depois que o pacote existir no npm:
-1. Acesse `https://www.npmjs.com/package/@rssbr/audio/access` → **Trusted Publisher**.
+1. Acesse `https://www.npmjs.com/package/@rssbr/<pacote>/access` → **Trusted Publisher → GitHub Actions**.
 2. Vincule o repositório `rodrigossbr/rss-angular-libs` ao workflow **`publish-lib.yml`**.
-3. A partir daí, todas as versões seguintes de ambas as libs são publicadas automaticamente por tags `v*` via `publish-lib.yml` (sem `NPM_TOKEN`), publicando somente a lib cuja versão mudou.
+3. A partir daí, todas as versões seguintes de todas as libs são publicadas automaticamente por tags `v*` ou `workflow_dispatch` via `publish-lib.yml` (sem `NPM_TOKEN`), publicando somente a(s) lib(s) cuja versão mudou.
