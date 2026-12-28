@@ -4,6 +4,23 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.1.2] - 2026-12-28 (`@rssbr/image-viewer@1.0.2`)
+### Adicionado
+- Novo input configurável **`magnifierPosition`** (`'right' | 'left' | 'top' | 'bottom' | 'inside'`) em `RssImageViewerComponent`, permitindo escolher onde o quadro de zoom da lupa aparece no modo normal (incluindo zoom interno `inside`), com seletor ao vivo no playground `/image-viewer`.
+- Diretiva **`[rssDraggable]`** evoluída no estilo **`cdkDrag`** com **zero dependência de `@angular/cdk` / `@angular/material`** e nova diretiva **`[rssDraggableHandle]`**: auto-transform `translate3d` (`rssDraggableAutoTransform`), contenção por limites (`rssDraggableBoundary`), trava de eixo (`rssDraggableLockAxis`), `setPointerCapture`/`releasePointerCapture`, `setPosition()`, eventos de ciclo de vida (`dragStarted`, `dragMoved`, `dragEnded`, `positionChange`) e sandbox interativo ao vivo no playground `/image-viewer`.
+
+### Corrigido
+- Corrigido o arraste (drag-to-pan) com zoom no `RssImageLightboxComponent`: envolvido `resetView()` em `untracked()` dentro do `effect()` de inicialização para evitar que o sinal `draggable.position()` disparasse reset de zoom/pan ao mover o mouse, adicionado bloqueio nativo de `dragstart` e filtro multi-touch por `pointerId` em `RssDraggableDirective`.
+- Corrigido o alinhamento da lente da lupa em escalas altas (`3x–4x`) em `RssImageViewerComponent`, adicionada ativação por teclado (`Enter` / `Space`) no stage e substituídos `public/favicon.ico` e `public/favicon.png` pelo ícone oficial da suíte RSS com fundo de contraste `#0B1120`.
+
+## [2.1.1] - 2026-12-28 (`@rssbr/image-viewer@1.0.1`)
+### Adicionado
+- Ícone (`public/img/image-viewer-icon.png`) e logo completo com fundo transparente (`public/img/image-viewer-logo.png` e `projects/rss-image-viewer/logo.png`) alinhados à identidade visual da suíte RSS (`state-store` e `audio`) para temas Dark e Light.
+- Playground `/image-viewer` aprimorado com `<app-json-section>` (estado reativo ao vivo) e `<app-code-snippet>` copiáveis para `<rss-image-viewer>` e `[rssDraggable]`.
+
+### Corrigido
+- Adicionada responsividade mobile (`max-width: 768px`) em `RssImageViewerComponent` para evitar overflow horizontal em `size="medium"` / `size="large"`, além de remoção de branches mortos elevando a cobertura para **99.74% Lines**.
+
 ## [2.1.0] - 2026-12-27 (`@rssbr/image-viewer@1.0.0`)
 ### Adicionado
 - Nova biblioteca **`@rssbr/image-viewer` (`v1.0.0`)** em `projects/rss-image-viewer`: visualizador de imagens e lightbox standalone zero-dependency e SSR-safe com Signals (`RssImageViewerComponent`, `RssThumbnailListComponent`, `RssImageLightboxComponent`, `RssZoomControlsComponent`, `RssDraggableDirective`).

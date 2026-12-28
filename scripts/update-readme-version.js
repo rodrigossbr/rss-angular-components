@@ -33,14 +33,11 @@ try {
       filePath === path.join(rootDir, 'README.pt-br.md')
     ) {
       const libVersionRegex = new RegExp(
-        `\\| \\*\\*\`${escapeRegex(libName)}\`\\*\\* \\| \`(\\d+\\.\\d+\\.\\d+)\` \\|`,
+        `(\\| (?:\\[\\*\\*\`${escapeRegex(libName)}\`\\*\\*\\]\\([^)]+\\)|\\*\\*\`${escapeRegex(libName)}\`\\*\\*) \\| \`)(\\d+\\.\\d+\\.\\d+)(\` \\|)`,
         'g',
       );
       if (readmeContent.match(libVersionRegex)) {
-        readmeContent = readmeContent.replace(
-          libVersionRegex,
-          `| **\`${libName}\`** | \`${version}\` |`,
-        );
+        readmeContent = readmeContent.replace(libVersionRegex, `$1${version}$3`);
         updated = true;
       }
     } else if (filePath.includes(path.join('projects', libName))) {

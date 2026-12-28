@@ -17,20 +17,20 @@
 
 ## 📚 Bibliotecas Disponíveis
 
-| Biblioteca | Versão  | NPM | Descrição |
+| Biblioteca | Versão  | Links | Descrição |
 | :--- |:--------| :--- | :--- |
-| **`rss-state-store`** | `2.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
-| **`rss-audio`** | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
-| **`rss-image-viewer`** | `1.0.0` | [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer) | Visualizador de imagens e lightbox zero-dependency e SSR-safe com Signals, lupa magnifier no hover, miniaturas em 5 posições, zoom por botão/scroll, rotação 90°, pan 60 FPS e teclado (Angular 17+). |
+| [**`rss-state-store`**](./projects/rss-state-store/README.pt-br.md) | `2.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-state-store/README.pt-br.md) | Gerenciamento de estado reativo leve e SSR-safe (Signals + RxJS) com persistência, TTL e sync entre abas (Angular 17+). |
+| [**`rss-audio`**](./projects/rss-audio/README.pt-br.md) | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-audio/README.pt-br.md) | Biblioteca de áudio e sintetizador Web Audio API zero-dependency e SSR-safe com Signals, mute/volume global, throttling e presets prontos (Angular 17+). |
+| [**`rss-image-viewer`**](./projects/rss-image-viewer/README.pt-br.md) | `1.0.2` | [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-image-viewer/README.pt-br.md) | Visualizador de imagens e lightbox zero-dependency e SSR-safe com Signals, lupa magnifier no hover, miniaturas em 5 posições, zoom por botão/scroll, rotação 90°, pan 60 FPS e teclado (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
 O projeto está organizado para separar as bibliotecas de infraestrutura das aplicações de demonstração:
 
 ### 🏗️ Bibliotecas (`/projects`)
-* **`rss-state-store`**: Biblioteca core para gerenciamento de estado reativo disponível no escopo `@rssbr`.
-* **`rss-audio`**: Biblioteca zero-dependency de áudio e síntese Web Audio API disponível no escopo `@rssbr`.
-* **`rss-image-viewer`**: Biblioteca zero-dependency de galeria de imagens, lupa no hover e lightbox em tela cheia disponível no escopo `@rssbr`.
+* [**`rss-state-store`**](./projects/rss-state-store/README.pt-br.md): Biblioteca core para gerenciamento de estado reativo disponível no escopo `@rssbr`.
+* [**`rss-audio`**](./projects/rss-audio/README.pt-br.md): Biblioteca zero-dependency de áudio e síntese Web Audio API disponível no escopo `@rssbr`.
+* [**`rss-image-viewer`**](./projects/rss-image-viewer/README.pt-br.md): Biblioteca zero-dependency de galeria de imagens, lupa no hover e lightbox em tela cheia disponível no escopo `@rssbr`.
 
 ### 🖥️ Aplicação de Demo (`/src/app`)
 * **`pages/`**: Páginas dedicadas a testar as funcionalidades em tempo real.

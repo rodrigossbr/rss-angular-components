@@ -64,12 +64,17 @@ describe('RssImageLightboxComponent', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'x' }));
     expect(cmp.rotation()).toBe(90);
 
-    // Drag pan while zoomed in
+    // Drag pan while zoomed in (must preserve scale & pan across change detection / effects!)
     fixture.detectChanges();
     const media = el.querySelector<HTMLDivElement>('.rss-lightbox-media');
     media?.dispatchEvent(new MouseEvent('pointerdown', { button: 0, clientX: 0, clientY: 0 }));
     document.dispatchEvent(new MouseEvent('pointermove', { clientX: 25, clientY: -15 }));
+    fixture.detectChanges();
+    expect(cmp.scale()).toBe(125);
+    expect(cmp.pan()).toEqual({ x: 25, y: -15 });
     document.dispatchEvent(new MouseEvent('pointerup'));
+    fixture.detectChanges();
+    expect(cmp.scale()).toBe(125);
     expect(cmp.pan()).toEqual({ x: 25, y: -15 });
 
     // Wheel zoom in & out

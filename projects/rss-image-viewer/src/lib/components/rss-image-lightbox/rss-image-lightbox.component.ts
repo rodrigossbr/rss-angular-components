@@ -6,6 +6,7 @@ import {
   input,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { RssDraggableDirective } from '../../directives/rss-draggable/rss-draggable.directive';
@@ -69,6 +70,7 @@ import { RssZoomControlsComponent } from '../rss-zoom-controls/rss-zoom-controls
             rssDraggable
             #draggable="rssDraggable"
             [rssDraggableDisabled]="!isPannable()"
+            [rssDraggableAutoTransform]="false"
             (positionChange)="onPanChange($event)"
             [style.transform]="imageTransform()"
             [class.rss-pannable]="isPannable()"
@@ -289,8 +291,10 @@ export class RssImageLightboxComponent {
     effect(() => {
       const list = this.images();
       const idx = this.clampIndex(this.initialIndex(), list.length);
-      this.activeIndex.set(idx);
-      this.resetView();
+      untracked(() => {
+        this.activeIndex.set(idx);
+        this.resetView();
+      });
     });
   }
 

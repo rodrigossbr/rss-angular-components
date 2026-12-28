@@ -9,6 +9,15 @@ export type RssImageViewerSize = 'small' | 'medium' | 'large' | 'responsive';
 
 export type RssThumbnailPosition = 'left' | 'right' | 'bottom' | 'top' | 'none';
 
+export type RssMagnifierPosition = 'right' | 'left' | 'top' | 'bottom' | 'inside';
+
+export type RssDragAxis = 'x' | 'y';
+
+export interface RssDragEvent {
+  readonly position: RssPoint;
+  readonly delta: RssPoint;
+}
+
 export interface RssImageViewerDimensions {
   readonly width: number;
   readonly height: number;

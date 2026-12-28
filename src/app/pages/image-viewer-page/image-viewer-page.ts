@@ -2,9 +2,14 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
+  RssDragAxis,
+  RssDraggableDirective,
+  RssDraggableHandleDirective,
   RssImageItem,
   RssImageViewerComponent,
   RssImageViewerSize,
+  RssMagnifierPosition,
+  RssPoint,
   RssThumbnailPosition,
 } from 'rss-image-viewer';
 import { CodeSnippet } from '../../shared/components/code-snippet/code-snippet';
@@ -12,7 +17,15 @@ import { JsonSection } from '../../shared/components/json-section/json-section';
 
 @Component({
   selector: 'app-image-viewer-page',
-  imports: [NgOptimizedImage, FormsModule, RssImageViewerComponent, CodeSnippet, JsonSection],
+  imports: [
+    NgOptimizedImage,
+    FormsModule,
+    RssImageViewerComponent,
+    RssDraggableDirective,
+    RssDraggableHandleDirective,
+    CodeSnippet,
+    JsonSection,
+  ],
   templateUrl: './image-viewer-page.html',
   styleUrl: './image-viewer-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,10 +63,14 @@ export class ImageViewerPage {
   protected readonly size = signal<RssImageViewerSize>('medium');
   protected readonly thumbnailPosition = signal<RssThumbnailPosition>('left');
   protected readonly enableMagnifier = signal<boolean>(true);
+  protected readonly magnifierPosition = signal<RssMagnifierPosition>('right');
   protected readonly magnifierScale = signal<number>(2.5);
   protected readonly enableLightbox = signal<boolean>(true);
   protected readonly enableRotate = signal<boolean>(true);
   protected readonly lastEvent = signal<string>('Passe o mouse na imagem ou clique para expandir');
+  protected readonly dragAxis = signal<RssDragAxis | null>(null);
+  protected readonly dragConstrained = signal<boolean>(true);
+  protected readonly dragPosition = signal<RssPoint>({ x: 0, y: 0 });
 
   protected readonly viewerStateSnapshot = computed(() => ({
     selectedIndex: this.selectedIndex(),
@@ -61,6 +78,7 @@ export class ImageViewerPage {
     size: this.size(),
     thumbnailPosition: this.thumbnailPosition(),
     enableMagnifier: this.enableMagnifier(),
+    magnifierPosition: this.magnifierPosition(),
     magnifierScale: this.magnifierScale(),
     enableLightbox: this.enableLightbox(),
     enableRotate: this.enableRotate(),
@@ -81,6 +99,14 @@ export class ImageViewerPage {
     'none',
   ];
 
+  protected readonly magnifierPositions: readonly RssMagnifierPosition[] = [
+    'right',
+    'left',
+    'top',
+    'bottom',
+    'inside',
+  ];
+
   protected readonly usageSnippet = `import { Component, signal } from '@angular/core';
 import { RssImageItem, RssImageViewerComponent } from '@rssbr/image-viewer';
 
@@ -93,6 +119,7 @@ import { RssImageItem, RssImageViewerComponent } from '@rssbr/image-viewer';
       [(selectedIndex)]="selectedIndex"
       size="medium"
       thumbnailPosition="left"
+      magnifierPosition="right"
       [enableMagnifier]="true"
       [magnifierScale]="2.5"
       [enableLightbox]="true"
@@ -109,26 +136,28 @@ export class ProductGalleryComponent {
   ];
 }`;
 
-  protected readonly draggableSnippet = `import { Component, signal } from '@angular/core';
-import { RssDraggableDirective, RssPoint } from '@rssbr/image-viewer';
+  protected readonly draggableSnippet = `import { Component } from '@angular/core';
+import { RssDraggableDirective, RssDraggableHandleDirective } from '@rssbr/image-viewer';
 
 @Component({
-  selector: 'app-pan-canvas',
-  imports: [RssDraggableDirective],
+  selector: 'app-floating-card',
+  imports: [RssDraggableDirective, RssDraggableHandleDirective],
   template: \`
-    <div
-      rssDraggable
-      [rssDraggableDisabled]="false"
-      (positionChange)="pos.set($event)"
-      [style.transform]="'translate3d(' + pos().x + 'px, ' + pos().y + 'px, 0)'"
-    >
-      Arraste com mouse ou touch (60 FPS)
+    <div class="drag-boundary">
+      <!-- Estilo cdkDrag, mas 100% zero-dependency (sem @angular/cdk)! -->
+      <div
+        class="card"
+        rssDraggable
+        rssDraggableBoundary=".drag-boundary"
+        [rssDraggableLockAxis]="null"
+      >
+        <div class="card-grip" rssDraggableHandle>⠿ Arraste pela barra</div>
+        <p>Conteúdo livre com auto-transform 60 FPS (mouse e touch).</p>
+      </div>
     </div>
   \`,
 })
-export class PanCanvasComponent {
-  protected readonly pos = signal<RssPoint>({ x: 0, y: 0 });
-}`;
+export class FloatingCardComponent {}`;
 
   protected onImageSelected(item: RssImageItem): void {
     this.lastEvent.set(`Imagem selecionada: ${item.title ?? item.src}`);

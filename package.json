@@ -1,6 +1,6 @@
 {
   "name": "rss-angular-components",
-  "version": "2.1.0",
+  "version": "2.1.2",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-angular-components#readme",
@@ -38,6 +38,7 @@
     "lint:demo": "eslint \"src/**/*.ts\"",
     "build:lib:rss-state-store": "ng build rss-state-store",
     "lint:lib:rss-state-store": "eslint \"projects/rss-state-store/src/**/*.ts\"",
+    "pack:lib:rss-state-store": "npm run build:lib:rss-state-store && cd dist/rss-state-store && npm pack --dry-run",
     "publish:lib:rss-state-store": "npm run lint:lib:rss-state-store && npm run test:coverage:rss-state-store && npm run update-readme:lib:rss-state-store && npm run build:lib:rss-state-store && cd dist/rss-state-store && npm publish --access public --registry=https://registry.npmjs.org/",
     "test:lib:rss-state-store": "vitest run --config projects/rss-state-store/vitest.config.ts",
     "test:lib:watch:rss-state-store": "vitest --config projects/rss-state-store/vitest.config.ts",

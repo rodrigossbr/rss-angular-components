@@ -16,6 +16,7 @@ import {
   RSS_IMAGE_VIEWER_PRESETS,
   RssImageItem,
   RssImageViewerSize,
+  RssMagnifierPosition,
   RssPoint,
   RssThumbnailPosition,
 } from '../../models/image-viewer.models';
@@ -53,7 +54,16 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
           [style.width.px]="stageWidthPx()"
           [style.height.px]="stageHeightPx()"
           [class.rss-iv-clickable]="enableLightbox() && activeImage() !== null"
+          [attr.role]="enableLightbox() && activeImage() !== null ? 'button' : null"
+          [attr.tabindex]="enableLightbox() && activeImage() !== null ? 0 : null"
+          [attr.aria-label]="
+            enableLightbox() && activeImage() !== null
+              ? 'Expandir imagem: ' + (activeImage()?.title || activeImage()?.alt || 'galeria')
+              : null
+          "
           (click)="openLightbox()"
+          (keydown.enter)="openLightbox()"
+          (keydown.space)="onStageSpaceKey($event)"
           (mousemove)="onStageMouseMove($event)"
           (mouseleave)="onStageMouseLeave()"
         >
@@ -69,7 +79,7 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
               </span>
             }
 
-            @if (showMagnifier()) {
+            @if (showMagnifier() && !isInsideMagnifier()) {
               <div
                 class="rss-iv-lens"
                 [style.width.px]="lensSize()"
@@ -79,14 +89,30 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
                 aria-hidden="true"
               ></div>
             }
+
+            @if (showMagnifier() && isInsideMagnifier()) {
+              <div class="rss-iv-zoom-inside" aria-hidden="true">
+                <img
+                  [src]="img.src"
+                  [alt]="img.alt || img.title || ''"
+                  [style.width.px]="stageRect().width * safeMagnifierScale()"
+                  [style.height.px]="stageRect().height * safeMagnifierScale()"
+                  [style.transform]="insideZoomTransform()"
+                />
+              </div>
+            }
           } @else {
             <div class="rss-iv-empty">Nenhuma imagem disponível</div>
           }
         </div>
 
-        @if (showMagnifier() && activeImage(); as img) {
+        @if (showMagnifier() && !isInsideMagnifier() && activeImage(); as img) {
           <div
             class="rss-iv-zoom-preview"
+            [class.rss-iv-zoom-right]="magnifierPosition() === 'right'"
+            [class.rss-iv-zoom-left]="magnifierPosition() === 'left'"
+            [class.rss-iv-zoom-top]="magnifierPosition() === 'top'"
+            [class.rss-iv-zoom-bottom]="magnifierPosition() === 'bottom'"
             [style.width.px]="previewSize()"
             [style.height.px]="previewSize()"
             aria-hidden="true"
@@ -94,8 +120,8 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
             <img
               [src]="img.src"
               [alt]="img.alt || img.title || ''"
-              [style.width.px]="stageRect().width * magnifierScale()"
-              [style.height.px]="stageRect().height * magnifierScale()"
+              [style.width.px]="stageRect().width * safeMagnifierScale()"
+              [style.height.px]="stageRect().height * safeMagnifierScale()"
               [style.transform]="zoomImageTransform()"
             />
           </div>
@@ -183,6 +209,7 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
         position: absolute;
         right: 12px;
         bottom: 12px;
+        z-index: 15;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -207,8 +234,6 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
 
       .rss-iv-zoom-preview {
         position: absolute;
-        top: 0;
-        left: calc(100% + 14px);
         z-index: 40;
         overflow: hidden;
         border-radius: 14px;
@@ -218,11 +243,43 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
         pointer-events: none;
       }
 
-      .rss-iv-zoom-preview img {
+      .rss-iv-zoom-preview.rss-iv-zoom-right {
+        top: 0;
+        left: calc(100% + 14px);
+      }
+
+      .rss-iv-zoom-preview.rss-iv-zoom-left {
+        top: 0;
+        right: calc(100% + 14px);
+      }
+
+      .rss-iv-zoom-preview.rss-iv-zoom-top {
+        bottom: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .rss-iv-zoom-preview.rss-iv-zoom-bottom {
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .rss-iv-zoom-preview img,
+      .rss-iv-zoom-inside img {
         display: block;
         object-fit: cover;
         transform-origin: top left;
         max-width: none;
+      }
+
+      .rss-iv-zoom-inside {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        overflow: hidden;
+        pointer-events: none;
+        background: var(--rss-iv-surface, #0f172a);
       }
 
       .rss-iv-empty {
@@ -256,6 +313,7 @@ export class RssImageViewerComponent {
   public readonly size = input<RssImageViewerSize>('medium');
   public readonly thumbnailPosition = input<RssThumbnailPosition>('left');
   public readonly enableMagnifier = input<boolean>(true);
+  public readonly magnifierPosition = input<RssMagnifierPosition>('right');
   public readonly magnifierScale = input<number>(2.5);
   public readonly enableLightbox = input<boolean>(true);
   public readonly enableRotate = input<boolean>(true);
@@ -269,6 +327,7 @@ export class RssImageViewerComponent {
   protected readonly stageRef = viewChild.required<ElementRef<HTMLDivElement>>('stageRef');
   protected readonly hovering = signal<boolean>(false);
   protected readonly lensPos = signal<RssPoint>({ x: 0, y: 0 });
+  protected readonly cursorRatio = signal<RssPoint>({ x: 0, y: 0 });
   protected readonly stageRect = signal<{ readonly width: number; readonly height: number }>({
     width: 600,
     height: 400,
@@ -284,10 +343,8 @@ export class RssImageViewerComponent {
 
   protected readonly activeImage = computed<RssImageItem | null>(() => {
     const list = this.images();
-    if (list.length === 0) {
-      return null;
-    }
-    return list[this.safeSelectedIndex()];
+    const idx = this.safeSelectedIndex();
+    return list[idx] ?? null;
   });
 
   protected readonly stageWidthPx = computed<number | null>(() => {
@@ -300,18 +357,28 @@ export class RssImageViewerComponent {
     return currentSize === 'responsive' ? 420 : RSS_IMAGE_VIEWER_PRESETS[currentSize].height;
   });
 
-  protected readonly lensSize = computed<number>(() => {
+  protected readonly safeMagnifierScale = computed<number>(() =>
+    Math.max(1, this.magnifierScale()),
+  );
+
+  protected readonly baseLensSize = computed<number>(() => {
     const currentSize = this.size();
     return currentSize === 'responsive' ? 160 : RSS_IMAGE_VIEWER_PRESETS[currentSize].lensSize;
   });
 
   protected readonly previewSize = computed<number>(() =>
-    Math.min(420, Math.round(this.lensSize() * this.magnifierScale())),
+    Math.min(420, Math.round(this.baseLensSize() * this.safeMagnifierScale())),
+  );
+
+  protected readonly lensSize = computed<number>(() =>
+    Math.round(this.previewSize() / this.safeMagnifierScale()),
   );
 
   protected readonly showMagnifier = computed(
     () => this.isBrowser && this.enableMagnifier() && this.hovering() && this.activeImage() !== null,
   );
+
+  protected readonly isInsideMagnifier = computed(() => this.magnifierPosition() === 'inside');
 
   protected readonly isVerticalRail = computed(() => {
     const pos = this.thumbnailPosition();
@@ -334,8 +401,17 @@ export class RssImageViewerComponent {
 
   protected readonly zoomImageTransform = computed(() => {
     const lens = this.lensPos();
-    const scale = this.magnifierScale();
+    const scale = this.safeMagnifierScale();
     return `translate3d(${-lens.x * scale}px, ${-lens.y * scale}px, 0)`;
+  });
+
+  protected readonly insideZoomTransform = computed(() => {
+    const ratio = this.cursorRatio();
+    const rect = this.stageRect();
+    const scale = this.safeMagnifierScale();
+    const overflowX = Math.max(0, rect.width * (scale - 1));
+    const overflowY = Math.max(0, rect.height * (scale - 1));
+    return `translate3d(${-ratio.x * overflowX}px, ${-ratio.y * overflowY}px, 0)`;
   });
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -381,11 +457,22 @@ export class RssImageViewerComponent {
     const half = this.lensSize() / 2;
     const maxX = Math.max(0, width - this.lensSize());
     const maxY = Math.max(0, height - this.lensSize());
-    const clampedX = Math.min(maxX, Math.max(0, event.clientX - rect.left - half));
-    const clampedY = Math.min(maxY, Math.max(0, event.clientY - rect.top - half));
+    const relX = event.clientX - rect.left;
+    const relY = event.clientY - rect.top;
+    const clampedX = Math.min(maxX, Math.max(0, relX - half));
+    const clampedY = Math.min(maxY, Math.max(0, relY - half));
 
     this.lensPos.set({ x: clampedX, y: clampedY });
+    this.cursorRatio.set({
+      x: Math.min(1, Math.max(0, relX / width)),
+      y: Math.min(1, Math.max(0, relY / height)),
+    });
     this.hovering.set(true);
+  }
+
+  protected onStageSpaceKey(event: Event): void {
+    event.preventDefault();
+    this.openLightbox();
   }
 
   protected onStageMouseLeave(): void {

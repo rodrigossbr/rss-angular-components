@@ -66,6 +66,64 @@
   --rss-iv-muted: var(--app-text-secondary);
 }
 
+.drag-toolbar {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.chip-active {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.drag-sandbox-boundary {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  border: 2px dashed var(--app-border);
+  background: var(--app-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.drag-sandbox-card {
+  position: relative;
+  z-index: 2;
+  width: 240px;
+  border-radius: 12px;
+  border: 1px solid var(--app-primary);
+  background: var(--app-surface);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.25);
+  overflow: hidden;
+
+  p {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: var(--app-text-secondary);
+    line-height: 1.45;
+  }
+}
+
+.drag-sandbox-handle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--app-primary-soft);
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-primary);
+  font-size: 0.84rem;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
 .code-examples-section {
   display: flex;
   flex-direction: column;

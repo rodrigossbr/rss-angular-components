@@ -4,7 +4,7 @@
 
 # @rssbr/image-viewer 🖼️
 
-![npm version](https://img.shields.io/badge/version-1.0.0-blue)
+![npm version](https://img.shields.io/badge/version-1.0.2-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)
 [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/image-viewer)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -18,10 +18,10 @@ Componente Angular zero-dependency e SSR-safe para **galeria de imagens**, **lup
 ## Recursos
 
 - **Zero dependências em runtime** (apenas `@angular/core` e `@angular/common >=17.0.0 <23.0.0` como peerDependencies — sem exigir Angular Material nem Bootstrap).
-- **Lupa Magnifier no Hover:** cálculo preciso com `getBoundingClientRect()` e janela lateral ampliada com fator configurável (`magnifierScale`).
+- **Lupa Magnifier no Hover:** cálculo preciso com `getBoundingClientRect()` e posição configurável do quadro ampliado (`right`, `left`, `top`, `bottom` ou `inside` dentro da própria imagem) com fator configurável (`magnifierScale`).
 - **Miniaturas flexíveis:** posicione em `left`, `right`, `bottom`, `top` ou `none`, com navegação anterior/próximo e scroll suave.
 - **Lightbox em Tela Cheia (`<rss-image-lightbox>`):** overlay declarativo (sem `ComponentFactoryResolver` nem vazamento de memória) com zoom por botão/scroll, rotação 90°, arraste suave via `translate3d` e teclado (`Esc`, `←`, `→`, `+`, `-`, `R`, `0`).
-- **Diretiva `[rssDraggable]` reutilizável:** exportada de forma standalone com Pointer Events para mouse e touch.
+- **Diretivas `[rssDraggable]` e `[rssDraggableHandle]` (estilo `cdkDrag`, zero CDK):** diretivas standalone com Pointer Events, posicionamento automático via `translate3d`, contenção por limites (`rssDraggableBoundary`), trava de eixo (`rssDraggableLockAxis`), alça de arraste (`[rssDraggableHandle]`), `setPointerCapture` e eventos de ciclo de vida (`dragStarted`, `dragMoved`, `dragEnded`, `positionChange`).
 - **Customizável & SSR-safe:** ícones SVG inline + variáveis CSS (`--rss-iv-surface`, `--rss-iv-border`, `--rss-iv-accent`, `--rss-iv-text`) e proteção `isPlatformBrowser`.
 
 ## Instalação
@@ -45,6 +45,7 @@ import { RssImageItem, RssImageViewerComponent } from '@rssbr/image-viewer';
       [(selectedIndex)]="selectedIndex"
       size="medium"
       thumbnailPosition="left"
+      magnifierPosition="right"
       [enableMagnifier]="true"
       [magnifierScale]="2.5"
       [enableLightbox]="true"
@@ -60,6 +61,35 @@ export class ProductGalleryComponent {
   ];
 }
 ```
+
+## Diretiva de Arraste (`[rssDraggable]` e `[rssDraggableHandle]`)
+
+Inspirada no `cdkDrag` do Angular CDK, porém 100% independente (sem `@angular/cdk` ou `@angular/material`):
+
+```html
+<div class="drag-zone">
+  <div
+    rssDraggable
+    #drag="rssDraggable"
+    rssDraggableBoundary=".drag-zone"
+    [rssDraggableLockAxis]="null"
+    (dragEnded)="onDrop($event)"
+  >
+    <div rssDraggableHandle>Arraste pela barra</div>
+    <p>Posição: ({{ drag.position().x }}, {{ drag.position().y }})</p>
+  </div>
+</div>
+```
+
+| Nome | Tipo | Assinatura | Padrão | Descrição |
+| :--- | :--- | :--- | :--- | :--- |
+| `rssDraggableDisabled` | `input` | `boolean` | `false` | Desativa o arraste e reseta a posição para `{ x: 0, y: 0 }`. |
+| `rssDraggableBoundary` | `input` | `string \| HTMLElement \| null` | `null` | Limita o movimento a um ancestral via seletor CSS (`.closest()`) ou `HTMLElement`. |
+| `rssDraggableLockAxis` | `input` | `'x' \| 'y' \| null` | `null` | Trava o arraste no eixo horizontal (`'x'`) ou vertical (`'y'`). |
+| `rssDraggableAutoTransform` | `input` | `boolean` | `true` | Aplica `translate3d(x, y, 0)` automaticamente no host (use `false` para compor transformações customizadas). |
+| `positionChange` | `output` | `RssPoint` | — | Emite `{ x, y }` a cada atualização de posição. |
+| `dragStarted` / `dragMoved` / `dragEnded` | `output` | `RssDragEvent` | — | Eventos de ciclo de vida com `{ position, delta }`. |
+| `setPosition(point)` / `reset()` | método | `void` | — | Move ou reseta a posição programaticamente (`exportAs: 'rssDraggable'`). |
 
 ## Licença
 

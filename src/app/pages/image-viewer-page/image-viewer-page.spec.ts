@@ -28,5 +28,15 @@ describe('ImageViewerPage', () => {
     el.querySelector<HTMLButtonElement>('.rss-lightbox-close')?.click();
     fixture.detectChanges();
     expect(el.textContent).toContain('Lightbox fechado');
+
+    // Interactive [rssDraggable] sandbox renders with handle and axis controls
+    expect(el.querySelector('.drag-sandbox-card')).toBeTruthy();
+    expect(el.querySelector('.drag-sandbox-handle')).toBeTruthy();
+    const lockXBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.drag-toolbar button')).find(
+      (btn) => btn.textContent.includes('Travar X'),
+    );
+    lockXBtn?.click();
+    fixture.detectChanges();
+    expect(lockXBtn?.classList.contains('chip-active')).toBe(true);
   });
 });

@@ -64,8 +64,27 @@ describe('RssImageViewerComponent', () => {
     stage.dispatchEvent(new MouseEvent('mousemove', { clientX: 300, clientY: 200 }));
     fixture.detectChanges();
     expect(el.querySelector('.rss-iv-lens')).toBeTruthy();
-    expect(el.querySelector('.rss-iv-zoom-preview')).toBeTruthy();
+    expect(el.querySelector('.rss-iv-zoom-preview.rss-iv-zoom-right')).toBeTruthy();
 
+    // Test configurable magnifier positions: left, top, bottom, and inside
+    fixture.componentRef.setInput('magnifierPosition', 'left');
+    fixture.detectChanges();
+    expect(el.querySelector('.rss-iv-zoom-preview.rss-iv-zoom-left')).toBeTruthy();
+
+    fixture.componentRef.setInput('magnifierPosition', 'top');
+    fixture.detectChanges();
+    expect(el.querySelector('.rss-iv-zoom-preview.rss-iv-zoom-top')).toBeTruthy();
+
+    fixture.componentRef.setInput('magnifierPosition', 'bottom');
+    fixture.detectChanges();
+    expect(el.querySelector('.rss-iv-zoom-preview.rss-iv-zoom-bottom')).toBeTruthy();
+
+    fixture.componentRef.setInput('magnifierPosition', 'inside');
+    fixture.detectChanges();
+    expect(el.querySelector('.rss-iv-zoom-inside')).toBeTruthy();
+    expect(el.querySelector('.rss-iv-lens')).toBeNull();
+
+    fixture.componentRef.setInput('magnifierPosition', 'right');
     stage.dispatchEvent(new MouseEvent('mouseleave'));
     fixture.detectChanges();
     expect(el.querySelector('.rss-iv-lens')).toBeNull();
@@ -114,9 +133,23 @@ describe('RssImageViewerComponent', () => {
     expect(cmp.lightboxOpen()).toBe(false);
     expect(closedSpy).toHaveBeenCalledTimes(1);
 
+    // Keyboard activation (Enter & Space) on stage opens lightbox
+    stage.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(cmp.lightboxOpen()).toBe(true);
+    cmp.closeLightbox();
+    fixture.detectChanges();
+
+    stage.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true }));
+    fixture.detectChanges();
+    expect(cmp.lightboxOpen()).toBe(true);
+    cmp.closeLightbox();
+    fixture.detectChanges();
+    expect(closedSpy).toHaveBeenCalledTimes(3);
+
     // Calling closeLightbox while closed is a no-op
     cmp.closeLightbox();
-    expect(closedSpy).toHaveBeenCalledTimes(1);
+    expect(closedSpy).toHaveBeenCalledTimes(3);
 
     // Disabled magnifier & lightbox do nothing
     fixture.componentRef.setInput('enableMagnifier', false);

@@ -55,6 +55,19 @@
       </div>
 
       <div class="field">
+        <label for="iv-mag-pos">Quadro de Zoom (<code>magnifierPosition</code>)</label>
+        <select
+          id="iv-mag-pos"
+          [ngModel]="magnifierPosition()"
+          (ngModelChange)="magnifierPosition.set($event)"
+        >
+          @for (mPos of magnifierPositions; track mPos) {
+            <option [value]="mPos">{{ mPos }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
         <label for="iv-zoom">
           Escala da Lupa: <strong>{{ magnifierScale() }}x</strong>
         </label>
@@ -122,6 +135,7 @@
         [size]="size()"
         [thumbnailPosition]="thumbnailPosition()"
         [enableMagnifier]="enableMagnifier()"
+        [magnifierPosition]="magnifierPosition()"
         [magnifierScale]="magnifierScale()"
         [enableLightbox]="enableLightbox()"
         [enableRotate]="enableRotate()"
@@ -129,6 +143,73 @@
         (lightboxOpened)="onLightboxOpened($event)"
         (lightboxClosed)="onLightboxClosed()"
       />
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>Diretiva <code>[rssDraggable]</code> (Estilo <code>cdkDrag</code>, Zero-Dependency)</h3>
+        <small class="subtitle">
+          Arraste o card pela barra superior (<code>[rssDraggableHandle]</code>) sem depender de
+          <code>&#64;angular/cdk</code> nem Angular Material — com auto-transform, trava de eixo e
+          limite de área (<code>rssDraggableBoundary</code>).
+        </small>
+      </div>
+      <span class="badge">x: {{ dragPosition().x }}px · y: {{ dragPosition().y }}px</span>
+    </div>
+
+    <div class="toggles-row drag-toolbar">
+      <button
+        type="button"
+        class="toggle-chip"
+        [class.chip-active]="dragAxis() === null"
+        (click)="dragAxis.set(null)"
+      >
+        Eixo Livre
+      </button>
+      <button
+        type="button"
+        class="toggle-chip"
+        [class.chip-active]="dragAxis() === 'x'"
+        (click)="dragAxis.set('x')"
+      >
+        Travar X
+      </button>
+      <button
+        type="button"
+        class="toggle-chip"
+        [class.chip-active]="dragAxis() === 'y'"
+        (click)="dragAxis.set('y')"
+      >
+        Travar Y
+      </button>
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="dragConstrained()"
+          (ngModelChange)="dragConstrained.set($event)"
+        />
+        <span>Limitar na área (Boundary)</span>
+      </label>
+      <button type="button" class="toggle-chip" (click)="demoDrag.reset()">Resetar Posição</button>
+    </div>
+
+    <div class="drag-sandbox-boundary">
+      <div
+        class="drag-sandbox-card"
+        rssDraggable
+        #demoDrag="rssDraggable"
+        [rssDraggableBoundary]="dragConstrained() ? '.drag-sandbox-boundary' : null"
+        [rssDraggableLockAxis]="dragAxis()"
+        (positionChange)="dragPosition.set($event)"
+      >
+        <div class="drag-sandbox-handle" rssDraggableHandle>
+          <span>⠿</span>
+          <strong>Arraste por aqui</strong>
+        </div>
+        <p>Funciona em mouse e touch com Pointer Events + <code>translate3d()</code>.</p>
+      </div>
     </div>
   </section>
 

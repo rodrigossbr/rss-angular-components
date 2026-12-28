@@ -4,7 +4,7 @@
 
 # @rssbr/image-viewer 🖼️
 
-![npm version](https://img.shields.io/badge/version-1.0.0-blue)
+![npm version](https://img.shields.io/badge/version-1.0.2-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/image-viewer)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -21,7 +21,7 @@ Zero-dependency, SSR-safe Angular image gallery, **e-commerce hover magnifier le
 - **Hover Magnifier Lens:** accurate `getBoundingClientRect()` loupe & side zoom preview window with configurable scale (`magnifierScale`).
 - **Flexible Thumbnails:** place the thumbnail rail at `left`, `right`, `bottom`, `top`, or `none`, with previous/next navigation and smooth scrolling.
 - **Fullscreen Lightbox (`<rss-image-lightbox>`):** declarative overlay (no deprecated `ComponentFactoryResolver` or memory leaks) with button/mouse-wheel zoom, 90° rotation, 60 FPS pointer drag-to-pan (`translate3d`), and keyboard shortcuts (`Esc`, `←`, `→`, `+`, `-`, `R`, `0`).
-- **Reusable `[rssDraggable]` directive:** exported standalone directive built on Pointer Events for mouse and touch.
+- **Reusable `[rssDraggable]` & `[rssDraggableHandle]` directives (`cdkDrag`-style, zero CDK):** exported standalone directives built on Pointer Events with automatic `translate3d` positioning, boundary clamping (`rssDraggableBoundary`), axis locking (`rssDraggableLockAxis`), drag handles, pointer capture, and lifecycle outputs (`dragStarted`, `dragMoved`, `dragEnded`, `positionChange`).
 - **Themeable & SSR-safe:** inline SVG icons + CSS Custom Properties (`--rss-iv-surface`, `--rss-iv-border`, `--rss-iv-accent`, `--rss-iv-text`) and `isPlatformBrowser` guards.
 
 ## Installation
@@ -45,6 +45,7 @@ import { RssImageItem, RssImageViewerComponent } from '@rssbr/image-viewer';
       [(selectedIndex)]="selectedIndex"
       size="medium"
       thumbnailPosition="left"
+      magnifierPosition="right"
       [enableMagnifier]="true"
       [magnifierScale]="2.5"
       [enableLightbox]="true"
@@ -70,12 +71,42 @@ export class ProductGalleryComponent {
 | `size` | `input` | `'small' \| 'medium' \| 'large' \| 'responsive'` | `'medium'` | Viewer stage dimensions preset or fluid container width. |
 | `thumbnailPosition` | `input` | `'left' \| 'right' \| 'bottom' \| 'top' \| 'none'` | `'left'` | Thumbnail rail placement. |
 | `enableMagnifier` | `input` | `boolean` | `true` | Enables hover magnifier lens & zoomed preview window. |
+| `magnifierPosition` | `input` | `'right' \| 'left' \| 'top' \| 'bottom' \| 'inside'` | `'right'` | Placement of the zoomed preview box in normal view (`inside` zooms inline within the stage). |
 | `magnifierScale` | `input` | `number` | `2.5` | Zoom multiplier for the hover magnifier preview. |
 | `enableLightbox` | `input` | `boolean` | `true` | Opens fullscreen lightbox when clicking the main image. |
 | `enableRotate` | `input` | `boolean` | `true` | Shows ±90° rotation buttons and enables `R` shortcut. |
 | `imageSelected` | `output` | `RssImageItem` | — | Emitted when the active image changes. |
 | `lightboxOpened` | `output` | `RssImageItem` | — | Emitted when the lightbox opens. |
 | `lightboxClosed` | `output` | `void` | — | Emitted when the lightbox closes. |
+
+## Standalone Drag Directive (`[rssDraggable]` & `[rssDraggableHandle]`)
+
+Inspired by Angular CDK's `cdkDrag` without requiring `@angular/cdk` or `@angular/material`:
+
+```html
+<div class="drag-zone">
+  <div
+    rssDraggable
+    #drag="rssDraggable"
+    rssDraggableBoundary=".drag-zone"
+    [rssDraggableLockAxis]="null"
+    (dragEnded)="onDrop($event)"
+  >
+    <div rssDraggableHandle>Drag by header</div>
+    <p>Position: ({{ drag.position().x }}, {{ drag.position().y }})</p>
+  </div>
+</div>
+```
+
+| Name | Kind | Type | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `rssDraggableDisabled` | `input` | `boolean` | `false` | Disables dragging and resets position to `{ x: 0, y: 0 }`. |
+| `rssDraggableBoundary` | `input` | `string \| HTMLElement \| null` | `null` | Constrains movement inside a CSS selector ancestor (via `.closest()`) or an `HTMLElement`. |
+| `rssDraggableLockAxis` | `input` | `'x' \| 'y' \| null` | `null` | Locks movement strictly to horizontal (`'x'`) or vertical (`'y'`) axis. |
+| `rssDraggableAutoTransform` | `input` | `boolean` | `true` | Automatically applies `translate3d(x, y, 0)` to the host (set `false` when composing custom transforms). |
+| `positionChange` | `output` | `RssPoint` | — | Emits `{ x, y }` on every position update. |
+| `dragStarted` / `dragMoved` / `dragEnded` | `output` | `RssDragEvent` | — | Lifecycle events carrying `{ position, delta }`. |
+| `setPosition(point)` / `reset()` | method | `void` | — | Programmatically moves or resets the draggable element (exported as `exportAs: 'rssDraggable'`). |
 
 ## License
 
