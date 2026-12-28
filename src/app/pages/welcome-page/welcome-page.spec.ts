@@ -34,7 +34,7 @@ describe('WelcomePage', () => {
     expect(component).toBeTruthy();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.textContent).toContain('RSS Angular Components');
+    expect(el.textContent).toContain('RSS Angular Libs');
     expect(el.textContent).toContain('@rssbr/state-store');
     expect(el.textContent).toContain('@rssbr/audio');
     expect(el.textContent).toContain('@rssbr/image-viewer');

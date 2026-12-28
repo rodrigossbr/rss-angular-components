@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./public/img/logo-full.png" alt="RSS Angular Components" width="240" />
-  <h1>RSS Angular Components</h1>
+  <img src="./public/img/logo-full.png" alt="RSS Angular Libs" width="240" />
+  <h1>RSS Angular Libs</h1>
   <p><strong>Monorepo de bibliotecas Angular open-source e playground interativo sob o escopo <code>@rssbr/*</code> — Signals, SSR-safe, Zoneless e cobertura acima de 95%</strong></p>
 
   <p><a href="./README.md">Read in English</a></p>
 
-  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/)
   [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![SCSS](https://img.shields.io/badge/Sass-SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)](https://sass-lang.com/)

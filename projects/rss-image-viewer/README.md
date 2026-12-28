@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/master/projects/rss-image-viewer/logo.png" alt="@rssbr/image-viewer" width="180" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-libs/master/projects/rss-image-viewer/logo.png" alt="@rssbr/image-viewer" width="180" />
 </div>
 
 # @rssbr/image-viewer 🖼️
 
 ![npm version](https://img.shields.io/badge/version-1.0.2-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/image-viewer)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/image-viewer)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-image-viewer/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-image-viewer/LICENSE)
 
-<p><a href="https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-image-viewer/README.pt-br.md">Leia em Português (PT-BR)</a></p>
+<p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-image-viewer/README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
 Zero-dependency, SSR-safe Angular image gallery, **e-commerce hover magnifier lens**, and **fullscreen lightbox** component powered by **Signals**, with multi-position thumbnails, wheel & button zoom, 90° rotation, 60 FPS pointer drag-to-pan (`[rssDraggable]`), and full keyboard accessibility.
 

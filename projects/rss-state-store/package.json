@@ -3,14 +3,14 @@
   "version": "2.0.2",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
-  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/master/projects/rss-state-store#readme",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-state-store#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
     "directory": "projects/rss-state-store"
   },
   "bugs": {
-    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
   "description": "Lightweight, SSR-safe reactive state management library for Angular (Signals + RxJS) with automatic persistence, TTL, and cross-tab sync.",
   "keywords": [

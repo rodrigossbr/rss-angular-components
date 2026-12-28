@@ -1,4 +1,4 @@
-# AGENTS.md — rss-angular-components
+# AGENTS.md — rss-angular-libs
 
 Stack: Angular 21 (`@angular/core@^21.1.0`), RxJS 7.8, TypeScript 5.9 (strict), SCSS, Vitest (`projects/rss-state-store/` `@rssbr/state-store`, `projects/rss-audio/` `@rssbr/audio`, and `src/` demo app).
 

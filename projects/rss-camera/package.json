@@ -3,14 +3,14 @@
   "version": "1.0.1",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
-  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/master/projects/rss-camera#readme",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-camera#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
     "directory": "projects/rss-camera"
   },
   "bugs": {
-    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
   "description": "Zero-dependency, SSR-safe Angular camera & fullscreen capture library with Signals, WebRTC getUserMedia, front/rear switching, 11 proportional framing overlays (documents, KYC & electronics) + custom overlayUrl, countdown timer, torch control, and Canvas crop/resize processing.",
   "keywords": [

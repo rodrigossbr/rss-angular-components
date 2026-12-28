@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/master/projects/rss-camera/logo.png" alt="@rssbr/camera" width="180" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-libs/master/projects/rss-camera/logo.png" alt="@rssbr/camera" width="180" />
 </div>
 
 # @rssbr/camera 📷
 
 ![npm version](https://img.shields.io/badge/version-1.0.1-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/camera)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-camera/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/LICENSE)
 
-<p><a href="https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-camera/README.pt-br.md">Leia em Português (PT-BR)</a></p>
+<p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
 Zero-dependency, SSR-safe Angular **WebRTC camera & fullscreen capture** library powered by **Signals**, featuring front/rear & multi-device switching, built-in **SVG framing overlays** (`document`, `card`, `selfie`, `grid`), countdown timer, visual shutter flash, torch control, confirmation preview, and Canvas crop/resize processing (`RssImageProcessorService`).
 

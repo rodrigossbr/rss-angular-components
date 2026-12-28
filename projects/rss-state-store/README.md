@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-components/master/projects/rss-state-store/logo.png" alt="@rssbr/state-store" width="220" />
+  <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-libs/master/projects/rss-state-store/logo.png" alt="@rssbr/state-store" width="220" />
 </div>
 
 # @rssbr/state-store 🚀
 
 ![npm version](https://img.shields.io/badge/version-2.0.2-blue)
 [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-components/state-store)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/state-store)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-> **Leia em Português:** [README.pt-br.md](https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-state-store/README.pt-br.md)
+> **Leia em Português:** [README.pt-br.md](https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-state-store/README.pt-br.md)
 
 A lightweight, **SSR-safe**, zero-boilerplate reactive state management library for **Angular 17+** (Zoneless & Signals ready), combining **Angular Signals + RxJS** with automatic persistence, TTL expiration, deep immutability, and cross-tab synchronization.
 
@@ -224,7 +224,7 @@ const store = new MyStore({ storage: new MemoryStorageAdapter() });
   <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
   </a>
-  <a href="https://github.com/rodrigossbr/rss-angular-components/blob/master/projects/rss-state-store/LICENSE">
+  <a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-state-store/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
   </a>
   <p>© 2026 All rights reserved.</p>

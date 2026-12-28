@@ -69,5 +69,5 @@ npm run publish:lib:rss-audio
 
 Depois que o pacote existir no npm:
 1. Acesse `https://www.npmjs.com/package/@rssbr/audio/access` → **Trusted Publisher**.
-2. Vincule o repositório `rodrigossbr/rss-angular-components` ao workflow **`publish-lib.yml`**.
+2. Vincule o repositório `rodrigossbr/rss-angular-libs` ao workflow **`publish-lib.yml`**.
 3. A partir daí, todas as versões seguintes de ambas as libs são publicadas automaticamente por tags `v*` via `publish-lib.yml` (sem `NPM_TOKEN`), publicando somente a lib cuja versão mudou.

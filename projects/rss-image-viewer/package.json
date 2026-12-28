@@ -3,14 +3,14 @@
   "version": "1.0.2",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
-  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/master/projects/rss-image-viewer#readme",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-image-viewer#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
     "directory": "projects/rss-image-viewer"
   },
   "bugs": {
-    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
   "description": "Zero-dependency, SSR-safe Angular image viewer & lightbox component with Signals, e-commerce hover magnifier lens, multi-position thumbnails, wheel/button zoom, 90-degree rotation, 60 FPS pointer drag-to-pan, and full keyboard navigation.",
   "keywords": [

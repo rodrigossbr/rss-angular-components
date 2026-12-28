@@ -3,14 +3,14 @@
   "version": "1.0.2",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
-  "homepage": "https://github.com/rodrigossbr/rss-angular-components/tree/master/projects/rss-audio#readme",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-audio#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
     "directory": "projects/rss-audio"
   },
   "bugs": {
-    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
   "description": "Zero-dependency, SSR-safe Angular audio and Web Audio API synthesizer service with Signals, global mute/volume persistence, cross-tab sync, throttling, and built-in UI/retro presets.",
   "keywords": [

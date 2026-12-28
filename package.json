@@ -1,15 +1,15 @@
 {
-  "name": "rss-angular-components",
+  "name": "rss-angular-libs",
   "version": "2.2.1",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
-  "homepage": "https://github.com/rodrigossbr/rss-angular-components#readme",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rodrigossbr/rss-angular-components.git"
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git"
   },
   "bugs": {
-    "url": "https://github.com/rodrigossbr/rss-angular-components/issues"
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
   "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio, @rssbr/image-viewer e @rssbr/camera) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
   "keywords": [
@@ -33,7 +33,7 @@
     "ng": "ng",
     "start": "ng serve --open",
     "build": "ng build",
-    "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-components/",
+    "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-libs/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:lib:rss-camera && npm run lint:demo",
