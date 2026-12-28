@@ -12,6 +12,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AudioPlayerService, SynthSound } from 'rss-audio';
 import {
+  RSS_CAMERA_OVERLAY_SPECS,
   RssCameraCapture,
   RssCameraComponent,
   RssCameraError,
@@ -43,12 +44,15 @@ export class CameraPage {
 
   protected readonly facingMode = signal<RssCameraFacingMode>('environment');
   protected readonly overlay = signal<RssCameraOverlay>('document');
+  protected readonly customOverlayUrl = signal<string>('');
+  protected readonly customOverlayHint = signal<string>('');
   protected readonly countdownSeconds = signal<number>(0);
   protected readonly imageFormat = signal<RssCameraImageFormat>('image/jpeg');
   protected readonly requireConfirmation = signal<boolean>(true);
   protected readonly mirrorFrontCamera = signal<boolean>(true);
   protected readonly shutterSoundEnabled = signal<boolean>(true);
   protected readonly fullscreenOpen = signal<boolean>(false);
+  protected readonly fullscreenSimulated = signal<boolean>(false);
   protected readonly simulatedActive = signal<boolean>(false);
   protected readonly captures = signal<readonly RssCameraCapture[]>([]);
   protected readonly selectedCaptureIndex = signal<number>(0);
@@ -56,12 +60,39 @@ export class CameraPage {
     'Ative sua webcam ou use o Modo Câmera Simulada para testar sem hardware',
   );
 
-  protected readonly overlays: readonly RssCameraOverlay[] = [
-    'document',
-    'card',
-    'selfie',
-    'grid',
-    'none',
+  protected readonly overlaySpecs = RSS_CAMERA_OVERLAY_SPECS;
+
+  protected readonly overlayGroups: readonly {
+    readonly label: string;
+    readonly items: readonly { readonly value: RssCameraOverlay; readonly label: string }[];
+  }[] = [
+    {
+      label: 'Documentos & KYC',
+      items: [
+        { value: 'document', label: 'Documento / Comprovante (document)' },
+        { value: 'cnh', label: 'CNH / RG com Foto (cnh)' },
+        { value: 'card', label: 'Cartão / Crachá (card)' },
+        { value: 'passport', label: 'Passaporte Aberto (passport)' },
+        { value: 'selfie', label: 'Selfie / Biometria Facial (selfie)' },
+        { value: 'selfie-document', label: 'Selfie + Documento KYC (selfie-document)' },
+      ],
+    },
+    {
+      label: 'Dispositivos & Eletrônicos',
+      items: [
+        { value: 'smartphone', label: 'Smartphone (smartphone)' },
+        { value: 'tablet', label: 'Tablet (tablet)' },
+        { value: 'notebook', label: 'Notebook / Laptop (notebook)' },
+      ],
+    },
+    {
+      label: 'Utilitários',
+      items: [
+        { value: 'qrcode', label: 'QR Code / Código de Barras (qrcode)' },
+        { value: 'grid', label: 'Grade 3×3 / Terços (grid)' },
+        { value: 'none', label: 'Sem Moldura (none)' },
+      ],
+    },
   ];
 
   protected readonly facingModes: readonly RssCameraFacingMode[] = ['environment', 'user'];
@@ -80,9 +111,21 @@ export class CameraPage {
     })),
   );
 
+  protected readonly resolvedOverlayUrl = computed<string | null>(() => {
+    const trimmed = this.customOverlayUrl().trim();
+    return trimmed.length > 0 ? trimmed : null;
+  });
+
+  protected readonly resolvedOverlayHint = computed<string | null>(() => {
+    const trimmed = this.customOverlayHint().trim();
+    return trimmed.length > 0 ? trimmed : null;
+  });
+
   protected readonly cameraStateSnapshot = computed(() => ({
     facingMode: this.facingMode(),
     overlay: this.overlay(),
+    overlayUrl: this.resolvedOverlayUrl(),
+    overlayHint: this.resolvedOverlayHint(),
     countdownSeconds: this.countdownSeconds(),
     imageFormat: this.imageFormat(),
     requireConfirmation: this.requireConfirmation(),
@@ -118,6 +161,20 @@ export class DocumentCaptureComponent {
     console.log('Foto pronta:', shot.width, shot.height, shot.blob);
   }
 }`;
+
+  protected readonly customOverlaySnippet = `<!-- 1) Moldura cadastrável (PNG/SVG vindo do backend, CDN ou assets) -->
+<rss-camera
+  [overlayUrl]="documentoSelecionado.molduraUrl"
+  [overlayHint]="documentoSelecionado.instrucao"
+  (captured)="onCaptured($event)"
+/>
+
+<!-- 2) Moldura 100% customizada via projeção de conteúdo (ng-content) -->
+<rss-camera overlay="none" (captured)="onCaptured($event)">
+  <div class="minha-moldura-customizada">
+    <span>Alinhe o código de barras aqui</span>
+  </div>
+</rss-camera>`;
 
   protected readonly serviceSnippet = `import { Component, inject } from '@angular/core';
 import { RssCameraService } from '@rssbr/camera';
@@ -188,17 +245,46 @@ export class HeadlessCameraComponent {
     this.lastEvent.set(`Aviso de câmera [${err.code}]: ${err.message}`);
   }
 
+  protected onCameraStopped(): void {
+    this.stopSimulationLoop();
+    this.lastEvent.set('Câmera desligada');
+  }
+
   protected openFullscreen(): void {
+    const keepSimulated = this.simulatedActive();
     this.stopSimulationLoop();
     this.cameraRef()?.stopCamera();
+    this.fullscreenSimulated.set(keepSimulated);
     this.fullscreenOpen.set(true);
     this.lastEvent.set('Câmera aberta em modo Tela Cheia');
+
+    if (keepSimulated) {
+      setTimeout(() => {
+        if (this.fullscreenOpen()) {
+          this.startSimulatedCamera();
+        }
+      }, 0);
+    }
   }
 
   protected closeFullscreen(): void {
     this.stopSimulationLoop();
+    this.fullscreenSimulated.set(false);
     this.fullscreenOpen.set(false);
     this.lastEvent.set('Câmera em Tela Cheia fechada');
+  }
+
+  protected toggleSimulatedCamera(): void {
+    if (this.simulatedActive()) {
+      this.stopSimulationLoop();
+      const target = this.fullscreenOpen() ? this.fullscreenCameraRef() : this.cameraRef();
+      target?.stopCamera();
+      void target?.startCamera();
+      this.lastEvent.set('Voltando para câmera real');
+      return;
+    }
+
+    this.startSimulatedCamera();
   }
 
   protected startSimulatedCamera(): void {
@@ -261,6 +347,44 @@ export class HeadlessCameraComponent {
     target?.startWithStream(stream);
     this.simulatedActive.set(true);
     this.lastEvent.set('Câmera Simulada ativa (Canvas Stream 20 FPS)');
+  }
+
+  protected downloadActiveCapture(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+    const active = this.captures().at(this.selectedCaptureIndex());
+    if (!active) {
+      return;
+    }
+
+    const ext = active.mimeType.split('/')[1] || 'jpg';
+    const link = document.createElement('a');
+    link.href = active.dataUrl;
+    link.download = `rss-camera-${active.timestamp}.${ext}`;
+    link.click();
+    this.lastEvent.set(`Download iniciado: rss-camera-${active.timestamp}.${ext}`);
+  }
+
+  protected applySampleCustomOverlay(): void {
+    const sampleSvg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">',
+      '<rect x="70" y="40" width="460" height="300" rx="22" fill="none" stroke="#10b981" stroke-width="5" stroke-dasharray="14 10"/>',
+      '<rect x="105" y="95" width="130" height="165" rx="12" fill="none" stroke="#38bdf8" stroke-width="4"/>',
+      '<line x1="265" y1="125" x2="485" y2="125" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>',
+      '<line x1="265" y1="170" x2="445" y2="170" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>',
+      '<line x1="265" y1="215" x2="405" y2="215" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>',
+      '</svg>',
+    ].join('');
+    this.customOverlayUrl.set(`data:image/svg+xml;utf8,${encodeURIComponent(sampleSvg)}`);
+    this.customOverlayHint.set('Exemplo de moldura cadastrável (Crachá / CNH)');
+    this.lastEvent.set('Moldura customizada (overlayUrl) aplicada');
+  }
+
+  protected clearCustomOverlay(): void {
+    this.customOverlayUrl.set('');
+    this.customOverlayHint.set('');
+    this.lastEvent.set('Moldura customizada removida (voltando para preset)');
   }
 
   protected clearCaptures(): void {

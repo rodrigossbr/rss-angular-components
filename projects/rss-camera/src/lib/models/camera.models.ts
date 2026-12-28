@@ -1,6 +1,18 @@
 export type RssCameraFacingMode = 'environment' | 'user';
 
-export type RssCameraOverlay = 'none' | 'document' | 'card' | 'selfie' | 'grid';
+export type RssCameraOverlay =
+  | 'none'
+  | 'document'
+  | 'cnh'
+  | 'card'
+  | 'passport'
+  | 'selfie'
+  | 'selfie-document'
+  | 'smartphone'
+  | 'tablet'
+  | 'notebook'
+  | 'qrcode'
+  | 'grid';
 
 export type RssCameraOrientation = 'portrait' | 'landscape';
 
@@ -62,4 +74,14 @@ export const RSS_CAMERA_DEFAULTS = {
   maxHeight: 1280,
   quality: 0.88,
   format: 'image/jpeg' as RssCameraImageFormat,
+} as const;
+
+export const RSS_CAMERA_OVERLAY_SPECS = {
+  supportedFormats: ['image/svg+xml', 'image/png', 'image/webp'] as const,
+  recommendedFormat: 'image/svg+xml',
+  recommendedLandscapePx: '1280×720',
+  recommendedPortraitPx: '1080×1920',
+  maxRecommendedSizeKb: 150,
+  safeMarginPercent: 15,
+  transparencyRequired: true,
 } as const;

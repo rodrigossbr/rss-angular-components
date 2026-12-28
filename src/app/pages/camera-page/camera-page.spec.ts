@@ -27,5 +27,20 @@ describe('CameraPage', () => {
     closeBtn?.click();
     fixture.detectChanges();
     expect(el.querySelectorAll('rss-camera').length).toBe(1);
+
+    // Custom / dynamic overlay sample button applies & clears overlayUrl
+    const sampleBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent.includes('Crachá/CNH'),
+    );
+    sampleBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Limpar Moldura Custom');
+
+    const clearBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent.includes('Limpar Moldura Custom'),
+    );
+    clearBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).not.toContain('Limpar Moldura Custom');
   });
 });

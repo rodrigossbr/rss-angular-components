@@ -1,9 +1,11 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
   OnInit,
+  PLATFORM_ID,
   computed,
   effect,
   inject,
@@ -11,6 +13,7 @@ import {
   model,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import {
@@ -274,6 +277,7 @@ export class RssCameraComponent implements OnInit {
 
   public readonly captured = output<RssCameraCapture>();
   public readonly shutter = output();
+  public readonly stopped = output();
   public readonly cameraError = output<RssCameraError>();
   public readonly closed = output();
 
@@ -287,8 +291,11 @@ export class RssCameraComponent implements OnInit {
     () => this.mirrorFrontCamera() && this.cameraService.facingMode() === 'user',
   );
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly imageProcessor = inject(RssImageProcessorService);
   private readonly destroyRef = inject(DestroyRef);
+  private externalStreamActive = false;
+  private previousBodyOverflow: string | null = null;
   private countdownTimerId: ReturnType<typeof setInterval> | null = null;
   private flashTimerId: ReturnType<typeof setTimeout> | null = null;
 
@@ -298,13 +305,27 @@ export class RssCameraComponent implements OnInit {
       const videoEl = this.videoRef().nativeElement;
       if (activeStream) {
         videoEl.srcObject = activeStream;
-        const playResult = videoEl.play();
-        if (typeof playResult.catch === 'function') {
+        const playResult = videoEl.play() as Promise<void> | undefined;
+        if (playResult && typeof playResult.catch === 'function') {
           void playResult.catch(() => undefined);
         }
       } else {
         videoEl.srcObject = null;
       }
+    });
+
+    effect(() => {
+      const desiredFacing = this.facingMode();
+      untracked(() => {
+        if (this.cameraService.facingMode() === desiredFacing) {
+          return;
+        }
+        if (this.cameraService.isActive() && !this.externalStreamActive) {
+          void this.cameraService.start({ facingMode: desiredFacing });
+        } else {
+          this.cameraService.facingMode.set(desiredFacing);
+        }
+      });
     });
 
     effect(() => {
@@ -314,8 +335,13 @@ export class RssCameraComponent implements OnInit {
       }
     });
 
+    effect(() => {
+      this.syncBodyScrollLock(this.fullscreen());
+    });
+
     this.destroyRef.onDestroy(() => {
       this.clearTimers();
+      this.syncBodyScrollLock(false);
     });
   }
 
@@ -326,22 +352,38 @@ export class RssCameraComponent implements OnInit {
   }
 
   public async startCamera(): Promise<void> {
+    this.externalStreamActive = false;
     this.previewCapture.set(null);
     await this.cameraService.start({ facingMode: this.facingMode() });
   }
 
   public startWithStream(stream: MediaStream): void {
+    this.externalStreamActive = true;
     this.previewCapture.set(null);
+    this.cameraService.facingMode.set(this.facingMode());
     this.cameraService.attachExternalStream(stream);
   }
 
   public stopCamera(): void {
+    const wasActive = this.cameraService.isActive();
+    this.externalStreamActive = false;
     this.clearTimers();
     this.previewCapture.set(null);
     this.cameraService.stop();
+    if (wasActive) {
+      this.stopped.emit();
+    }
   }
 
   public async switchCamera(): Promise<void> {
+    if (this.externalStreamActive) {
+      const toggled: RssCameraFacingMode =
+        this.facingMode() === 'environment' ? 'user' : 'environment';
+      this.facingMode.set(toggled);
+      this.cameraService.facingMode.set(toggled);
+      return;
+    }
+
     const stream = await this.cameraService.switchCamera();
     if (stream) {
       this.facingMode.set(this.cameraService.facingMode());
@@ -430,11 +472,19 @@ export class RssCameraComponent implements OnInit {
       (event.key === ' ' || event.key === 'Enter') &&
       this.fullscreen() &&
       this.cameraService.isActive() &&
-      this.previewCapture() === null
+      this.previewCapture() === null &&
+      !this.isInteractiveTarget(event.target)
     ) {
       event.preventDefault();
       this.triggerCapture();
     }
+  }
+
+  private isInteractiveTarget(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) {
+      return false;
+    }
+    return Boolean(target.closest('button, a, input, select, textarea'));
   }
 
   private triggerFlashEffect(): void {
@@ -454,6 +504,20 @@ export class RssCameraComponent implements OnInit {
       this.countdownTimerId = null;
     }
     this.countdownRemaining.set(0);
+  }
+
+  private syncBodyScrollLock(locked: boolean): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    if (locked && this.previousBodyOverflow === null) {
+      this.previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    } else if (!locked && this.previousBodyOverflow !== null) {
+      document.body.style.overflow = this.previousBodyOverflow;
+      this.previousBodyOverflow = null;
+    }
   }
 
   private clearTimers(): void {

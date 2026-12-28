@@ -68,9 +68,11 @@ describe('RssCameraComponent', () => {
 
     const capturedSpy = vi.fn();
     const shutterSpy = vi.fn();
+    const stoppedSpy = vi.fn();
     const closedSpy = vi.fn();
     cmp.captured.subscribe(capturedSpy);
     cmp.shutter.subscribe(shutterSpy);
+    cmp.stopped.subscribe(stoppedSpy);
     cmp.closed.subscribe(closedSpy);
 
     // Mock HTMLVideoElement.play
@@ -86,7 +88,7 @@ describe('RssCameraComponent', () => {
     cmp.confirmCapture();
     expect(capturedSpy).not.toHaveBeenCalled();
 
-    // Start via startWithStream and exercise torch + switch via DOM buttons
+    // Start via startWithStream (external/simulated) and exercise torch + switch + facingMode sync
     const el = fixture.nativeElement as HTMLElement;
     cmp.startWithStream(stream);
     fixture.detectChanges();
@@ -100,6 +102,12 @@ describe('RssCameraComponent', () => {
     await vi.advanceTimersByTimeAsync(0);
     fixture.detectChanges();
     expect(cmp.facingMode()).toBe('user');
+    expect(cmp.cameraService.facingMode()).toBe('user');
+
+    // External facingMode change updates mirror state without killing external stream
+    fixture.componentRef.setInput('facingMode', 'environment');
+    fixture.detectChanges();
+    expect(cmp.cameraService.facingMode()).toBe('environment');
 
     // Countdown capture (2 seconds) via shutter DOM button with confirmation flow
     fixture.componentRef.setInput('countdownSeconds', 2);
@@ -138,21 +146,39 @@ describe('RssCameraComponent', () => {
     fixture.componentRef.setInput('requireConfirmation', false);
     fixture.componentRef.setInput('fullscreen', true);
     fixture.detectChanges();
+
+    // Pressing Space/Enter while focused on a button must NOT hijack the button for capture
+    const closeBtn = el.querySelector<HTMLButtonElement>('[aria-label="Fechar câmera"]');
+    closeBtn?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    );
+    await Promise.resolve();
+    expect(capturedSpy).toHaveBeenCalledTimes(1);
+
     document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true }));
     await Promise.resolve();
     expect(capturedSpy).toHaveBeenCalledTimes(2);
 
-    // Stop camera via DOM button, restart, then close via button & Escape
+    // Stop camera via DOM button emits stopped, restart real camera, test real switch & facingMode sync
     el.querySelector<HTMLButtonElement>('[aria-label="Desligar câmera"]')?.click();
     fixture.detectChanges();
     expect(cmp.cameraService.isActive()).toBe(false);
+    expect(stoppedSpy).toHaveBeenCalledTimes(1);
 
     el.querySelector<HTMLButtonElement>('.rss-cam-btn-primary')?.click();
     await vi.advanceTimersByTimeAsync(0);
     fixture.detectChanges();
     expect(cmp.cameraService.isActive()).toBe(true);
 
-    el.querySelector<HTMLButtonElement>('[aria-label="Fechar câmera"]')?.click();
+    // Real camera switch & reactive facingMode model change
+    await cmp.switchCamera();
+    await vi.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+    fixture.componentRef.setInput('facingMode', 'environment');
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(0);
+
+    closeBtn?.click();
     expect(closedSpy).toHaveBeenCalledTimes(1);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(closedSpy).toHaveBeenCalledTimes(2);

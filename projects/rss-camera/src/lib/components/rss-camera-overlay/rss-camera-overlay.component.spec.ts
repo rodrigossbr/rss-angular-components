@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { RssCameraOverlay } from '../../models/camera.models';
 import { RssCameraOverlayComponent } from './rss-camera-overlay.component';
 
 describe('RssCameraOverlayComponent', () => {
-  it('should render built-in SVG overlays (document, card, selfie, grid), custom overlayUrl, and hints', () => {
+  it('should render all 11 built-in overlays (documents, devices, utilities), custom overlayUrl, and hints', () => {
     TestBed.configureTestingModule({ imports: [RssCameraOverlayComponent] });
     const fixture = TestBed.createComponent(RssCameraOverlayComponent);
     const el = fixture.nativeElement as HTMLElement;
@@ -12,25 +13,30 @@ describe('RssCameraOverlayComponent', () => {
     fixture.detectChanges();
     expect(el.querySelector('.rss-cam-overlay-layer')).toBeNull();
 
-    // Document overlay + default hint
-    fixture.componentRef.setInput('overlay', 'document');
-    fixture.detectChanges();
-    expect(el.querySelector('svg')).toBeTruthy();
-    expect(el.textContent).toContain('documento');
+    const cases: readonly { overlay: RssCameraOverlay; selector: string; hintPart: string }[] = [
+      { overlay: 'document', selector: '.rss-cam-guide-document', hintPart: 'documento' },
+      { overlay: 'cnh', selector: '.rss-cam-guide-cnh', hintPart: 'CNH' },
+      { overlay: 'card', selector: '.rss-cam-guide-card', hintPart: 'cartão' },
+      { overlay: 'passport', selector: '.rss-cam-guide-passport', hintPart: 'passaporte' },
+      { overlay: 'selfie', selector: '.rss-cam-guide-selfie', hintPart: 'rosto' },
+      { overlay: 'selfie-document', selector: '.rss-cam-guide-selfie-doc', hintPart: 'esquerda' },
+      { overlay: 'smartphone', selector: '.rss-cam-guide-smartphone', hintPart: 'smartphone' },
+      { overlay: 'tablet', selector: '.rss-cam-guide-tablet', hintPart: 'tablet' },
+      { overlay: 'notebook', selector: '.rss-cam-guide-notebook', hintPart: 'notebook' },
+      { overlay: 'qrcode', selector: '.rss-cam-guide-qrcode', hintPart: 'QR Code' },
+    ];
 
-    // Card overlay + default hint
-    fixture.componentRef.setInput('overlay', 'card');
-    fixture.detectChanges();
-    expect(el.textContent).toContain('cartão');
-
-    // Selfie overlay + default hint
-    fixture.componentRef.setInput('overlay', 'selfie');
-    fixture.detectChanges();
-    expect(el.textContent).toContain('rosto');
+    for (const item of cases) {
+      fixture.componentRef.setInput('overlay', item.overlay);
+      fixture.detectChanges();
+      expect(el.querySelector(item.selector)).toBeTruthy();
+      expect(el.textContent).toContain(item.hintPart);
+    }
 
     // Grid overlay (no default hint)
     fixture.componentRef.setInput('overlay', 'grid');
     fixture.detectChanges();
+    expect(el.querySelector('.rss-cam-guide-grid')).toBeTruthy();
     expect(el.querySelector('.rss-cam-overlay-hint')).toBeNull();
 
     // Explicit custom hint + custom overlayUrl

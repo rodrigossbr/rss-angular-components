@@ -112,8 +112,8 @@ export class WelcomePage {
       npmUrl: 'https://www.npmjs.com/package/@rssbr/camera',
       installCmd: 'npm install @rssbr/camera',
       summary:
-        'Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca de câmeras frontal/traseira, overlays SVG de enquadramento (documento/cartão/selfie/grade), temporizador, controle de lanterna e processamento Canvas.',
-      highlights: ['WebRTC + Signals', 'Overlays SVG', 'Tela Cheia + Timer', 'Zero-Dependency'],
+        'Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca de câmeras frontal/traseira, molduras prontas e cadastráveis (PNG/SVG via overlayUrl ou ng-content), temporizador, lanterna e processamento Canvas.',
+      highlights: ['WebRTC + Signals', 'Molduras Custom', 'Tela Cheia + Timer', 'Zero-Dependency'],
     },
   ];
 

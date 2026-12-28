@@ -93,8 +93,14 @@
 
 .libraries-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 24px;
+}
+
+@media (max-width: 520px) {
+  .libraries-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .library-card {
