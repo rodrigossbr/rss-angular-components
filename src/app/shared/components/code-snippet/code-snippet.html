@@ -5,7 +5,7 @@
       <span class="lang-badge">{{ language() }}</span>
     </div>
     <button type="button" class="copy-btn" (click)="copyCode()">
-      {{ copied() ? 'Copiado!' : 'Copiar' }}
+      {{ copied() ? i18n.t().common.copied : i18n.t().common.copy }}
     </button>
   </header>
   <pre><code>{{ code() }}</code></pre>

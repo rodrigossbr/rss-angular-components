@@ -1,13 +1,13 @@
+@let t = i18n.t().audio;
 <div class="demo-container">
   <header class="demo-header">
     <div class="demo-title-row">
       <img ngSrc="img/audio-icon.png" width="44" height="44" priority alt="@rssbr/audio" />
       <div>
-        <h2>&#64;rssbr/audio — Demonstração Interativa</h2>
+        <h2>{{ t.title }}</h2>
         <p>
-          Serviço de áudio e sintetizador Web Audio API zero-dependency e SSR-safe para Angular, com
-          Signals, persistência de <code>isMuted</code> e <code>volume</code>, sincronização entre abas,
-          throttling por ação e presets integrados.
+          {{ t.leadPrefix }} <code>isMuted</code> {{ t.leadMid }} <code>volume</code
+          >{{ t.leadSuffix }}
         </p>
       </div>
     </div>
@@ -16,20 +16,20 @@
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Controles Globais (AudioSettingsService)</h3>
+        <h3>{{ t.globalHeading }}</h3>
         <small class="subtitle">
-          Persistido automaticamente no <code>localStorage</code> com sincronização entre abas.
+          {{ t.globalSubtitlePrefix }} <code>localStorage</code> {{ t.globalSubtitleSuffix }}
         </small>
       </div>
       <span class="badge" [class.active]="!player.isMuted()">
-        {{ player.isMuted() ? 'Mudo (OFF)' : 'Som Ativo (ON)' }}
+        {{ player.isMuted() ? t.mutedBadge : t.activeBadge }}
       </span>
     </div>
 
     <div class="controls-grid">
       <div class="volume-control">
         <label for="master-volume">
-          Volume Master: <strong>{{ player.volume() | percent }}</strong>
+          {{ t.masterVolume }} <strong>{{ player.volume() | percent }}</strong>
         </label>
         <input
           id="master-volume"
@@ -44,24 +44,22 @@
 
       <div class="control-actions">
         <button type="button" class="btn-action" (click)="player.toggleMute()">
-          {{ player.isMuted() ? 'Ativar Som' : 'Silenciar' }}
+          {{ player.isMuted() ? t.unmute : t.mute }}
         </button>
         <button type="button" class="btn-reset" (click)="settings.reset()">
-          Resetar Configurações
+          {{ t.resetSettings }}
         </button>
       </div>
     </div>
 
-    <p class="status-banner">Última ação: {{ lastPlayed() }}</p>
+    <p class="status-banner">{{ t.lastAction }}: {{ lastPlayed() }}</p>
   </section>
 
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Soundboard de Presets (AudioPlayerService)</h3>
-        <small class="subtitle">
-          Clique nos botões para sintetizar sons instantaneamente sem carregar arquivos MP3/OGG.
-        </small>
+        <h3>{{ t.soundboardHeading }}</h3>
+        <small class="subtitle">{{ t.soundboardSubtitle }}</small>
       </div>
     </div>
 
@@ -78,16 +76,14 @@
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Laboratório de Síntese (playSynth)</h3>
-        <small class="subtitle">
-          Monte um tom customizado com oscilador e rampa exponencial de frequência.
-        </small>
+        <h3>{{ t.synthHeading }}</h3>
+        <small class="subtitle">{{ t.synthSubtitle }}</small>
       </div>
     </div>
 
     <div class="synth-form">
       <div class="field">
-        <label for="wave-select">Onda</label>
+        <label for="wave-select">{{ t.waveLabel }}</label>
         <select
           id="wave-select"
           [ngModel]="waveType()"
@@ -100,7 +96,7 @@
       </div>
 
       <div class="field">
-        <label for="start-freq">Freq. Inicial: {{ startFreq() }} Hz</label>
+        <label for="start-freq">{{ t.startFreqLabel }} {{ startFreq() }} Hz</label>
         <input
           id="start-freq"
           type="range"
@@ -113,7 +109,7 @@
       </div>
 
       <div class="field">
-        <label for="end-freq">Freq. Final: {{ endFreq() }} Hz</label>
+        <label for="end-freq">{{ t.endFreqLabel }} {{ endFreq() }} Hz</label>
         <input
           id="end-freq"
           type="range"
@@ -126,7 +122,7 @@
       </div>
 
       <div class="field">
-        <label for="duration-range">Duração: {{ duration() }} s</label>
+        <label for="duration-range">{{ t.durationLabel }} {{ duration() }} s</label>
         <input
           id="duration-range"
           type="range"
@@ -141,22 +137,16 @@
 
     <div class="card-footer">
       <button type="button" class="btn-primary" (click)="playCustomSynth()">
-        Tocar Som Customizado
+        {{ t.playCustomBtn }}
       </button>
     </div>
   </section>
 
-  <app-json-section
-    title="Estado Global Persistido (AudioSettingsService.state())"
-    [data]="settings.state()"
-  />
+  <app-json-section [title]="t.jsonTitle" [data]="settings.state()" />
 
   <section class="code-examples-section">
-    <h3>Exemplos de Código</h3>
-    <app-code-snippet title="Configuração global (app.config.ts)" [code]="providerCode" />
-    <app-code-snippet
-      title="Serviço de áudio tipado estendendo AudioService<T>"
-      [code]="customServiceCode"
-    />
+    <h3>{{ i18n.t().common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetProviderTitle" [code]="providerCode" />
+    <app-code-snippet [title]="t.snippetServiceTitle" [code]="customServiceCode" />
   </section>
 </div>

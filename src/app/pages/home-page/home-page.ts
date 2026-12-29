@@ -8,6 +8,7 @@ import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 import { PlaygroundThemeService } from '../../shared/services/playground-theme/playground-theme.service';
 import { PageLink } from './models/page-link.model';
 
@@ -21,6 +22,7 @@ import { PageLink } from './models/page-link.model';
 export class HomePage {
   private readonly router = inject(Router);
   protected readonly themeService = inject(PlaygroundThemeService);
+  protected readonly i18n = inject(PlaygroundI18nService);
 
   protected readonly appVersion = rootPkg.version;
   protected readonly currentYear = new Date().getFullYear();

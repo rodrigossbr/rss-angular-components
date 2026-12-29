@@ -1,11 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 import { ImageViewerPage } from './image-viewer-page';
 
 describe('ImageViewerPage', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [ImageViewerPage],
     }).compileComponents();
+    TestBed.inject(PlaygroundI18nService).setLang('pt');
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   it('should render interactive @rssbr/image-viewer playground and update event status', () => {

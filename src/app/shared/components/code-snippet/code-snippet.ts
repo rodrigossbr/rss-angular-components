@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { PlaygroundI18nService } from '../../services/playground-i18n/playground-i18n.service';
 
 @Component({
   selector: 'app-code-snippet',
@@ -7,6 +8,7 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CodeSnippet {
+  protected readonly i18n = inject(PlaygroundI18nService);
   public readonly title = input.required<string>();
   public readonly code = input.required<string>();
   public readonly language = input('typescript');

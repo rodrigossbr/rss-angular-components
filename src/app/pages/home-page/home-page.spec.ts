@@ -48,6 +48,15 @@ describe('HomePage', () => {
     await fixture.whenStable();
     expect(document.documentElement.classList.contains('light-theme')).toBe(true);
 
+    const langBtn = el.querySelector<HTMLButtonElement>('.navbar-right .lang-btn');
+    expect(langBtn).toBeTruthy();
+    const initialHomeLabel = el.querySelector('.nav-link')?.textContent.trim();
+    langBtn?.click();
+    await fixture.whenStable();
+    const toggledHomeLabel = el.querySelector('.nav-link')?.textContent.trim();
+    expect(toggledHomeLabel).not.toBe(initialHomeLabel);
+    expect(['Início', 'Home']).toContain(toggledHomeLabel);
+
     await router.navigateByUrl('/audio');
     await fixture.whenStable();
     expect(el.querySelector('.docs-sidebar')).toBeTruthy();

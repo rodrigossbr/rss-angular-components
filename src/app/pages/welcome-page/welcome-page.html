@@ -1,3 +1,4 @@
+@let t = i18n.t();
 <div class="landing-page">
   <section class="hero-section">
     <div class="hero-inner">
@@ -9,22 +10,19 @@
         priority
         alt="Logo RSS Angular Libs"
       />
-      <span class="hero-pill">Open-Source Angular Suite &bull; &#64;rssbr/*</span>
+      <span class="hero-pill">{{ t.welcome.pill }}</span>
       <h1 class="hero-title">RSS Angular Libs</h1>
-      <p class="hero-subtitle">
-        Bibliotecas Angular modulares, leves e prontas para produção. Explore os recursos abaixo
-        para testar cada biblioteca em tempo real direto no navegador.
-      </p>
+      <p class="hero-subtitle">{{ t.welcome.subtitle }}</p>
 
       <div class="hero-actions">
-        <a routerLink="/state-store" class="btn-primary">Explorar Recursos →</a>
+        <a routerLink="/state-store" class="btn-primary">{{ t.welcome.exploreBtn }}</a>
         <a
           href="https://github.com/rodrigossbr/rss-angular-libs"
           target="_blank"
           rel="noopener"
           class="btn-secondary"
         >
-          Ver Código no GitHub
+          {{ t.welcome.viewGithubBtn }}
         </a>
       </div>
     </div>
@@ -32,15 +30,14 @@
 
   <section class="section-block" id="libraries" aria-labelledby="libraries-heading">
     <div class="section-header">
-      <h2 id="libraries-heading">Bibliotecas &amp; Exemplos Interativos</h2>
+      <h2 id="libraries-heading">{{ t.welcome.libsHeading }}</h2>
       <p>
-        Cada pacote é independente, publicado no npm sob o escopo <code>&#64;rssbr</code> e conta com
-        uma demonstração interativa com exemplos de código copiáveis.
+        {{ t.welcome.libsLeadPrefix }} <code>&#64;rssbr</code> {{ t.welcome.libsLeadSuffix }}
       </p>
     </div>
 
     <div class="libraries-grid">
-      @for (lib of libraries; track lib.id) {
+      @for (lib of libraries(); track lib.id) {
         <article class="library-card">
           <div class="library-head">
             <img [ngSrc]="lib.icon" width="56" height="56" [alt]="lib.packageName" />
@@ -64,14 +61,14 @@
           <div class="install-box">
             <code>{{ lib.installCmd }}</code>
             <button type="button" class="copy-btn" (click)="copyInstall(lib)">
-              {{ copiedId() === lib.id ? 'Copiado!' : 'Copiar' }}
+              {{ copiedId() === lib.id ? t.common.copied : t.common.copy }}
             </button>
           </div>
 
           <div class="library-actions">
-            <a [routerLink]="lib.route" class="btn-primary small">Explorar Recursos →</a>
+            <a [routerLink]="lib.route" class="btn-primary small">{{ t.welcome.exploreBtn }}</a>
             <a [href]="lib.npmUrl" target="_blank" rel="noopener" class="btn-secondary small">
-              Pacote no npm ↗
+              {{ t.welcome.npmBtn }}
             </a>
           </div>
         </article>
@@ -81,14 +78,12 @@
 
   <section class="section-block pillars-section" aria-labelledby="pillars-heading">
     <div class="section-header">
-      <h2 id="pillars-heading">Construído para o Angular Moderno</h2>
-      <p>
-        Padrões consistentes de engenharia aplicados em todas as bibliotecas da suíte RSS.
-      </p>
+      <h2 id="pillars-heading">{{ t.welcome.pillarsHeading }}</h2>
+      <p>{{ t.welcome.pillarsLead }}</p>
     </div>
 
     <div class="pillars-grid">
-      @for (pillar of pillars; track pillar.title) {
+      @for (pillar of pillars(); track pillar.title) {
         <div class="pillar-card">
           <span class="pillar-icon" aria-hidden="true">{{ pillar.icon }}</span>
           <h3>{{ pillar.title }}</h3>

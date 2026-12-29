@@ -1,5 +1,5 @@
 import { NgOptimizedImage, PercentPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   AudioPlayerService,
@@ -9,12 +9,23 @@ import {
 } from 'rss-audio';
 import { CodeSnippet } from '../../shared/components/code-snippet/code-snippet';
 import { JsonSection } from '../../shared/components/json-section/json-section';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 
 interface PresetCard {
   readonly name: AudioPresetName;
   readonly label: string;
   readonly category: 'UI' | 'Arcade';
 }
+
+type LastAudioEvent =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'preset'; readonly name: string; readonly category: string }
+  | {
+      readonly kind: 'synth';
+      readonly wave: OscillatorType;
+      readonly startFreq: number;
+      readonly endFreq: number;
+    };
 
 @Component({
   selector: 'app-audio-page',
@@ -24,10 +35,23 @@ interface PresetCard {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AudioPage {
+  protected readonly i18n = inject(PlaygroundI18nService);
   protected readonly player = inject(AudioPlayerService);
   protected readonly settings = inject(AudioSettingsService);
 
-  protected readonly lastPlayed = signal<string>('Nenhum som reproduzido ainda');
+  private readonly lastPlayedEvent = signal<LastAudioEvent>({ kind: 'none' });
+  protected readonly lastPlayed = computed<string>(() => {
+    const t = this.i18n.t().audio;
+    const evt = this.lastPlayedEvent();
+    if (evt.kind === 'preset') {
+      return `${t.presetPlayedPrefix} "${evt.name}" (${evt.category})`;
+    }
+    if (evt.kind === 'synth') {
+      return `${t.customSynthPlayed} (${evt.wave}, ${evt.startFreq}Hz → ${evt.endFreq}Hz)`;
+    }
+    return t.initialLastPlayed;
+  });
+
   protected readonly waveType = signal<OscillatorType>('triangle');
   protected readonly startFreq = signal<number>(520);
   protected readonly endFreq = signal<number>(260);
@@ -92,7 +116,11 @@ export class GameAudioService extends AudioService<GameSound> {
 
   protected playPreset(preset: PresetCard): void {
     this.player.play(preset.name);
-    this.lastPlayed.set(`Preset "${preset.name}" (${preset.category})`);
+    this.lastPlayedEvent.set({
+      kind: 'preset',
+      name: preset.name,
+      category: preset.category,
+    });
   }
 
   protected playCustomSynth(): void {
@@ -108,9 +136,12 @@ export class GameAudioService extends AudioService<GameSound> {
       ],
     };
     this.player.playSynth(sound);
-    this.lastPlayed.set(
-      `Synth customizado (${this.waveType()}, ${this.startFreq()}Hz → ${this.endFreq()}Hz)`,
-    );
+    this.lastPlayedEvent.set({
+      kind: 'synth',
+      wave: this.waveType(),
+      startFreq: this.startFreq(),
+      endFreq: this.endFreq(),
+    });
   }
 
   protected onVolumeChange(value: number): void {

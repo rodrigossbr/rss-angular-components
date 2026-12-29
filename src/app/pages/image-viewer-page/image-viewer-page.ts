@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   RssDragAxis,
@@ -14,6 +14,13 @@ import {
 } from 'rss-image-viewer';
 import { CodeSnippet } from '../../shared/components/code-snippet/code-snippet';
 import { JsonSection } from '../../shared/components/json-section/json-section';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
+
+type ImageViewerEvent =
+  | { readonly kind: 'initial' }
+  | { readonly kind: 'selected'; readonly label: string }
+  | { readonly kind: 'lightboxOpened'; readonly label: string }
+  | { readonly kind: 'lightboxClosed' };
 
 @Component({
   selector: 'app-image-viewer-page',
@@ -31,31 +38,33 @@ import { JsonSection } from '../../shared/components/json-section/json-section';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageViewerPage {
+  protected readonly i18n = inject(PlaygroundI18nService);
+
   protected readonly gallery: readonly RssImageItem[] = [
     {
       src: 'img/gallery/harley-dyna.jpg',
       title: 'Harley-Davidson Dyna',
-      alt: 'Motocicleta Harley-Davidson Dyna',
+      alt: 'Harley-Davidson Dyna',
     },
     {
       src: 'img/gallery/harley-softail-standard.jpg',
       title: 'Harley-Davidson Softail Standard',
-      alt: 'Motocicleta Harley-Davidson Softail Standard',
+      alt: 'Harley-Davidson Softail Standard',
     },
     {
       src: 'img/gallery/Honda-CB1300-Super-Bol-DOr.jpeg',
       title: 'Honda CB1300 Super Bol D’Or',
-      alt: 'Motocicleta Honda CB1300 Super Bol D’Or',
+      alt: 'Honda CB1300 Super Bol D’Or',
     },
     {
       src: 'img/gallery/midnight-star.jpg',
       title: 'Yamaha Midnight Star',
-      alt: 'Motocicleta Yamaha Midnight Star',
+      alt: 'Yamaha Midnight Star',
     },
     {
       src: 'img/gallery/triumphMY20-Rocket.png',
       title: 'Triumph Rocket 3',
-      alt: 'Motocicleta Triumph Rocket 3',
+      alt: 'Triumph Rocket 3',
     },
   ];
 
@@ -67,7 +76,21 @@ export class ImageViewerPage {
   protected readonly magnifierScale = signal<number>(2.5);
   protected readonly enableLightbox = signal<boolean>(true);
   protected readonly enableRotate = signal<boolean>(true);
-  protected readonly lastEvent = signal<string>('Passe o mouse na imagem ou clique para expandir');
+  private readonly eventState = signal<ImageViewerEvent>({ kind: 'initial' });
+  protected readonly lastEvent = computed<string>(() => {
+    const t = this.i18n.t().imageViewer;
+    const evt = this.eventState();
+    switch (evt.kind) {
+      case 'selected':
+        return `${t.evtSelected} ${evt.label}`;
+      case 'lightboxOpened':
+        return `${t.evtLightboxOpened} ${evt.label}`;
+      case 'lightboxClosed':
+        return t.evtLightboxClosed;
+      default:
+        return t.initialEvent;
+    }
+  });
   protected readonly dragAxis = signal<RssDragAxis | null>(null);
   protected readonly dragConstrained = signal<boolean>(true);
   protected readonly dragPosition = signal<RssPoint>({ x: 0, y: 0 });
@@ -131,8 +154,8 @@ import { RssImageItem, RssImageViewerComponent } from '@rssbr/image-viewer';
 export class ProductGalleryComponent {
   protected readonly selectedIndex = signal(0);
   protected readonly gallery: readonly RssImageItem[] = [
-    { src: '/assets/foto-1.jpg', title: 'Vista Frontal' },
-    { src: '/assets/foto-2.jpg', title: 'Vista Lateral' },
+    { src: '/assets/photo-1.jpg', title: 'Front View' },
+    { src: '/assets/photo-2.jpg', title: 'Side View' },
   ];
 }`;
 
@@ -144,15 +167,15 @@ import { RssDraggableDirective, RssDraggableHandleDirective } from '@rssbr/image
   imports: [RssDraggableDirective, RssDraggableHandleDirective],
   template: \`
     <div class="drag-boundary">
-      <!-- Estilo cdkDrag, mas 100% zero-dependency (sem @angular/cdk)! -->
+      <!-- cdkDrag-style, 100% zero-dependency (no @angular/cdk)! -->
       <div
         class="card"
         rssDraggable
         rssDraggableBoundary=".drag-boundary"
         [rssDraggableLockAxis]="null"
       >
-        <div class="card-grip" rssDraggableHandle>⠿ Arraste pela barra</div>
-        <p>Conteúdo livre com auto-transform 60 FPS (mouse e touch).</p>
+        <div class="card-grip" rssDraggableHandle>⠿ Drag by handle</div>
+        <p>Smooth 60 FPS auto-transform (mouse & touch).</p>
       </div>
     </div>
   \`,
@@ -160,14 +183,14 @@ import { RssDraggableDirective, RssDraggableHandleDirective } from '@rssbr/image
 export class FloatingCardComponent {}`;
 
   protected onImageSelected(item: RssImageItem): void {
-    this.lastEvent.set(`Imagem selecionada: ${item.title ?? item.src}`);
+    this.eventState.set({ kind: 'selected', label: item.title ?? item.src });
   }
 
   protected onLightboxOpened(item: RssImageItem): void {
-    this.lastEvent.set(`Lightbox aberto: ${item.title ?? item.src}`);
+    this.eventState.set({ kind: 'lightboxOpened', label: item.title ?? item.src });
   }
 
   protected onLightboxClosed(): void {
-    this.lastEvent.set('Lightbox fechado');
+    this.eventState.set({ kind: 'lightboxClosed' });
   }
 }

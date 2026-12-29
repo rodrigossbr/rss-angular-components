@@ -1,11 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 import { CameraPage } from './camera-page';
 
 describe('CameraPage', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [CameraPage],
     }).compileComponents();
+    TestBed.inject(PlaygroundI18nService).setLang('pt');
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   it('should render interactive @rssbr/camera playground and toggle fullscreen mode', () => {

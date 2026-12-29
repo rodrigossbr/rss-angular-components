@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 import { WelcomePage } from './welcome-page';
 
 describe('WelcomePage', () => {
@@ -8,17 +9,20 @@ describe('WelcomePage', () => {
   let fixture: ComponentFixture<WelcomePage>;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [WelcomePage],
       providers: [provideRouter([])],
     }).compileComponents();
 
+    TestBed.inject(PlaygroundI18nService).setLang('pt');
     fixture = TestBed.createComponent(WelcomePage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
   afterEach(() => {
+    localStorage.clear();
     vi.useRealTimers();
     vi.restoreAllMocks();
   });

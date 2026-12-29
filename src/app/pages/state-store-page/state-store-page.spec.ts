@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 import { StateStorePage } from './state-store-page';
 
 describe('StateStorePage', () => {
@@ -13,6 +14,7 @@ describe('StateStorePage', () => {
       imports: [StateStorePage],
     }).compileComponents();
 
+    TestBed.inject(PlaygroundI18nService).setLang('pt');
     fixture = TestBed.createComponent(StateStorePage);
     component = fixture.componentInstance;
     fixture.detectChanges();

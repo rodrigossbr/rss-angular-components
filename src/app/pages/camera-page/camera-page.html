@@ -1,14 +1,12 @@
+@let t = i18n.t().camera;
+@let common = i18n.t().common;
 <div class="demo-container">
   <header class="demo-header">
     <div class="demo-title-row">
       <img ngSrc="img/camera-icon.png" width="44" height="44" priority alt="@rssbr/camera" />
       <div>
-        <h2>&#64;rssbr/camera — Demonstração Interativa</h2>
-        <p>
-          Biblioteca de câmera inline e tela cheia zero-dependency e SSR-safe para Angular com
-          Signals, troca de câmeras WebRTC, overlays vetoriais de enquadramento
-          (documento/cartão/selfie/grade), contagem regressiva, lanterna e processamento Canvas.
-        </p>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
       </div>
     </div>
   </header>
@@ -16,24 +14,24 @@
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Configuração ao Vivo</h3>
+        <h3>{{ t.configHeading }}</h3>
         <small class="subtitle">
-          Escolha um preset embutido ou informe uma moldura cadastrável (PNG/SVG via
-          <code>overlayUrl</code> ou projeção <code>ng-content</code>), além de câmera,
-          temporizador e formato de saída.
+          {{ t.configSubtitle1 }}
+          <code>overlayUrl</code> {{ t.configSubtitle2 }} <code>ng-content</code
+          >{{ t.configSubtitle3 }}
         </small>
       </div>
-      <span class="badge active">Zero-Dependency</span>
+      <span class="badge active">{{ common.zeroDependency }}</span>
     </div>
 
     <div class="controls-row">
       <div class="field">
         <label for="cam-overlay">
-          <span>Guia / Moldura</span>
+          <span>{{ t.overlayLabel }}</span>
           <code>overlay</code>
         </label>
         <select id="cam-overlay" [ngModel]="overlay()" (ngModelChange)="overlay.set($event)">
-          @for (group of overlayGroups; track group.label) {
+          @for (group of overlayGroups(); track group.label) {
             <optgroup [label]="group.label">
               @for (item of group.items; track item.value) {
                 <option [value]="item.value">{{ item.label }}</option>
@@ -45,7 +43,7 @@
 
       <div class="field">
         <label for="cam-facing">
-          <span>Câmera</span>
+          <span>{{ t.facingLabel }}</span>
           <code>facingMode</code>
         </label>
         <select id="cam-facing" [ngModel]="facingMode()" (ngModelChange)="facingMode.set($event)">
@@ -57,7 +55,7 @@
 
       <div class="field">
         <label for="cam-timer">
-          <span>Temporizador</span>
+          <span>{{ t.timerLabel }}</span>
           <code>countdownSeconds</code>
         </label>
         <select
@@ -66,14 +64,16 @@
           (ngModelChange)="countdownSeconds.set(+$event)"
         >
           @for (sec of countdownOptions; track sec) {
-            <option [value]="sec">{{ sec === 0 ? 'Imediato (0s)' : sec + ' segundos' }}</option>
+            <option [value]="sec">
+              {{ sec === 0 ? t.immediate : sec + ' ' + t.secondsSuffix }}
+            </option>
           }
         </select>
       </div>
 
       <div class="field">
         <label for="cam-format">
-          <span>Formato</span>
+          <span>{{ t.formatLabel }}</span>
           <code>imageFormat</code>
         </label>
         <select
@@ -91,19 +91,18 @@
     <div class="custom-overlay-box">
       <div class="custom-overlay-head">
         <div>
-          <strong>Moldura Personalizável / Cadastrável</strong>
+          <strong>{{ t.customBoxTitle }}</strong>
           <small>
-            Cole qualquer URL de PNG/SVG transparente (ex.: cadastro no banco/CDN) ou teste com o
-            exemplo abaixo. Quando preenchido, <code>overlayUrl</code> substitui o preset padrão.
+            {{ t.customBoxSubPrefix }} <code>overlayUrl</code> {{ t.customBoxSubSuffix }}
           </small>
         </div>
         <div class="gallery-actions">
           <button type="button" class="action-pill primary" (click)="applySampleCustomOverlay()">
-            Usar Exemplo de Crachá/CNH
+            {{ t.sampleOverlayBtn }}
           </button>
           @if (resolvedOverlayUrl() !== null || resolvedOverlayHint() !== null) {
             <button type="button" class="action-pill" (click)="clearCustomOverlay()">
-              Limpar Moldura Custom
+              {{ t.clearOverlayBtn }}
             </button>
           }
         </div>
@@ -112,13 +111,13 @@
       <div class="controls-row custom-overlay-fields">
         <div class="field">
           <label for="cam-overlay-url">
-            <span>URL da Moldura (PNG / SVG)</span>
+            <span>{{ t.overlayUrlLabel }}</span>
             <code>overlayUrl</code>
           </label>
           <input
             id="cam-overlay-url"
             type="text"
-            placeholder="https://... ou assets/overlays/minha-moldura.png"
+            [placeholder]="t.overlayUrlPlaceholder"
             [ngModel]="customOverlayUrl()"
             (ngModelChange)="customOverlayUrl.set($event)"
           />
@@ -126,13 +125,13 @@
 
         <div class="field">
           <label for="cam-overlay-hint">
-            <span>Texto de Orientação Customizado</span>
+            <span>{{ t.overlayHintLabel }}</span>
             <code>overlayHint</code>
           </label>
           <input
             id="cam-overlay-hint"
             type="text"
-            placeholder="Ex.: Enquadre a frente da CNH dentro da guia"
+            [placeholder]="t.overlayHintPlaceholder"
             [ngModel]="customOverlayHint()"
             (ngModelChange)="customOverlayHint.set($event)"
           />
@@ -140,20 +139,26 @@
       </div>
       <div class="overlay-specs-grid">
         <div class="spec-item">
-          <span class="spec-label">Formatos aceitos</span>
-          <strong>SVG (recomendado), PNG ou WebP com fundo transparente</strong>
+          <span class="spec-label">{{ t.specFormatsLabel }}</span>
+          <strong>{{ t.specFormatsValue }}</strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Dimensões sugeridas (PNG/WebP)</span>
-          <strong>{{ overlaySpecs.recommendedLandscapePx }} px (paisagem) · {{ overlaySpecs.recommendedPortraitPx }} px (retrato)</strong>
+          <span class="spec-label">{{ t.specDimsLabel }}</span>
+          <strong>
+            {{ overlaySpecs.recommendedLandscapePx }} {{ t.specDimsLandscape }} ·
+            {{ overlaySpecs.recommendedPortraitPx }} {{ t.specDimsPortrait }}
+          </strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Peso máximo &amp; margem segura</span>
-          <strong>Até {{ overlaySpecs.maxRecommendedSizeKb }} KB · {{ overlaySpecs.safeMarginPercent }}% de respiro nas bordas</strong>
+          <span class="spec-label">{{ t.specSizeLabel }}</span>
+          <strong>
+            {{ t.specSizePrefix }} {{ overlaySpecs.maxRecommendedSizeKb }} KB ·
+            {{ overlaySpecs.safeMarginPercent }}{{ t.specSizeSuffix }}
+          </strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Contraste &amp; hospedagem</span>
-          <strong>Traço 2–4px em cor clara/destaque · Evitar JPEG · URL acessível via <code>&lt;img&gt;</code></strong>
+          <span class="spec-label">{{ t.specContrastLabel }}</span>
+          <strong>{{ t.specContrastPrefix }} <code>&lt;img&gt;</code></strong>
         </div>
       </div>
     </div>
@@ -165,7 +170,7 @@
           [ngModel]="requireConfirmation()"
           (ngModelChange)="requireConfirmation.set($event)"
         />
-        <span>Confirmar antes de salvar</span>
+        <span>{{ t.toggleConfirm }}</span>
       </label>
 
       <label class="toggle-chip">
@@ -174,7 +179,7 @@
           [ngModel]="mirrorFrontCamera()"
           (ngModelChange)="mirrorFrontCamera.set($event)"
         />
-        <span>Espelhar Selfie</span>
+        <span>{{ t.toggleMirror }}</span>
       </label>
 
       <label class="toggle-chip">
@@ -183,37 +188,36 @@
           [ngModel]="shutterSoundEnabled()"
           (ngModelChange)="shutterSoundEnabled.set($event)"
         />
-        <span>Som de Obturador (&#64;rssbr/audio)</span>
+        <span>{{ t.toggleShutter }}</span>
       </label>
     </div>
 
     <div class="toggles-row actions-bar">
       <button type="button" class="action-pill primary" (click)="toggleSimulatedCamera()">
         @if (simulatedActive()) {
-          ■ Voltar para Câmera Real
+          {{ t.backToRealCam }}
         } @else {
-          ▶ Modo Câmera Simulada (Sem Webcam)
+          {{ t.simulatedCamBtn }}
         }
       </button>
       <button type="button" class="action-pill" (click)="openFullscreen()">
-        ⛶ Abrir em Tela Cheia
+        {{ t.openFullscreenBtn }}
       </button>
     </div>
 
-    <p class="status-banner">Último evento: {{ lastEvent() }}</p>
+    <p class="status-banner">{{ common.lastEvent }}: {{ lastEvent() }}</p>
   </section>
 
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Câmera Interativa (<code>&lt;rss-camera&gt;</code>)</h3>
+        <h3>{{ t.stageHeadingPrefix }} (<code>&lt;rss-camera&gt;</code>)</h3>
         <small class="subtitle">
-          Clique em <strong>Ativar Câmera</strong> para usar sua webcam real (HTTPS/localhost) ou
-          use o <strong>Modo Câmera Simulada</strong> acima para testar captura e overlays sem
-          hardware.
+          {{ t.stageSub1 }} <strong>{{ t.stageSubActivate }}</strong> {{ t.stageSub2 }}
+          <strong>{{ t.stageSubSim }}</strong> {{ t.stageSub3 }}
         </small>
       </div>
-      <span class="badge">{{ captures().length }} captura(s)</span>
+      <span class="badge">{{ captures().length }} {{ t.capturesCount }}</span>
     </div>
 
     <div class="camera-stage-host">
@@ -260,17 +264,18 @@
     <section class="card-preview gallery-card">
       <div class="card-header">
         <div>
-          <h3>Fotos Capturadas (Integrado com <code>&lt;rss-image-viewer&gt;</code>)</h3>
+          <h3>{{ t.galleryHeadingPrefix }} <code>&lt;rss-image-viewer&gt;</code>)</h3>
           <small class="subtitle">
-            Passe o mouse para usar a lupa ou clique para expandir no lightbox do
-            <code>&#64;rssbr/image-viewer</code>.
+            {{ t.gallerySubPrefix }} <code>&#64;rssbr/image-viewer</code>.
           </small>
         </div>
         <div class="gallery-actions">
           <button type="button" class="action-pill primary" (click)="downloadActiveCapture()">
-            ⬇ Baixar Foto
+            {{ t.downloadBtn }}
           </button>
-          <button type="button" class="action-pill" (click)="clearCaptures()">Limpar Galeria</button>
+          <button type="button" class="action-pill" (click)="clearCaptures()">
+            {{ t.clearGalleryBtn }}
+          </button>
         </div>
       </div>
 
@@ -286,24 +291,12 @@
     </section>
   }
 
-  <app-json-section
-    title="Estado Reativo Atual da Câmera (Signals)"
-    [data]="cameraStateSnapshot()"
-  />
+  <app-json-section [title]="t.jsonTitle" [data]="cameraStateSnapshot()" />
 
   <section class="code-examples-section">
-    <h3>Exemplos de Código</h3>
-    <app-code-snippet
-      title="Captura inline ou fullscreen com overlay (<rss-camera>)"
-      [code]="componentSnippet"
-    />
-    <app-code-snippet
-      title="Molduras personalizáveis / cadastráveis (overlayUrl e ng-content)"
-      [code]="customOverlaySnippet"
-    />
-    <app-code-snippet
-      title="Uso headless do serviço reativo (RssCameraService)"
-      [code]="serviceSnippet"
-    />
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetComponentTitle" [code]="componentSnippet" />
+    <app-code-snippet [title]="t.snippetCustomTitle" [code]="customOverlaySnippet" />
+    <app-code-snippet [title]="t.snippetServiceTitle" [code]="serviceSnippet" />
   </section>
 </div>

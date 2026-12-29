@@ -82,6 +82,7 @@
 }
 
 .icon-btn,
+.lang-btn,
 .github-link {
   display: inline-flex;
   align-items: center;
@@ -97,6 +98,24 @@
     border-color: var(--app-primary);
     color: var(--app-primary);
   }
+}
+
+.lang-btn {
+  height: 36px;
+  padding: 0 10px;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+.lang-active {
+  color: var(--app-primary);
 }
 
 .icon-btn {

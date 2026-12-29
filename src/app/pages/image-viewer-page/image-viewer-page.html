@@ -1,3 +1,5 @@
+@let t = i18n.t().imageViewer;
+@let common = i18n.t().common;
 <div class="demo-container">
   <header class="demo-header">
     <div class="demo-title-row">
@@ -9,12 +11,8 @@
         alt="@rssbr/image-viewer"
       />
       <div>
-        <h2>&#64;rssbr/image-viewer — Demonstração Interativa</h2>
-        <p>
-          Galeria de imagens, lupa magnifier estilo e-commerce e lightbox em tela cheia
-          zero-dependency e SSR-safe para Angular, com Signals, zoom por botão/scroll, rotação 90°,
-          arraste (pan) a 60 FPS com Pointer Events e atalhos de teclado.
-        </p>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
       </div>
     </div>
   </header>
@@ -22,19 +20,16 @@
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Configuração ao Vivo</h3>
-        <small class="subtitle">
-          Ajuste a posição das miniaturas, a perspectiva, a escala da lupa e os recursos do lightbox
-          em tempo real.
-        </small>
+        <h3>{{ t.configHeading }}</h3>
+        <small class="subtitle">{{ t.configSubtitle }}</small>
       </div>
-      <span class="badge active">Zero-Dependency</span>
+      <span class="badge active">{{ common.zeroDependency }}</span>
     </div>
 
     <div class="controls-row">
       <div class="field">
         <label for="iv-size">
-          <span>Perspectiva</span>
+          <span>{{ t.sizeLabel }}</span>
           <code>size</code>
         </label>
         <select id="iv-size" [ngModel]="size()" (ngModelChange)="size.set($event)">
@@ -46,7 +41,7 @@
 
       <div class="field">
         <label for="iv-pos">
-          <span>Miniaturas</span>
+          <span>{{ t.thumbsLabel }}</span>
           <code>thumbnailPosition</code>
         </label>
         <select
@@ -62,7 +57,7 @@
 
       <div class="field">
         <label for="iv-mag-pos">
-          <span>Quadro de Zoom</span>
+          <span>{{ t.magPosLabel }}</span>
           <code>magnifierPosition</code>
         </label>
         <select
@@ -79,7 +74,7 @@
       <div class="field">
         <label for="iv-zoom">
           <span>
-            Escala da Lupa: <strong>{{ magnifierScale() }}x</strong>
+            {{ t.magScaleLabel }} <strong>{{ magnifierScale() }}x</strong>
           </span>
           <code>magnifierScale</code>
         </label>
@@ -102,7 +97,7 @@
           [ngModel]="enableMagnifier()"
           (ngModelChange)="enableMagnifier.set($event)"
         />
-        <span>Lupa no Hover</span>
+        <span>{{ t.enableMag }}</span>
       </label>
 
       <label class="toggle-chip">
@@ -111,7 +106,7 @@
           [ngModel]="enableLightbox()"
           (ngModelChange)="enableLightbox.set($event)"
         />
-        <span>Lightbox Expandido</span>
+        <span>{{ t.enableLightbox }}</span>
       </label>
 
       <label class="toggle-chip">
@@ -120,24 +115,24 @@
           [ngModel]="enableRotate()"
           (ngModelChange)="enableRotate.set($event)"
         />
-        <span>Rotação 90°</span>
+        <span>{{ t.enableRotate }}</span>
       </label>
     </div>
 
-    <p class="status-banner">Último evento: {{ lastEvent() }}</p>
+    <p class="status-banner">{{ common.lastEvent }}: {{ lastEvent() }}</p>
   </section>
 
   <section class="card-preview viewer-stage-card">
     <div class="card-header">
       <div>
-        <h3>Visualizador Interativo (<code>&lt;rss-image-viewer&gt;</code>)</h3>
+        <h3>{{ t.viewerHeadingPrefix }} (<code>&lt;rss-image-viewer&gt;</code>)</h3>
         <small class="subtitle">
-          Passe o cursor sobre a imagem para ativar a lupa ou clique para abrir o lightbox (atalhos:
+          {{ t.viewerSubtitle1 }}
           <code>Esc</code>, <code>←</code>, <code>→</code>, <code>+</code>, <code>-</code>,
-          <code>R</code>, <code>0</code> e scroll do mouse).
+          <code>R</code>, <code>0</code> {{ t.viewerSubtitle2 }}
         </small>
       </div>
-      <span class="badge">Imagem {{ selectedIndex() + 1 }} / {{ gallery.length }}</span>
+      <span class="badge">{{ t.imageCounter }} {{ selectedIndex() + 1 }} / {{ gallery.length }}</span>
     </div>
 
     <div class="viewer-host">
@@ -161,11 +156,13 @@
   <section class="card-preview">
     <div class="card-header">
       <div>
-        <h3>Diretiva <code>[rssDraggable]</code> (Estilo <code>cdkDrag</code>, Zero-Dependency)</h3>
+        <h3>
+          {{ t.dragHeadingPrefix }} <code>[rssDraggable]</code> {{ t.dragHeadingMid }}
+          <code>cdkDrag</code>{{ t.dragHeadingSuffix }}
+        </h3>
         <small class="subtitle">
-          Arraste o card pela barra superior (<code>[rssDraggableHandle]</code>) sem depender de
-          <code>&#64;angular/cdk</code> nem Angular Material — com auto-transform, trava de eixo e
-          limite de área (<code>rssDraggableBoundary</code>).
+          {{ t.dragSub1 }} (<code>[rssDraggableHandle]</code>) {{ t.dragSub2 }}
+          <code>&#64;angular/cdk</code> {{ t.dragSub3 }} (<code>rssDraggableBoundary</code>).
         </small>
       </div>
       <span class="badge">x: {{ dragPosition().x }}px · y: {{ dragPosition().y }}px</span>
@@ -178,7 +175,7 @@
         [class.chip-active]="dragAxis() === null"
         (click)="dragAxis.set(null)"
       >
-        Eixo Livre
+        {{ t.dragFreeAxis }}
       </button>
       <button
         type="button"
@@ -186,7 +183,7 @@
         [class.chip-active]="dragAxis() === 'x'"
         (click)="dragAxis.set('x')"
       >
-        Travar X
+        {{ t.dragLockX }}
       </button>
       <button
         type="button"
@@ -194,7 +191,7 @@
         [class.chip-active]="dragAxis() === 'y'"
         (click)="dragAxis.set('y')"
       >
-        Travar Y
+        {{ t.dragLockY }}
       </button>
       <label class="toggle-chip">
         <input
@@ -202,9 +199,9 @@
           [ngModel]="dragConstrained()"
           (ngModelChange)="dragConstrained.set($event)"
         />
-        <span>Limitar na área (Boundary)</span>
+        <span>{{ t.dragBoundary }}</span>
       </label>
-      <button type="button" class="toggle-chip" (click)="demoDrag.reset()">Resetar Posição</button>
+      <button type="button" class="toggle-chip" (click)="demoDrag.reset()">{{ t.dragReset }}</button>
     </div>
 
     <div class="drag-sandbox-boundary">
@@ -218,27 +215,18 @@
       >
         <div class="drag-sandbox-handle" rssDraggableHandle>
           <span>⠿</span>
-          <strong>Arraste por aqui</strong>
+          <strong>{{ t.dragHandleText }}</strong>
         </div>
-        <p>Funciona em mouse e touch com Pointer Events + <code>translate3d()</code>.</p>
+        <p>{{ t.dragCardDescPrefix }} <code>translate3d()</code>.</p>
       </div>
     </div>
   </section>
 
-  <app-json-section
-    title="Estado Reativo Atual do Visualizador (Signals)"
-    [data]="viewerStateSnapshot()"
-  />
+  <app-json-section [title]="t.jsonTitle" [data]="viewerStateSnapshot()" />
 
   <section class="code-examples-section">
-    <h3>Exemplos de Código</h3>
-    <app-code-snippet
-      title="Galeria completa com lupa e lightbox (<rss-image-viewer>)"
-      [code]="usageSnippet"
-    />
-    <app-code-snippet
-      title="Uso avulso da diretiva [rssDraggable] (Pointer Events 60 FPS)"
-      [code]="draggableSnippet"
-    />
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetUsageTitle" [code]="usageSnippet" />
+    <app-code-snippet [title]="t.snippetDragTitle" [code]="draggableSnippet" />
   </section>
 </div>

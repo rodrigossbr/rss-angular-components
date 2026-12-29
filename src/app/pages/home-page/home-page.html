@@ -1,3 +1,4 @@
+@let t = i18n.t();
 <div class="app-shell">
   <header class="top-navbar">
     <div class="navbar-left">
@@ -6,7 +7,7 @@
           type="button"
           class="icon-btn mobile-only"
           (click)="toggleMobileMenu()"
-          aria-label="Alternar menu de bibliotecas"
+          [attr.aria-label]="t.nav.toggleMenuAria"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
@@ -19,14 +20,14 @@
         <span class="brand-name">RSS Angular</span>
       </a>
 
-      <nav class="top-nav" aria-label="Navegação principal">
+      <nav class="top-nav" [attr.aria-label]="t.nav.mainNavAria">
         <a
           routerLink="/"
           [routerLinkActiveOptions]="{ exact: true }"
           routerLinkActive="active"
           class="nav-link"
         >
-          Início
+          {{ t.nav.home }}
         </a>
         @for (demo of demos; track demo.path) {
           <a [routerLink]="demo.path" routerLinkActive="active" class="nav-link">
@@ -39,10 +40,22 @@
     <div class="navbar-right">
       <button
         type="button"
+        class="lang-btn"
+        (click)="i18n.toggleLang()"
+        [attr.aria-label]="t.common.switchLanguage"
+        [title]="t.common.switchLanguage"
+      >
+        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <span [class.lang-active]="!i18n.isPt()">EN</span>
+      </button>
+
+      <button
+        type="button"
         class="icon-btn"
         (click)="themeService.toggleTheme()"
-        [attr.aria-label]="themeService.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
-        [title]="themeService.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [attr.aria-label]="themeService.isDark() ? t.common.switchToLight : t.common.switchToDark"
+        [title]="themeService.isDark() ? t.common.switchToLight : t.common.switchToDark"
       >
         @if (themeService.isDark()) {
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
@@ -69,8 +82,8 @@
 
   <div class="shell-body" [class.with-sidebar]="!isHomeRoute()">
     @if (!isHomeRoute()) {
-      <aside class="docs-sidebar" [class.open]="mobileMenuOpen()" aria-label="Bibliotecas">
-        <div class="sidebar-section">Bibliotecas &#64;rssbr</div>
+      <aside class="docs-sidebar" [class.open]="mobileMenuOpen()" [attr.aria-label]="t.nav.librariesSection">
+        <div class="sidebar-section">{{ t.nav.librariesSection }}</div>
         <nav class="sidebar-nav">
           @for (demo of demos; track demo.path) {
             <a
@@ -89,10 +102,10 @@
           }
         </nav>
 
-        <div class="sidebar-section">Links</div>
+        <div class="sidebar-section">{{ t.nav.linksSection }}</div>
         <nav class="sidebar-nav">
           <a routerLink="/" class="sidebar-link-simple" (click)="closeMobileMenu()">
-            ← Voltar para Home
+            {{ t.nav.backToHome }}
           </a>
           <a
             href="https://www.npmjs.com/org/rssbr"
@@ -100,7 +113,7 @@
             rel="noopener"
             class="sidebar-link-simple"
           >
-            Pacotes no npm ↗
+            {{ t.nav.packagesOnNpm }}
           </a>
         </nav>
       </aside>
@@ -115,9 +128,9 @@
         <div class="footer-copy">
           <span>
             &copy; {{ currentYear }} <strong>RSS Angular Libs</strong>
-            <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+            <span class="footer-version">v{{ appVersion }}</span> &bull; {{ t.nav.allRightsReserved }}
           </span>
-          <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+          <span>{{ t.nav.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
         </div>
 
         <div class="footer-links">
@@ -131,7 +144,7 @@
             target="_blank"
             rel="noopener"
           >
-            Licença MIT
+            {{ t.nav.mitLicense }}
           </a>
         </div>
       </footer>
