@@ -4,7 +4,7 @@
 
 # @rssbr/image-viewer 🖼️
 
-![npm version](https://img.shields.io/badge/version-1.0.3-blue?style=flat-square)
+![npm version](https://img.shields.io/badge/version-1.0.4-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/image-viewer?lang=en)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
