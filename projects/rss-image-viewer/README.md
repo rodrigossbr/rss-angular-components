@@ -4,7 +4,7 @@
 
 # @rssbr/image-viewer 🖼️
 
-![npm version](https://img.shields.io/badge/version-1.0.2-blue)
+![npm version](https://img.shields.io/badge/version-1.0.3-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/image-viewer?lang=en)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -108,6 +108,15 @@ Inspired by Angular CDK's `cdkDrag` without requiring `@angular/cdk` or `@angula
 | `dragStarted` / `dragMoved` / `dragEnded` | `output` | `RssDragEvent` | — | Lifecycle events carrying `{ position, delta }`. |
 | `setPosition(point)` / `reset()` | method | `void` | — | Programmatically moves or resets the draggable element (exported as `exportAs: 'rssDraggable'`). |
 
-## License
-
-MIT © [Rodrigo S. Santos](https://github.com/rodrigossbr)
+<div align="center">
+  <hr>
+  <p>Developed with 💻 and ☕ by <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Location-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Location">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-image-viewer/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+  </a>
+  <p>© 2026 All rights reserved.</p>
+</div>

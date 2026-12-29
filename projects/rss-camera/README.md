@@ -4,7 +4,7 @@
 
 # @rssbr/camera 📷
 
-![npm version](https://img.shields.io/badge/version-1.0.1-blue)
+![npm version](https://img.shields.io/badge/version-1.0.2-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera?lang=en)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -13,7 +13,7 @@
 
 <p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-Zero-dependency, SSR-safe Angular **WebRTC camera & fullscreen capture** library powered by **Signals**, featuring front/rear & multi-device switching, built-in **SVG framing overlays** (`document`, `card`, `selfie`, `grid`), countdown timer, visual shutter flash, torch control, confirmation preview, and Canvas crop/resize processing (`RssImageProcessorService`).
+Zero-dependency, SSR-safe Angular **WebRTC camera & fullscreen capture** library powered by **Signals**, featuring front/rear & multi-device switching, **11 built-in proportional framing overlays** + custom/registerable `overlayUrl` and `ng-content`, countdown timer, visual shutter flash, torch control, confirmation preview, and Canvas crop/resize processing (`RssImageProcessorService`).
 
 ## Features
 
@@ -117,6 +117,15 @@ Also exported programmatically via `RSS_CAMERA_OVERLAY_SPECS`:
 | **Stroke & Contrast** | Use **2–4 px** strokes in bright/accent colors (white, cyan, emerald) with subtle dark framing so it stays legible in both bright and low-light scenes. |
 | **Hosting & CORS** | URLs hosted on a CDN/API must allow standard `<img>` loading (avoid blocking `Cross-Origin-Resource-Policy`). |
 
-## License
-
-MIT © [Rodrigo S. Santos](https://github.com/rodrigossbr)
+<div align="center">
+  <hr>
+  <p>Developed with 💻 and ☕ by <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Location-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Location">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+  </a>
+  <p>© 2026 All rights reserved.</p>
+</div>

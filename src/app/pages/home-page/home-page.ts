@@ -50,7 +50,6 @@ export class HomePage {
       version: stateStorePkg.version,
       icon: 'img/state-store-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/state-store',
-      description: 'Gerenciamento de estado reativo leve e SSR-safe com Signals e RxJS.',
     },
     {
       path: '/audio',
@@ -59,7 +58,6 @@ export class HomePage {
       version: audioPkg.version,
       icon: 'img/audio-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/audio',
-      description: 'Serviço de áudio e sintetizador Web Audio API zero-dependency com Signals.',
     },
     {
       path: '/image-viewer',
@@ -68,7 +66,6 @@ export class HomePage {
       version: imageViewerPkg.version,
       icon: 'img/image-viewer-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/image-viewer',
-      description: 'Galeria de imagens, lupa no hover e lightbox com zoom, rotação e pan.',
     },
     {
       path: '/camera',
@@ -77,7 +74,6 @@ export class HomePage {
       version: cameraPkg.version,
       icon: 'img/camera-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/camera',
-      description: 'Câmera WebRTC inline e tela cheia com overlays SVG, timer, lanterna e Canvas.',
     },
   ];
 

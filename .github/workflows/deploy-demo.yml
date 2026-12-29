@@ -33,9 +33,13 @@ jobs:
       - name: Build Angular demo for GitHub Pages
         run: npm run build:gh-pages
 
-      - name: Configure SPA fallback (404.html) and .nojekyll
+      - name: Configure SPA routes (200 OK), 404.html fallback and .nojekyll
         run: |
           cp dist/rss-angular-libs/browser/index.html dist/rss-angular-libs/browser/404.html
+          for route in state-store audio image-viewer camera; do
+            mkdir -p "dist/rss-angular-libs/browser/${route}"
+            cp dist/rss-angular-libs/browser/index.html "dist/rss-angular-libs/browser/${route}/index.html"
+          done
           touch dist/rss-angular-libs/browser/.nojekyll
 
       - name: Setup Pages

@@ -5,5 +5,4 @@ export interface PageLink {
   readonly version: string;
   readonly icon: string;
   readonly npmUrl: string;
-  readonly description: string;
 }

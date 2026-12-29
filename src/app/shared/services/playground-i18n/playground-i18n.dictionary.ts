@@ -394,7 +394,7 @@ const pt: PlaygroundDictionary = {
   },
   stateStore: {
     title: '@rssbr/state-store — Exemplos Interativos',
-    leadPrefix: 'Explore os recursos da v2.0.0: Signals',
+    leadPrefix: 'Explore os recursos da v2.x: Signals',
     leadAnd: 'e configuração global via',
     leadVia: '',
     tabsAria: 'Exemplos de uso',
@@ -572,7 +572,7 @@ const pt: PlaygroundDictionary = {
   },
   camera: {
     title: '@rssbr/camera — Demonstração Interativa',
-    lead: 'Biblioteca de câmera inline e tela cheia zero-dependency e SSR-safe para Angular com Signals, troca de câmeras WebRTC, overlays vetoriais de enquadramento (documento/cartão/selfie/grade), contagem regressiva, lanterna e processamento Canvas.',
+    lead: 'Biblioteca de câmera inline e tela cheia zero-dependency e SSR-safe para Angular com Signals, troca de câmeras WebRTC, 11 molduras proporcionais embutidas + overlays cadastráveis (overlayUrl / ng-content), contagem regressiva, lanterna e processamento Canvas.',
     configHeading: 'Configuração ao Vivo',
     configSubtitle1: 'Escolha um preset embutido ou informe uma moldura cadastrável (PNG/SVG via',
     configSubtitle2: 'ou projeção',
@@ -750,7 +750,7 @@ const en: PlaygroundDictionary = {
   },
   stateStore: {
     title: '@rssbr/state-store — Interactive Examples',
-    leadPrefix: 'Explore v2.0.0 capabilities: Signals',
+    leadPrefix: 'Explore v2.x capabilities: Signals',
     leadAnd: 'and global DI config via',
     leadVia: '',
     tabsAria: 'Usage examples',
@@ -928,7 +928,7 @@ const en: PlaygroundDictionary = {
   },
   camera: {
     title: '@rssbr/camera — Interactive Playground',
-    lead: 'Zero-dependency, SSR-safe inline and fullscreen WebRTC camera library for Angular with Signals, camera switching, vector framing overlays (document/ID/selfie/grid), countdown timer, torch, and Canvas processing.',
+    lead: 'Zero-dependency, SSR-safe inline and fullscreen WebRTC camera library for Angular with Signals, camera switching, 11 built-in proportional overlays + custom registerable overlays (overlayUrl / ng-content), countdown timer, torch, and Canvas processing.',
     configHeading: 'Live Configuration',
     configSubtitle1: 'Pick a built-in preset or load a custom registerable overlay (PNG/SVG via',
     configSubtitle2: 'or',

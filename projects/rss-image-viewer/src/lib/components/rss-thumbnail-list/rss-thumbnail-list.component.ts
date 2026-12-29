@@ -40,7 +40,7 @@ import { RssImageItem } from '../../models/image-viewer.models';
       }
 
       <div class="rss-thumb-track">
-        @for (item of images(); track item.src; let i = $index) {
+        @for (item of images(); track $index; let i = $index) {
           <button
             #thumbBtn
             type="button"

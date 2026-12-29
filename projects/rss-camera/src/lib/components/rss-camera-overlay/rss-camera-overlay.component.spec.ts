@@ -39,13 +39,18 @@ describe('RssCameraOverlayComponent', () => {
     expect(el.querySelector('.rss-cam-guide-grid')).toBeTruthy();
     expect(el.querySelector('.rss-cam-overlay-hint')).toBeNull();
 
-    // Explicit custom hint + custom overlayUrl
+    // Custom overlayUrl without hintText must not leak built-in overlay default hint
+    fixture.componentRef.setInput('overlay', 'document');
     fixture.componentRef.setInput('overlayUrl', '/assets/custom-frame.png');
-    fixture.componentRef.setInput('hintText', 'Dica customizada');
     fixture.detectChanges();
     expect(el.querySelector<HTMLImageElement>('.rss-cam-overlay-custom')?.src).toContain(
       'custom-frame.png',
     );
+    expect(el.querySelector('.rss-cam-overlay-hint')).toBeNull();
+
+    // Explicit custom hint + custom overlayUrl
+    fixture.componentRef.setInput('hintText', 'Dica customizada');
+    fixture.detectChanges();
     expect(el.textContent).toContain('Dica customizada');
   });
 });

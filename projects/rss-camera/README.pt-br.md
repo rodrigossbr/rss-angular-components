@@ -4,7 +4,7 @@
 
 # @rssbr/camera 📷
 
-![npm version](https://img.shields.io/badge/version-1.0.1-blue)
+![npm version](https://img.shields.io/badge/version-1.0.2-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)
 [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera?lang=pt)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -13,7 +13,7 @@
 
 <p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/README.md">Read in English</a></p>
 
-Biblioteca Angular zero-dependency e SSR-safe para **câmera WebRTC e captura em tela cheia** com **Signals**, troca de câmeras frontal/traseira e múltiplos dispositivos, **overlays SVG embutidos** (`document`, `card`, `selfie`, `grid`), temporizador com contagem regressiva, efeito flash, lanterna, pré-visualização com confirmação e processamento via Canvas (`RssImageProcessorService`).
+Biblioteca Angular zero-dependency e SSR-safe para **câmera WebRTC e captura em tela cheia** com **Signals**, troca de câmeras frontal/traseira e múltiplos dispositivos, **11 molduras proporcionais embutidas** + overlays cadastráveis via `overlayUrl` e `ng-content`, temporizador com contagem regressiva, efeito flash, lanterna, pré-visualização com confirmação e processamento via Canvas (`RssImageProcessorService`).
 
 ## Recursos
 
@@ -60,6 +60,28 @@ export class CapturaDocumentoComponent {
 }
 ```
 
+## Inputs & Outputs (`<rss-camera>`)
+
+| Nome | Tipo | Assinatura | Padrão | Descrição |
+| :--- | :--- | :--- | :--- | :--- |
+| `fullscreen` | `input` | `boolean` | `false` | Renderiza a câmera em modo modal fixo ocupando toda a tela. |
+| `autoStart` | `input` | `boolean` | `false` | Solicita acesso à câmera automaticamente ao inicializar o componente. |
+| `facingMode` | `model` | `'environment' \| 'user'` | `'environment'` | Direção da lente com two-way binding (`[(facingMode)]`). |
+| `overlay` | `input` | `'none' \| 'document' \| 'cnh' \| 'card' \| 'passport' \| 'selfie' \| 'selfie-document' \| 'smartphone' \| 'tablet' \| 'notebook' \| 'qrcode' \| 'grid'` | `'none'` | Moldura proporcional embutida renderizada sobre o vídeo ao vivo. |
+| `overlayUrl` | `input` | `string \| null` | `null` | URL opcional de moldura customizada/cadastrável (SVG, PNG ou WebP). |
+| `overlayHint` | `input` | `string \| null` | `null` | Texto flutuante customizado (sobrescreve a instrução padrão da moldura). |
+| `mirrorFrontCamera` | `input` | `boolean` | `true` | Espelha horizontalmente o preview e a foto capturada na câmera `'user'`. |
+| `requireConfirmation` | `input` | `boolean` | `true` | Exibe etapa *Refazer / Confirmar* antes de emitir `captured`. |
+| `countdownSeconds` | `input` | `number` | `0` | Contagem regressiva em segundos antes da captura (`0` = imediato). |
+| `imageFormat` | `input` | `'image/jpeg' \| 'image/png' \| 'image/webp'` | `'image/jpeg'` | Tipo MIME da imagem gerada. |
+| `imageQuality` | `input` | `number` | `0.88` | Qualidade de compressão (`0.1` a `1.0`). |
+| `maxWidth` / `maxHeight` | `input` | `number` | `1280` | Dimensões máximas de saída (proporção preservada). |
+| `captured` | `output` | `RssCameraCapture` | — | Emitido ao confirmar a foto (ou imediatamente se `requireConfirmation` for `false`). |
+| `shutter` | `output` | `void` | — | Emitido no instante exato do disparo (ideal para integrar com `@rssbr/audio`). |
+| `stopped` | `output` | `void` | — | Emitido quando o stream ativo da câmera é encerrado. |
+| `cameraError` | `output` | `RssCameraError` | — | Emitido em caso de permissão negada, falta de hardware ou erro de mídia. |
+| `closed` | `output` | `void` | — | Emitido quando o usuário fecha a câmera. |
+
 ## Molduras Personalizáveis e Cadastráveis
 
 As molduras **não** se limitam aos 11 templates embutidos (`document`, `cnh`, `card`, `passport`, `selfie`, `selfie-document`, `smartphone`, `tablet`, `notebook`, `qrcode`, `grid`). Você pode cadastrar ou personalizar qualquer guia de enquadramento de duas formas extras:
@@ -95,6 +117,15 @@ Também exportadas programaticamente via `RSS_CAMERA_OVERLAY_SPECS`:
 | **Traço e contraste** | Linhas de **2 a 4 px** em cores claras/destaque (branco, ciano, esmeralda) para boa leitura em ambientes claros e escuros. |
 | **Hospedagem / CORS** | URLs em CDN ou API externa devem permitir carregamento padrão em `<img>` (sem bloqueio `Cross-Origin-Resource-Policy`). |
 
-## Licença
-
-MIT © [Rodrigo S. Santos](https://github.com/rodrigossbr)
+<div align="center">
+  <hr>
+  <p>Desenvolvido com 💻 e ☕ por <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Local-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Local">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-camera/LICENSE">
+    <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Licença: MIT">
+  </a>
+  <p>© 2026 Todos os direitos reservados.</p>
+</div>

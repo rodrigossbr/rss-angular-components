@@ -42,19 +42,20 @@ try {
       }
     } else if (filePath.includes(path.join('projects', libName))) {
       const badgeRegex =
-        /!\[npm version\]\(https:\/\/img\.shields\.io\/badge\/version-(\d+\.\d+\.\d+)-blue\)/;
+        /!\[npm version\]\(https:\/\/img\.shields\.io\/badge\/version-(\d+\.\d+\.\d+)-blue(\?[^)]*)?\)/;
       const titleRegex = new RegExp(`^(# ${escapeRegex(packageName)}.*)`, 'm');
 
       if (readmeContent.match(badgeRegex)) {
         readmeContent = readmeContent.replace(
           badgeRegex,
-          `![npm version](https://img.shields.io/badge/version-${version}-blue)`,
+          (_match, _prevVersion, query = '') =>
+            `![npm version](https://img.shields.io/badge/version-${version}-blue${query})`,
         );
         updated = true;
       } else if (readmeContent.match(titleRegex)) {
         readmeContent = readmeContent.replace(
           titleRegex,
-          `$1\n\n![npm version](https://img.shields.io/badge/version-${version}-blue)`,
+          `$1\n\n![npm version](https://img.shields.io/badge/version-${version}-blue?style=flat-square)`,
         );
         updated = true;
       }

@@ -156,6 +156,10 @@ export class RssCameraOverlayComponent {
       return explicit;
     }
 
+    if (this.overlayUrl() !== null) {
+      return null;
+    }
+
     switch (this.overlay()) {
       case 'document':
         return 'Posicione o documento dentro da moldura';

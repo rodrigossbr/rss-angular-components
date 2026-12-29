@@ -4,14 +4,14 @@
 
 # @rssbr/state-store 🚀
 
-![npm version](https://img.shields.io/badge/version-2.0.2-blue)
+![npm version](https://img.shields.io/badge/version-2.0.3-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/state-store?lang=pt)
+[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/state-store?lang=pt)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-state-store/LICENSE)
 
-> **Read in English:** [README.md](./README.md)
+<p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-state-store/README.md">Read in English</a></p>
 
 Biblioteca leve, **segura para SSR** e sem boilerplate para gerenciamento de estado reativo em **Angular 17+** (pronta para Zoneless e Signals), combinando **Angular Signals + RxJS** com persistência automática, expiração (TTL), imutabilidade profunda e sincronização entre abas.
 
@@ -207,6 +207,14 @@ super('my-app', 'user-preferences', {
 });
 ```
 
+### `StorageAdapter` Customizado (ex.: Criptografia ou Testes em Memória)
+
+```typescript
+import { MemoryStorageAdapter } from '@rssbr/state-store';
+
+const store = new MyStore({ storage: new MemoryStorageAdapter() });
+```
+
 ---
 
 <div align="center">
@@ -216,7 +224,7 @@ super('my-app', 'user-preferences', {
   <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
   </a>
-  <a href="./LICENSE">
+  <a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-state-store/LICENSE">
     <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Licença: MIT">
   </a>
   <p>© 2026 Todos os direitos reservados.</p>
