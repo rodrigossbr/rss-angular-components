@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   computed,
+  effect,
   input,
   output,
   viewChildren,
@@ -83,19 +84,27 @@ import { RssImageItem } from '../../models/image-viewer.models';
   styles: [
     `
       :host {
-        display: block;
+        display: flex;
+        min-height: 0;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
       }
 
       .rss-thumb-rail {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         gap: 8px;
         height: 100%;
+        width: 100%;
+        min-height: 0;
+        min-width: 0;
       }
 
       .rss-thumb-rail.rss-thumb-horizontal {
         flex-direction: row;
+        align-items: flex-start;
         width: 100%;
         height: auto;
       }
@@ -103,22 +112,45 @@ import { RssImageItem } from '../../models/image-viewer.models';
       .rss-thumb-track {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+        min-width: 0;
         overflow-y: auto;
         overflow-x: hidden;
-        scrollbar-width: none;
-        padding: 2px;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: var(--rss-iv-scrollbar-thumb, rgba(148, 163, 184, 0.42)) transparent;
+        padding: 3px 6px 3px 3px;
       }
 
       .rss-thumb-horizontal .rss-thumb-track {
         flex-direction: row;
+        align-items: flex-start;
         overflow-x: auto;
         overflow-y: hidden;
-        flex: 1;
+        padding: 3px 3px 6px 3px;
       }
 
       .rss-thumb-track::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        height: 6px;
+      }
+
+      .rss-thumb-track::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .rss-thumb-track::-webkit-scrollbar-thumb {
+        background: var(--rss-iv-scrollbar-thumb, rgba(148, 163, 184, 0.38));
+        border-radius: 999px;
+        transition: background-color 0.16s ease;
+      }
+
+      .rss-thumb-track::-webkit-scrollbar-thumb:hover {
+        background: var(--rss-iv-accent, #0ea5e9);
       }
 
       .rss-thumb-card {
@@ -153,8 +185,9 @@ import { RssImageItem } from '../../models/image-viewer.models';
 
       .rss-thumb-nav {
         flex-shrink: 0;
-        width: 28px;
-        height: 28px;
+        width: 72px;
+        height: 26px;
+        margin-left: 3px;
         border-radius: 8px;
         border: 1px solid var(--rss-iv-border, rgba(148, 163, 184, 0.25));
         background: var(--rss-iv-surface, #0f172a);
@@ -163,7 +196,14 @@ import { RssImageItem } from '../../models/image-viewer.models';
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .rss-thumb-horizontal .rss-thumb-nav {
+        width: 26px;
+        height: 56px;
+        margin-left: 0;
+        margin-top: 3px;
       }
 
       .rss-thumb-nav:hover:not(:disabled) {
@@ -191,20 +231,19 @@ export class RssThumbnailListComponent {
   protected readonly canGoPrevious = computed(() => this.selectedIndex() > 0);
   protected readonly canGoNext = computed(() => this.selectedIndex() < this.images().length - 1);
 
+  public constructor() {
+    effect(() => {
+      this.scrollThumbIntoView(this.selectedIndex());
+    });
+  }
+
   public select(index: number): void {
     if (index < 0 || index >= this.images().length) {
       return;
     }
 
     this.selectIndex.emit(index);
-    const btnRef = this.thumbButtons().at(index);
-    if (btnRef && typeof btnRef.nativeElement.scrollIntoView === 'function') {
-      btnRef.nativeElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'nearest',
-      });
-    }
+    this.scrollThumbIntoView(index);
   }
 
   public selectPrevious(): void {
@@ -216,6 +255,17 @@ export class RssThumbnailListComponent {
   public selectNext(): void {
     if (this.canGoNext()) {
       this.select(this.selectedIndex() + 1);
+    }
+  }
+
+  private scrollThumbIntoView(index: number): void {
+    const btnRef = this.thumbButtons().at(index);
+    if (btnRef && typeof btnRef.nativeElement.scrollIntoView === 'function') {
+      btnRef.nativeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'nearest',
+      });
     }
   }
 }

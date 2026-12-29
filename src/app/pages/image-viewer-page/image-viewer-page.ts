@@ -66,6 +66,36 @@ export class ImageViewerPage {
       title: 'Triumph Rocket 3',
       alt: 'Triumph Rocket 3',
     },
+    {
+      src: 'img/gallery/yamaha-super-tenere-1200.jpg',
+      title: 'Yamaha XT1200Z Super Ténéré',
+      alt: 'Yamaha XT1200Z Super Ténéré',
+    },
+    {
+      src: 'img/gallery/honda-cb1300-super-four.jpg',
+      title: 'Honda CB1300 Super Four',
+      alt: 'Honda CB1300 Super Four',
+    },
+    {
+      src: 'img/gallery/honda-cbx-750f-indy-1992.jpg',
+      title: 'Honda CBX 750F Indy 1992',
+      alt: 'Honda CBX 750F Indy 1992',
+    },
+    {
+      src: 'img/gallery/yamaha-rd-350r.jpg',
+      title: 'Yamaha RD 350R',
+      alt: 'Yamaha RD 350R',
+    },
+    {
+      src: 'img/gallery/yamaha-xtz-750-super-tenere.jpg',
+      title: 'Yamaha XTZ 750 Super Ténéré',
+      alt: 'Yamaha XTZ 750 Super Ténéré',
+    },
+    {
+      src: 'img/gallery/yamaha-xt-600z-tenere.jpg',
+      title: 'Yamaha XT 600Z Ténéré',
+      alt: 'Yamaha XT 600Z Ténéré',
+    },
   ];
 
   protected readonly selectedIndex = signal<number>(0);

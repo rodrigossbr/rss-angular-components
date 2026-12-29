@@ -39,7 +39,8 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
       @if (showThumbnailsBefore()) {
         <rss-thumbnail-list
           class="rss-iv-thumbs"
-          [style.max-height.px]="isVerticalRail() ? stageHeightPx() : null"
+          [style.height.px]="isVerticalRail() ? stageHeightPx() : null"
+          [style.width.px]="!isVerticalRail() ? stageWidthPx() : null"
           [images]="images()"
           [selectedIndex]="safeSelectedIndex()"
           [orientation]="railOrientation()"
@@ -131,7 +132,8 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
       @if (showThumbnailsAfter()) {
         <rss-thumbnail-list
           class="rss-iv-thumbs"
-          [style.max-height.px]="isVerticalRail() ? stageHeightPx() : null"
+          [style.height.px]="isVerticalRail() ? stageHeightPx() : null"
+          [style.width.px]="!isVerticalRail() ? stageWidthPx() : null"
           [images]="images()"
           [selectedIndex]="safeSelectedIndex()"
           [orientation]="railOrientation()"
@@ -171,6 +173,16 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
       .rss-iv-container.rss-iv-pos-top,
       .rss-iv-container.rss-iv-pos-bottom {
         flex-direction: column;
+      }
+
+      .rss-iv-thumbs {
+        flex-shrink: 0;
+        max-width: 100%;
+      }
+
+      .rss-iv-container.rss-iv-responsive.rss-iv-pos-top .rss-iv-thumbs,
+      .rss-iv-container.rss-iv-responsive.rss-iv-pos-bottom .rss-iv-thumbs {
+        width: 100%;
       }
 
       .rss-iv-stage-wrapper {
@@ -298,6 +310,12 @@ import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-l
         .rss-iv-container {
           flex-direction: column;
           width: 100%;
+        }
+
+        .rss-iv-thumbs {
+          height: auto !important;
+          width: 100% !important;
+          max-height: 168px;
         }
 
         .rss-iv-stage {
