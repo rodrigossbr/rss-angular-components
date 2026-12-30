@@ -8,7 +8,7 @@ import {
   RSS_CREDIT_CARD_LABELS_PT,
   RssCreditCardValue,
 } from '../../models/credit-card.models';
-import { validateCreditCard } from '../../utils/credit-card.utils';
+import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 import { RssCreditCardFormComponent } from './rss-credit-card-form.component';
 
 @Component({
@@ -35,7 +35,7 @@ class SignalFormHostComponent {
   public readonly model = signal({ card: EMPTY_CREDIT_CARD_VALUE });
   public readonly checkoutForm = form(this.model, (f) => {
     validate(f.card, ({ value }) =>
-      validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
+      RssCreditCardUtils.validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
     );
   });
 }
@@ -55,10 +55,10 @@ describe('RssCreditCardFormComponent', () => {
     fixture.componentRef.setInput('showSubmitButton', true);
     fixture.detectChanges();
 
-    const numberInput = el.querySelector<HTMLInputElement>('#rss-cc-number');
-    const holderInput = el.querySelector<HTMLInputElement>('#rss-cc-holder');
-    const expiryInput = el.querySelector<HTMLInputElement>('#rss-cc-expiry');
-    const cvvInput = el.querySelector<HTMLInputElement>('#rss-cc-cvv');
+    const numberInput = el.querySelector<HTMLInputElement>('[data-field="number"]');
+    const holderInput = el.querySelector<HTMLInputElement>('[data-field="holder"]');
+    const expiryInput = el.querySelector<HTMLInputElement>('[data-field="expiry"]');
+    const cvvInput = el.querySelector<HTMLInputElement>('[data-field="cvv"]');
     const submitBtn = el.querySelector<HTMLButtonElement>('.rss-ccf-submit');
 
     // Submit empty triggers required validation errors
@@ -103,9 +103,18 @@ describe('RssCreditCardFormComponent', () => {
       expect(cmp.flipped()).toBe(false);
       expect(cmp.activeField()).toBeNull();
 
+      // Pasting an Elo card with dashes/spaces formats cleanly without truncating
+      numberInput.value = '6362 - 9700 - 0000 - 0003';
+      numberInput.setSelectionRange(10, 10);
+      numberInput.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(cmp.value().number).toBe('6362 9700 0000 0003');
+      expect(cmp.value().brand).toBe('elo');
+
       // Fill valid Amex (15 digits + 4-digit CVV)
       numberInput.dispatchEvent(new Event('focus'));
       numberInput.value = '378282246310005';
+      numberInput.setSelectionRange(0, 0);
       numberInput.dispatchEvent(new Event('input'));
       numberInput.dispatchEvent(new Event('blur'));
 
@@ -157,7 +166,7 @@ describe('RssCreditCardFormComponent', () => {
     host.cardControl.disable();
     fixture.detectChanges();
     const inputEl = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
-      '#rss-cc-number',
+      '[data-field="number"]',
     );
     expect(inputEl?.disabled).toBe(true);
 
@@ -185,6 +194,8 @@ describe('RssCreditCardFormComponent', () => {
 
     expect(host.checkoutForm().valid()).toBe(true);
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector<HTMLInputElement>('#rss-cc-number')?.value).toBe('4532 0151 1283 0366');
+    expect(el.querySelector<HTMLInputElement>('[data-field="number"]')?.value).toBe(
+      '4532 0151 1283 0366',
+    );
   });
 });

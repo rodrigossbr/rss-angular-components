@@ -20,6 +20,7 @@ export interface RssCardBrandTheme {
   readonly accent: string;
   readonly groups: readonly number[];
   readonly maxLength: number;
+  readonly validLengths?: readonly number[];
   readonly cvvLength: 3 | 4;
 }
 
@@ -60,6 +61,7 @@ export interface RssCreditCardLabels {
   readonly submitLabel: string;
   readonly flipAriaLabel: string;
   readonly securityStripLabel: string;
+  readonly securityCodeHintSuffix?: string;
   readonly errorNumberRequired: string;
   readonly errorNumberIncomplete: string;
   readonly errorNumberInvalid: string;
@@ -96,6 +98,7 @@ export const RSS_CREDIT_CARD_LABELS_EN: RssCreditCardLabels = {
   submitLabel: 'Confirm Card',
   flipAriaLabel: 'Flip credit card',
   securityStripLabel: 'AUTHORIZED SIGNATURE',
+  securityCodeHintSuffix: 'digit security code',
   errorNumberRequired: 'Card number is required.',
   errorNumberIncomplete: 'Card number is incomplete.',
   errorNumberInvalid: 'Invalid card number (Luhn check failed).',
@@ -124,6 +127,7 @@ export const RSS_CREDIT_CARD_LABELS_PT: RssCreditCardLabels = {
   submitLabel: 'Confirmar Cartão',
   flipAriaLabel: 'Virar cartão de crédito',
   securityStripLabel: 'ASSINATURA AUTORIZADA',
+  securityCodeHintSuffix: 'dígitos (código de segurança)',
   errorNumberRequired: 'Informe o número do cartão.',
   errorNumberIncomplete: 'Número do cartão incompleto.',
   errorNumberInvalid: 'Número de cartão inválido.',
@@ -206,7 +210,8 @@ export const RSS_CARD_BRAND_THEMES: Readonly<Record<RssCardBrand, RssCardBrandTh
     gradient: 'linear-gradient(135deg, #0f172a 0%, #334155 54%, #0284c7 100%)',
     accent: '#7dd3fc',
     groups: [4, 6, 4],
-    maxLength: 14,
+    maxLength: 16,
+    validLengths: [14, 16],
     cvvLength: 3,
   },
   jcb: {

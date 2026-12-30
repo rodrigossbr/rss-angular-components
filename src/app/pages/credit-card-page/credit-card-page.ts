@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email, form, FormField, required, validate } from '@angular/forms/signals';
@@ -12,9 +12,9 @@ import {
   RssCreditCardFormComponent,
   RssCreditCardLabels,
   RssCreditCardLayout,
+  RssCreditCardUtils,
   RssCreditCardValidation,
   RssCreditCardValue,
-  validateCreditCard,
 } from 'rss-credit-card';
 import { CodeSnippet } from '../../shared/components/code-snippet/code-snippet';
 import { JsonSection } from '../../shared/components/json-section/json-section';
@@ -65,6 +65,9 @@ type CreditCardEvent =
 })
 export class CreditCardPage {
   protected readonly i18n = inject(PlaygroundI18nService);
+  protected readonly directCardFormRef = viewChild<RssCreditCardFormComponent>('directCardForm');
+  protected readonly reactiveCardFormRef =
+    viewChild<RssCreditCardFormComponent>('reactiveCardForm');
 
   protected readonly formMode = signal<CreditCardFormMode>('signal');
   protected readonly cardValue = signal<RssCreditCardValue>(EMPTY_CREDIT_CARD_VALUE);
@@ -74,7 +77,7 @@ export class CreditCardPage {
   protected readonly showSubmitButton = signal<boolean>(true);
   protected readonly standaloneFlipped = signal<boolean>(false);
   protected readonly lastValidation = signal<RssCreditCardValidation>(
-    validateCreditCard(EMPTY_CREDIT_CARD_VALUE),
+    RssCreditCardUtils.validateCreditCard(EMPTY_CREDIT_CARD_VALUE),
   );
 
   // Angular 21 Signal Forms (@angular/forms/signals)
@@ -87,7 +90,7 @@ export class CreditCardPage {
     required(f.customerEmail);
     email(f.customerEmail);
     validate(f.card, ({ value }) =>
-      validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
+      RssCreditCardUtils.validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
     );
   });
 
@@ -185,7 +188,7 @@ export class CreditCardPage {
       label: 'Elo',
       brand: 'elo',
       value: {
-        number: '6362 9700 0000 0006',
+        number: '6362 9700 0000 0003',
         holderName: 'CARLOS PEREIRA',
         expiry: '05/31',
         cvv: '504',
@@ -207,7 +210,7 @@ export class CreditCardPage {
       label: 'Hipercard',
       brand: 'hipercard',
       value: {
-        number: '6062 8200 0000 0004',
+        number: '6062 8200 0000 0003',
         holderName: 'LUCAS FERREIRA',
         expiry: '04/30',
         cvv: '318',
@@ -225,12 +228,34 @@ export class CreditCardPage {
         brand: 'discover',
       },
     },
+    {
+      label: 'Diners',
+      brand: 'diners',
+      value: {
+        number: '3056 930902 5904',
+        holderName: 'PAULO HENRIQUE',
+        expiry: '07/30',
+        cvv: '219',
+        brand: 'diners',
+      },
+    },
+    {
+      label: 'JCB',
+      brand: 'jcb',
+      value: {
+        number: '3530 1113 3330 0000',
+        holderName: 'KENJI TANAKA',
+        expiry: '12/30',
+        cvv: '905',
+        brand: 'jcb',
+      },
+    },
   ];
 
   protected readonly stateSnapshot = computed(() => {
     const mode = this.formMode();
     const val = this.activeCardValue();
-    const validation = validateCreditCard(val);
+    const validation = RssCreditCardUtils.validateCreditCard(val);
     const customerEmail =
       mode === 'signal-forms'
         ? this.signalCheckoutModel().customerEmail
@@ -288,7 +313,7 @@ import { email, form, FormField, required, validate } from '@angular/forms/signa
 import {
   EMPTY_CREDIT_CARD_VALUE,
   RssCreditCardFormComponent,
-  validateCreditCard,
+  RssCreditCardUtils,
 } from '@rssbr/credit-card';
 
 @Component({
@@ -312,7 +337,7 @@ export class SignalCheckoutComponent {
     required(f.customerEmail);
     email(f.customerEmail);
     validate(f.card, ({ value }) =>
-      validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
+      RssCreditCardUtils.validateCreditCard(value()).valid ? undefined : { kind: 'credit-card' },
     );
   });
 
@@ -398,6 +423,8 @@ export class CustomCardPreviewComponent {
 
   protected clearCard(): void {
     const empty = { ...EMPTY_CREDIT_CARD_VALUE };
+    this.directCardFormRef()?.reset();
+    this.reactiveCardFormRef()?.reset();
     this.cardValue.set(empty);
     this.signalCheckoutForm.card().value.set(empty);
     this.reactiveCheckoutForm.controls.card.setValue(empty);
@@ -439,6 +466,7 @@ export class CustomCardPreviewComponent {
 
   protected onReactiveCheckoutSubmit(): void {
     this.reactiveCheckoutForm.markAllAsTouched();
+    this.reactiveCardFormRef()?.markAllTouched();
     if (this.reactiveCheckoutForm.invalid) {
       return;
     }

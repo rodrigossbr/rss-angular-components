@@ -23,9 +23,18 @@ describe('CreditCardPage', () => {
     expect(el.textContent).toContain('@rssbr/credit-card');
     expect(el.querySelector('rss-credit-card-form')).toBeTruthy();
 
-    const visaBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.presets-row button')).find(
-      (btn) => btn.textContent.trim() === 'Visa',
+    // Verify every test card preset (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB) is Luhn-valid
+    const presetButtons = Array.from(
+      el.querySelectorAll<HTMLButtonElement>('.presets-row button:not(.chip-danger)'),
     );
+    expect(presetButtons.length).toBe(8);
+    for (const btn of presetButtons) {
+      btn.click();
+      fixture.detectChanges();
+      expect(el.textContent).toContain('Cartão Válido (Luhn OK)');
+    }
+
+    const visaBtn = presetButtons.find((btn) => btn.textContent.trim() === 'Visa');
     visaBtn?.click();
     fixture.detectChanges();
     expect(el.textContent).toContain('4532 0151 1283 0366');

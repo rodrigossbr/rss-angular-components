@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  RssCreditCardUtils,
   detectCardBrand,
   formatCardCvv,
   formatCardDisplayMask,
@@ -22,10 +23,13 @@ describe('credit-card.utils', () => {
     expect(detectCardBrand('5425 2334 3010 9903')).toBe('mastercard');
     expect(detectCardBrand('2221 0000 0000 0000')).toBe('mastercard');
     expect(detectCardBrand('3782 822463 10005')).toBe('amex');
-    expect(detectCardBrand('6362 9700 0000 0000')).toBe('elo');
+    expect(detectCardBrand('6362 9700 0000 0003')).toBe('elo');
     expect(detectCardBrand('4011 7800 0000 0000')).toBe('elo');
-    expect(detectCardBrand('6062 8200 0000 0000')).toBe('hipercard');
+    expect(detectCardBrand('5067 0000 0000 0009')).toBe('elo');
+    expect(detectCardBrand('6500 5700 0000 0004')).toBe('elo');
+    expect(detectCardBrand('6062 8200 0000 0003')).toBe('hipercard');
     expect(detectCardBrand('3841 0000 0000 0000')).toBe('hipercard');
+    expect(detectCardBrand('6370 9500 0000 0000')).toBe('hipercard');
     expect(detectCardBrand('6011 1111 1111 1117')).toBe('discover');
     expect(detectCardBrand('3056 930902 5904')).toBe('diners');
     expect(detectCardBrand('3530 1113 3330 0000')).toBe('jcb');
@@ -35,10 +39,13 @@ describe('credit-card.utils', () => {
     expect(formatCardNumber('4532015112830366999')).toBe('4532 0151 1283 0366');
     expect(formatCardNumber('378282246310005')).toBe('3782 822463 10005');
     expect(formatCardNumber('30569309025904')).toBe('3056 930902 5904');
+    expect(formatCardNumber('3600000000000004')).toBe('3600 0000 0000 0004');
     expect(formatCardNumber('')).toBe('');
 
     expect(formatCardDisplayMask('4532')).toBe('4532 •••• •••• ••••');
     expect(formatCardDisplayMask('378282', 'amex')).toBe('3782 82•••• •••••');
+    expect(formatCardDisplayMask('3056', 'diners')).toBe('3056 •••••• ••••');
+    expect(formatCardDisplayMask('360000000000000', 'diners')).toBe('3600 0000 0000 000•');
 
     expect(formatCardExpiry('')).toBe('');
     expect(formatCardExpiry('1')).toBe('1');
@@ -100,7 +107,7 @@ describe('credit-card.utils', () => {
     expect(badLuhn.valid).toBe(false);
     expect(badLuhn.errors.number).toBe('invalid');
 
-    const ok = validateCreditCard(
+    const ok = RssCreditCardUtils.validateCreditCard(
       {
         number: '4532 0151 1283 0366',
         holderName: 'Rodrigo Santos',
@@ -112,5 +119,21 @@ describe('credit-card.utils', () => {
     expect(ok.valid).toBe(true);
     expect(ok.brand).toBe('visa');
     expect(ok.errors).toEqual({});
+    expect(RssCreditCardUtils.isValidLuhn('4532 0151 1283 0366')).toBe(true);
+
+    // Elo & 16-digit Diners Club (e.g. Elo Diners Club) validate cleanly
+    const eloOk = RssCreditCardUtils.validateCreditCard(
+      { number: '6362 9700 0000 0003', holderName: 'Carlos Pereira', expiry: '12/30', cvv: '504' },
+      refDate,
+    );
+    expect(eloOk.valid).toBe(true);
+    expect(eloOk.brand).toBe('elo');
+
+    const diners16Ok = RssCreditCardUtils.validateCreditCard(
+      { number: '3600 0000 0000 0008', holderName: 'Ana Silva', expiry: '12/30', cvv: '123' },
+      refDate,
+    );
+    expect(diners16Ok.valid).toBe(true);
+    expect(diners16Ok.brand).toBe('diners');
   });
 });

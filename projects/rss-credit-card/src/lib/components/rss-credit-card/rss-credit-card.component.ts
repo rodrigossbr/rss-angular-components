@@ -6,13 +6,7 @@ import {
   RssCardField,
   RssCreditCardLabels,
 } from '../../models/credit-card.models';
-import {
-  detectCardBrand,
-  formatCardDisplayMask,
-  formatCardExpiry,
-  getCardBrandTheme,
-  stripNonDigits,
-} from '../../utils/credit-card.utils';
+import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 
 @Component({
   selector: 'rss-credit-card',
@@ -36,13 +30,13 @@ import {
             <div class="hw">
               <svg viewBox="0 0 48 36" width="44" height="33" aria-hidden="true">
                 <defs>
-                  <linearGradient id="rssCcChipGrad" x1="0" y1="0" x2="1" y2="1">
+                  <linearGradient [attr.id]="chipGradientId" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#fef08a" />
                     <stop offset="50%" stop-color="#eab308" />
                     <stop offset="100%" stop-color="#a16207" />
                   </linearGradient>
                 </defs>
-                <rect x="1" y="1" width="46" height="34" rx="6" fill="url(#rssCcChipGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                <rect x="1" y="1" width="46" height="34" rx="6" [attr.fill]="'url(#' + chipGradientId + ')'" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
                 <path d="M1 12h14v12H1M47 12H33v12h14M15 1v34M33 1v34M15 18h18" fill="none" stroke="rgba(66,32,6,0.42)" stroke-width="1.3" />
               </svg>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.78" aria-hidden="true">
@@ -103,7 +97,7 @@ import {
               </div>
             </div>
             <div class="row" style="font-size:.68rem;opacity:.8">
-              <span>{{ brandTheme().label }} &bull; {{ brandTheme().cvvLength }}-digit security code</span>
+              <span>{{ brandTheme().label }} &bull; {{ brandTheme().cvvLength }} {{ resolvedLabels().securityCodeHintSuffix ?? 'digit security code' }}</span>
               <span style="font-weight:800;text-transform:uppercase">{{ brandTheme().label }}</span>
             </div>
           </div>
@@ -146,6 +140,8 @@ import {
   ],
 })
 export class RssCreditCardComponent {
+  private static nextId = 0;
+
   public readonly number = input<string>('');
   public readonly holderName = input<string>('');
   public readonly expiry = input<string>('');
@@ -158,12 +154,14 @@ export class RssCreditCardComponent {
   public readonly labels = input<Partial<RssCreditCardLabels>>({});
   public readonly customGradient = input<string | null>(null);
 
+  protected readonly chipGradientId = `rss-cc-chip-grad-${++RssCreditCardComponent.nextId}`;
+
   protected readonly resolvedBrand = computed<RssCardBrand>(
-    () => this.brand() ?? detectCardBrand(this.number()),
+    () => this.brand() ?? RssCreditCardUtils.detectCardBrand(this.number()),
   );
 
   protected readonly brandTheme = computed<RssCardBrandTheme>(() =>
-    getCardBrandTheme(this.resolvedBrand()),
+    RssCreditCardUtils.getCardBrandTheme(this.resolvedBrand()),
   );
 
   protected readonly resolvedGradient = computed<string>(
@@ -176,7 +174,7 @@ export class RssCreditCardComponent {
   }));
 
   protected readonly formattedDisplayNumber = computed<string>(() =>
-    formatCardDisplayMask(this.number(), this.resolvedBrand()),
+    RssCreditCardUtils.formatCardDisplayMask(this.number(), this.resolvedBrand()),
   );
 
   protected readonly displayHolder = computed<string>(() => {
@@ -185,13 +183,13 @@ export class RssCreditCardComponent {
   });
 
   protected readonly displayExpiry = computed<string>(() => {
-    const formatted = formatCardExpiry(this.expiry());
+    const formatted = RssCreditCardUtils.formatCardExpiry(this.expiry());
     return formatted.length > 0 ? formatted : this.resolvedLabels().expiryPlaceholder;
   });
 
   protected readonly displayCvv = computed<string>(() => {
     const maxLen = this.brandTheme().cvvLength;
-    const digits = stripNonDigits(this.cvv()).slice(0, maxLen);
+    const digits = RssCreditCardUtils.stripNonDigits(this.cvv()).slice(0, maxLen);
     if (!digits) {
       return '•'.repeat(maxLen);
     }

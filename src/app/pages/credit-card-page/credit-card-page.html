@@ -136,6 +136,7 @@
       @case ('signal') {
         <div class="credit-card-host">
           <rss-credit-card-form
+            #directCardForm
             [(value)]="cardValue"
             [layout]="layout()"
             [maskCvv]="maskCvv()"
@@ -218,6 +219,7 @@
 
           <div class="credit-card-host">
             <rss-credit-card-form
+              #reactiveCardForm
               formControlName="card"
               [layout]="layout()"
               [maskCvv]="maskCvv()"

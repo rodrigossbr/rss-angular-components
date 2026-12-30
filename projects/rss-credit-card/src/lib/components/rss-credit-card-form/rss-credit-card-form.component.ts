@@ -11,6 +11,7 @@ import {
   untracked,
 } from '@angular/core';
 import {
+  AbstractControl,
   ControlValueAccessor,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
@@ -28,14 +29,7 @@ import {
   RssCreditCardValidation,
   RssCreditCardValue,
 } from '../../models/credit-card.models';
-import {
-  detectCardBrand,
-  formatCardCvv,
-  formatCardExpiry,
-  formatCardNumber,
-  getCardBrandTheme,
-  validateCreditCard,
-} from '../../utils/credit-card.utils';
+import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 import { RssCreditCardComponent } from '../rss-credit-card/rss-credit-card.component';
 
 type TouchedFields = Readonly<Record<'number' | 'holder' | 'expiry' | 'cvv', boolean>>;
@@ -89,7 +83,7 @@ const INITIAL_TOUCHED: TouchedFields = {
       <div class="rss-ccf-form" role="group">
         <div class="rss-ccf-field">
           <div class="rss-ccf-label-row">
-            <label for="rss-cc-number">{{ resolvedLabels().numberLabel }}</label>
+            <label [attr.for]="fieldIds.number">{{ resolvedLabels().numberLabel }}</label>
             @if (brand() !== 'unknown') {
               <span class="rss-ccf-brand-pill" [style.border-color]="brandTheme().accent">
                 {{ brandTheme().label }}
@@ -97,14 +91,14 @@ const INITIAL_TOUCHED: TouchedFields = {
             }
           </div>
           <input
-            id="rss-cc-number"
+            [attr.id]="fieldIds.number"
+            data-field="number"
             type="text"
             inputmode="numeric"
             autocomplete="cc-number"
             [disabled]="isDisabled()"
             [value]="value().number"
             [placeholder]="resolvedLabels().numberPlaceholder"
-            [attr.maxlength]="maxFormattedNumberLength()"
             [class.rss-ccf-invalid]="numberErrorMessage() !== null"
             (input)="onNumberInput($event)"
             (focus)="onFieldFocus('number')"
@@ -116,9 +110,10 @@ const INITIAL_TOUCHED: TouchedFields = {
         </div>
 
         <div class="rss-ccf-field">
-          <label for="rss-cc-holder">{{ resolvedLabels().holderLabel }}</label>
+          <label [attr.for]="fieldIds.holder">{{ resolvedLabels().holderLabel }}</label>
           <input
-            id="rss-cc-holder"
+            [attr.id]="fieldIds.holder"
+            data-field="holder"
             type="text"
             autocomplete="cc-name"
             [disabled]="isDisabled()"
@@ -137,16 +132,16 @@ const INITIAL_TOUCHED: TouchedFields = {
 
         <div class="rss-ccf-row">
           <div class="rss-ccf-field">
-            <label for="rss-cc-expiry">{{ resolvedLabels().expiryLabel }}</label>
+            <label [attr.for]="fieldIds.expiry">{{ resolvedLabels().expiryLabel }}</label>
             <input
-              id="rss-cc-expiry"
+              [attr.id]="fieldIds.expiry"
+              data-field="expiry"
               type="text"
               inputmode="numeric"
               autocomplete="cc-exp"
               [disabled]="isDisabled()"
               [value]="value().expiry"
               [placeholder]="resolvedLabels().expiryPlaceholder"
-              maxlength="5"
               [class.rss-ccf-invalid]="expiryErrorMessage() !== null"
               (input)="onExpiryInput($event)"
               (focus)="onFieldFocus('expiry')"
@@ -158,16 +153,16 @@ const INITIAL_TOUCHED: TouchedFields = {
           </div>
 
           <div class="rss-ccf-field">
-            <label for="rss-cc-cvv">{{ resolvedLabels().cvvLabel }}</label>
+            <label [attr.for]="fieldIds.cvv">{{ resolvedLabels().cvvLabel }}</label>
             <input
-              id="rss-cc-cvv"
+              [attr.id]="fieldIds.cvv"
+              data-field="cvv"
               [type]="maskCvv() ? 'password' : 'text'"
               inputmode="numeric"
               autocomplete="cc-csc"
               [disabled]="isDisabled()"
               [value]="value().cvv"
               [placeholder]="cvvPlaceholder()"
-              [attr.maxlength]="brandTheme().cvvLength"
               [class.rss-ccf-invalid]="cvvErrorMessage() !== null"
               (input)="onCvvInput($event)"
               (focus)="onFieldFocus('cvv')"
@@ -334,6 +329,8 @@ const INITIAL_TOUCHED: TouchedFields = {
   ],
 })
 export class RssCreditCardFormComponent implements ControlValueAccessor, Validator {
+  private static nextId = 0;
+
   public readonly value = model<RssCreditCardValue>(EMPTY_CREDIT_CARD_VALUE);
   public readonly touched = model<boolean>(false);
   public readonly layout = input<RssCreditCardLayout>('vertical');
@@ -353,15 +350,18 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
   public readonly activeField = signal<RssCardField>(null);
   public readonly submitted = signal<boolean>(false);
 
+  protected readonly fieldIds = RssCreditCardFormComponent.createFieldIds();
   protected readonly touchedFields = signal<TouchedFields>(INITIAL_TOUCHED);
   protected readonly formDisabled = signal<boolean>(false);
 
   protected readonly isDisabled = computed<boolean>(() => this.disabled() || this.formDisabled());
 
-  protected readonly brand = computed<RssCardBrand>(() => detectCardBrand(this.value().number));
+  protected readonly brand = computed<RssCardBrand>(() =>
+    RssCreditCardUtils.detectCardBrand(this.value().number),
+  );
 
   protected readonly brandTheme = computed<RssCardBrandTheme>(() =>
-    getCardBrandTheme(this.brand()),
+    RssCreditCardUtils.getCardBrandTheme(this.brand()),
   );
 
   protected readonly resolvedLabels = computed<RssCreditCardLabels>(() => ({
@@ -370,13 +370,8 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
   }));
 
   protected readonly validation = computed<RssCreditCardValidation>(() =>
-    validateCreditCard(this.value()),
+    RssCreditCardUtils.validateCreditCard(this.value()),
   );
-
-  protected readonly maxFormattedNumberLength = computed<number>(() => {
-    const theme = this.brandTheme();
-    return theme.maxLength + (theme.groups.length - 1);
-  });
 
   protected readonly cvvPlaceholder = computed<string>(() =>
     this.brandTheme().cvvLength === 4 ? '1234' : this.resolvedLabels().cvvPlaceholder,
@@ -484,8 +479,10 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
     this.formDisabled.set(isDisabled);
   }
 
-  public validate(): ValidationErrors | null {
-    const result = validateCreditCard(this.value());
+  public validate(control?: AbstractControl): ValidationErrors | null {
+    const raw = control?.value as Partial<RssCreditCardValue> | null | undefined;
+    const target = raw ? this.normalizeIncoming(raw) : this.value();
+    const result = RssCreditCardUtils.validateCreditCard(target);
     return result.valid ? null : { rssCreditCard: result.errors };
   }
 
@@ -518,12 +515,14 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
 
   protected onNumberInput(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
-    const brand = detectCardBrand(inputEl.value);
-    const formatted = formatCardNumber(inputEl.value, brand);
+    const digitsBeforeCaret = RssCreditCardFormComponent.countDigitsBeforeCaret(inputEl);
+    const brand = RssCreditCardUtils.detectCardBrand(inputEl.value);
+    const formatted = RssCreditCardUtils.formatCardNumber(inputEl.value, brand);
     inputEl.value = formatted;
+    RssCreditCardFormComponent.restoreCaretAfterDigits(inputEl, formatted, digitsBeforeCaret);
 
     const current = this.value();
-    const trimmedCvv = formatCardCvv(current.cvv, brand);
+    const trimmedCvv = RssCreditCardUtils.formatCardCvv(current.cvv, brand);
     this.commitValue({
       ...current,
       number: formatted,
@@ -534,21 +533,23 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
 
   protected onHolderInput(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
-    const clean = inputEl.value.replace(/[^a-zA-ZÀ-ÿ\s'.-]/g, '');
+    const clean = inputEl.value.replace(/[^\p{L}\s'.-]/gu, '');
     inputEl.value = clean;
     this.commitValue({ ...this.value(), holderName: clean });
   }
 
   protected onExpiryInput(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
-    const formatted = formatCardExpiry(inputEl.value);
+    const digitsBeforeCaret = RssCreditCardFormComponent.countDigitsBeforeCaret(inputEl);
+    const formatted = RssCreditCardUtils.formatCardExpiry(inputEl.value);
     inputEl.value = formatted;
+    RssCreditCardFormComponent.restoreCaretAfterDigits(inputEl, formatted, digitsBeforeCaret);
     this.commitValue({ ...this.value(), expiry: formatted });
   }
 
   protected onCvvInput(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
-    const formatted = formatCardCvv(inputEl.value, this.brand());
+    const formatted = RssCreditCardUtils.formatCardCvv(inputEl.value, this.brand());
     inputEl.value = formatted;
     this.commitValue({ ...this.value(), cvv: formatted });
   }
@@ -590,13 +591,56 @@ export class RssCreditCardFormComponent implements ControlValueAccessor, Validat
   }
 
   private normalizeIncoming(raw: Partial<RssCreditCardValue>): RssCreditCardValue {
-    const brand = detectCardBrand(raw.number ?? '');
+    const brand = RssCreditCardUtils.detectCardBrand(raw.number ?? '');
     return {
-      number: formatCardNumber(raw.number ?? '', brand),
+      number: RssCreditCardUtils.formatCardNumber(raw.number ?? '', brand),
       holderName: raw.holderName ?? '',
-      expiry: formatCardExpiry(raw.expiry ?? ''),
-      cvv: formatCardCvv(raw.cvv ?? '', brand),
+      expiry: RssCreditCardUtils.formatCardExpiry(raw.expiry ?? ''),
+      cvv: RssCreditCardUtils.formatCardCvv(raw.cvv ?? '', brand),
       brand,
     };
+  }
+
+  private static createFieldIds(): Readonly<Record<'number' | 'holder' | 'expiry' | 'cvv', string>> {
+    const prefix = `rss-cc-${++RssCreditCardFormComponent.nextId}`;
+    return {
+      number: `${prefix}-number`,
+      holder: `${prefix}-holder`,
+      expiry: `${prefix}-expiry`,
+      cvv: `${prefix}-cvv`,
+    };
+  }
+
+  private static countDigitsBeforeCaret(inputEl: HTMLInputElement): number | null {
+    const caret = inputEl.selectionStart;
+    if (caret === null) {
+      return null;
+    }
+    return RssCreditCardUtils.stripNonDigits(inputEl.value.slice(0, caret)).length;
+  }
+
+  private static restoreCaretAfterDigits(
+    inputEl: HTMLInputElement,
+    formatted: string,
+    digitCount: number | null,
+  ): void {
+    if (digitCount === null || typeof inputEl.setSelectionRange !== 'function') {
+      return;
+    }
+    let seen = 0;
+    let nextPos = formatted.length;
+    for (let i = 0; i < formatted.length; i++) {
+      if (/\d/.test(formatted[i])) {
+        seen += 1;
+      }
+      if (seen >= digitCount) {
+        nextPos = digitCount === 0 ? 0 : i + 1;
+        break;
+      }
+    }
+    if (digitCount === 0) {
+      nextPos = 0;
+    }
+    inputEl.setSelectionRange(nextPos, nextPos);
   }
 }
