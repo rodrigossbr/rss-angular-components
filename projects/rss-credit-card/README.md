@@ -4,7 +4,7 @@
 
 # @rssbr/credit-card 💳
 
-![npm version](https://img.shields.io/badge/version-1.0.1-blue?style=flat-square)
+![npm version](https://img.shields.io/badge/version-1.0.2-blue?style=flat-square)
 [![npm](https://img.shields.io/badge/npm-@rssbr/credit--card-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/credit-card)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/credit-card?lang=en)
 ![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)
