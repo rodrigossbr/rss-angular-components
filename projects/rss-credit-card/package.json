@@ -1,0 +1,45 @@
+{
+  "name": "@rssbr/credit-card",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-credit-card#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
+    "directory": "projects/rss-credit-card"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular interactive 3D credit card preview & payment form library with Signals, automatic brand detection & dynamic themes (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), smooth CVV flip, native input masks, Luhn validation, and ControlValueAccessor.",
+  "keywords": [
+    "angular",
+    "credit-card",
+    "payment-card",
+    "card-form",
+    "3d-card",
+    "luhn",
+    "cvv",
+    "flip-card",
+    "control-value-accessor",
+    "signals",
+    "zoneless",
+    "ssr",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0",
+    "@angular/forms": ">=17.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

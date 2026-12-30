@@ -23,6 +23,9 @@
       ],
       "rss-camera": [
         "./projects/rss-camera/src/public-api.ts"
+      ],
+      "rss-credit-card": [
+        "./projects/rss-credit-card/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -67,6 +70,12 @@
     },
     {
       "path": "./projects/rss-camera/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-credit-card/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-credit-card/tsconfig.spec.json"
     }
   ]
 }

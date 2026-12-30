@@ -10,6 +10,12 @@ export interface PlaygroundDictionary {
     readonly switchToLight: string;
     readonly switchToDark: string;
     readonly switchLanguage: string;
+    readonly signalFormsTab: string;
+    readonly reactiveFormsTab: string;
+    readonly formValidBadge: string;
+    readonly formInvalidBadge: string;
+    readonly submitFormBtn: string;
+    readonly requiredFieldErr: string;
   };
   readonly nav: {
     readonly mainNavAria: string;
@@ -44,6 +50,7 @@ export interface PlaygroundDictionary {
       readonly audio: { readonly summary: string; readonly highlights: readonly string[] };
       readonly imageViewer: { readonly summary: string; readonly highlights: readonly string[] };
       readonly camera: { readonly summary: string; readonly highlights: readonly string[] };
+      readonly creditCard: { readonly summary: string; readonly highlights: readonly string[] };
     };
   };
   readonly stateStore: {
@@ -214,6 +221,16 @@ export interface PlaygroundDictionary {
     readonly jsonTitle: string;
     readonly snippetUsageTitle: string;
     readonly snippetDragTitle: string;
+    readonly formsHeading: string;
+    readonly formsSubtitle: string;
+    readonly productNameLabel: string;
+    readonly skuLabel: string;
+    readonly coverPhotoLabel: string;
+    readonly selectedCoverPrefix: string;
+    readonly evtSignalSubmitted: string;
+    readonly evtReactiveSubmitted: string;
+    readonly snippetSignalFormsTitle: string;
+    readonly snippetReactiveFormsTitle: string;
   };
   readonly camera: {
     readonly title: string;
@@ -305,6 +322,55 @@ export interface PlaygroundDictionary {
     readonly evtGalleryCleared: string;
     readonly sampleHintText: string;
     readonly simulatedCanvasTitle: string;
+    readonly formsHeading: string;
+    readonly formsSubtitle: string;
+    readonly fullNameLabel: string;
+    readonly docTypeLabel: string;
+    readonly photoFieldTitle: string;
+    readonly photoCapturedStatus: string;
+    readonly photoMissingStatus: string;
+    readonly attachSamplePhotoBtn: string;
+    readonly clearPhotoBtn: string;
+    readonly evtSignalSubmitted: string;
+    readonly evtReactiveSubmitted: string;
+    readonly snippetSignalFormsTitle: string;
+    readonly snippetReactiveFormsTitle: string;
+  };
+  readonly creditCard: {
+    readonly title: string;
+    readonly lead: string;
+    readonly configHeading: string;
+    readonly configSubtitle: string;
+    readonly presetsLabel: string;
+    readonly clearBtn: string;
+    readonly layoutHorizontal: string;
+    readonly layoutVertical: string;
+    readonly toggleMaskCvv: string;
+    readonly toggleValidation: string;
+    readonly toggleSubmit: string;
+    readonly initialEvent: string;
+    readonly evtPresetApplied: string;
+    readonly evtBrandDetected: string;
+    readonly evtSubmitted: string;
+    readonly evtCleared: string;
+    readonly formHeadingPrefix: string;
+    readonly formSubtitle: string;
+    readonly badgeValid: string;
+    readonly badgePending: string;
+    readonly standaloneHeadingPrefix: string;
+    readonly standaloneSubtitle: string;
+    readonly showFrontBtn: string;
+    readonly showBackBtn: string;
+    readonly jsonTitle: string;
+    readonly snippetFormTitle: string;
+    readonly snippetStandaloneTitle: string;
+    readonly modeDirectSignal: string;
+    readonly emailLabel: string;
+    readonly emailError: string;
+    readonly evtSignalSubmitted: string;
+    readonly evtReactiveSubmitted: string;
+    readonly snippetSignalFormsTitle: string;
+    readonly snippetReactiveFormsTitle: string;
   };
 }
 
@@ -318,6 +384,12 @@ const pt: PlaygroundDictionary = {
     switchToLight: 'Alternar para tema claro',
     switchToDark: 'Alternar para tema escuro',
     switchLanguage: 'Switch to English',
+    signalFormsTab: '⚡ Signal Forms (Angular 21)',
+    reactiveFormsTab: '📋 Reactive Forms (FormGroup)',
+    formValidBadge: 'Formulário Válido',
+    formInvalidBadge: 'Formulário Inválido',
+    submitFormBtn: 'Enviar Formulário',
+    requiredFieldErr: 'Campo obrigatório.',
   },
   nav: {
     mainNavAria: 'Navegação principal',
@@ -389,6 +461,11 @@ const pt: PlaygroundDictionary = {
         summary:
           'Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca de câmeras frontal/traseira, molduras prontas e cadastráveis (PNG/SVG via overlayUrl ou ng-content), temporizador, lanterna e processamento Canvas.',
         highlights: ['WebRTC + Signals', 'Molduras Custom', 'Tela Cheia + Timer', 'Zero-Dependency'],
+      },
+      creditCard: {
+        summary:
+          'Cartão de crédito 3D interativo e formulário pronto zero-dependency com Signals, detecção automática de bandeira (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), flip suave no foco do CVV, máscaras nativas, validação Luhn e ControlValueAccessor.',
+        highlights: ['Flip 3D + Bandeiras', 'Validação Luhn', 'ControlValueAccessor', 'Zero-Dependency'],
       },
     },
   },
@@ -569,6 +646,17 @@ const pt: PlaygroundDictionary = {
     jsonTitle: 'Estado Reativo Atual do Visualizador (Signals)',
     snippetUsageTitle: 'Galeria completa com lupa e lightbox (<rss-image-viewer>)',
     snippetDragTitle: 'Uso avulso da diretiva [rssDraggable] (Pointer Events 60 FPS)',
+    formsHeading: 'Integração com Formulários (Signal Forms & Reactive Forms)',
+    formsSubtitle:
+      'Sincronize a foto de capa selecionada na galeria acima com Angular 21 Signal Forms ou Reactive Forms.',
+    productNameLabel: 'Nome do Produto',
+    skuLabel: 'Código SKU',
+    coverPhotoLabel: 'Foto de Capa (Sincronizada com <rss-image-viewer>)',
+    selectedCoverPrefix: 'Capa vinculada:',
+    evtSignalSubmitted: 'Produto enviado via Signal Forms:',
+    evtReactiveSubmitted: 'Produto enviado via Reactive Forms:',
+    snippetSignalFormsTitle: 'Integração com Angular 21 Signal Forms (form() + [formField])',
+    snippetReactiveFormsTitle: 'Integração com Angular Reactive Forms (FormGroup)',
   },
   camera: {
     title: '@rssbr/camera — Demonstração Interativa',
@@ -661,6 +749,59 @@ const pt: PlaygroundDictionary = {
     evtGalleryCleared: 'Galeria de capturas limpa',
     sampleHintText: 'Exemplo de moldura cadastrável (Crachá / CNH)',
     simulatedCanvasTitle: '@rssbr/camera — Feed Simulado ao Vivo',
+    formsHeading: 'Integração com Formulários (Signal Forms & Reactive Forms)',
+    formsSubtitle:
+      'Formulário KYC onde a captura da câmera acima preenche e valida automaticamente o campo de foto.',
+    fullNameLabel: 'Nome Completo',
+    docTypeLabel: 'Tipo de Documento (Sincroniza Moldura)',
+    photoFieldTitle: 'Foto do Documento (Obrigatória)',
+    photoCapturedStatus: 'Foto vinculada ao formulário e pronta para envio',
+    photoMissingStatus: 'Nenhuma foto vinculada — capture na câmera acima ou anexe um exemplo',
+    attachSamplePhotoBtn: 'Anexar Foto de Exemplo',
+    clearPhotoBtn: 'Remover Foto',
+    evtSignalSubmitted: 'KYC validado e enviado via Signal Forms:',
+    evtReactiveSubmitted: 'KYC validado e enviado via Reactive Forms:',
+    snippetSignalFormsTitle: 'Integração com Angular 21 Signal Forms (form() + [formField])',
+    snippetReactiveFormsTitle: 'Integração com Angular Reactive Forms (FormGroup)',
+  },
+  creditCard: {
+    title: '@rssbr/credit-card — Demonstração Interativa',
+    lead: 'Cartão de crédito 3D interativo e formulário plug-and-play zero-dependency e SSR-safe para Angular com Signals, detecção automática de bandeira e troca dinâmica de cores (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners e JCB), flip 3D ao focar o CVV, máscaras nativas, validação Luhn e ControlValueAccessor.',
+    configHeading: 'Configuração ao Vivo & Cartões de Teste',
+    configSubtitle:
+      'Teste cada bandeira com números fictícios válidos no algoritmo de Luhn ou digite diretamente nos campos abaixo.',
+    presetsLabel: 'Preencher cartão de teste (números fictícios válidos no Luhn):',
+    clearBtn: 'Limpar',
+    layoutHorizontal: 'Layout Lado a Lado',
+    layoutVertical: 'Layout Vertical',
+    toggleMaskCvv: 'Mascarar CVV',
+    toggleValidation: 'Exibir Validação',
+    toggleSubmit: 'Botão Confirmar',
+    initialEvent: 'Digite um número de cartão ou selecione uma bandeira de teste acima',
+    evtPresetApplied: 'Cartão de teste aplicado:',
+    evtBrandDetected: 'Bandeira detectada:',
+    evtSubmitted: 'Cartão validado e confirmado:',
+    evtCleared: 'Dados do cartão limpos',
+    formHeadingPrefix: 'Formulário Completo Plug-and-Play',
+    formSubtitle:
+      'Clique no campo CVV para ver o flip 3D automático ou clique diretamente no cartão para virá-lo.',
+    badgeValid: 'Cartão Válido (Luhn OK)',
+    badgePending: 'Preenchimento pendente',
+    standaloneHeadingPrefix: 'Apenas o Cartão 3D Avulso',
+    standaloneSubtitle:
+      'Use <rss-credit-card> isolado caso já tenha seu próprio formulário (Material, Tailwind, PrimeNG).',
+    showFrontBtn: '↺ Mostrar Frente',
+    showBackBtn: '↻ Mostrar Verso (CVV)',
+    jsonTitle: 'Estado Reativo & Validação em Tempo Real (Signals)',
+    snippetFormTitle: 'Formulário completo com flip automático e Luhn (<rss-credit-card-form>)',
+    snippetStandaloneTitle: 'Cartão 3D avulso integrado ao seu próprio form (<rss-credit-card>)',
+    modeDirectSignal: 'Signal [(value)]',
+    emailLabel: 'E-mail do Comprador',
+    emailError: 'Informe um e-mail válido.',
+    evtSignalSubmitted: 'Checkout validado via Signal Forms:',
+    evtReactiveSubmitted: 'Checkout validado via Reactive Forms:',
+    snippetSignalFormsTitle: 'Integração com Angular 21 Signal Forms (form() + [formField])',
+    snippetReactiveFormsTitle: 'Integração com Angular Reactive Forms (FormGroup + formControlName)',
   },
 };
 
@@ -674,6 +815,12 @@ const en: PlaygroundDictionary = {
     switchToLight: 'Switch to light theme',
     switchToDark: 'Switch to dark theme',
     switchLanguage: 'Mudar para Português (PT-BR)',
+    signalFormsTab: '⚡ Signal Forms (Angular 21)',
+    reactiveFormsTab: '📋 Reactive Forms (FormGroup)',
+    formValidBadge: 'Form Valid',
+    formInvalidBadge: 'Form Invalid',
+    submitFormBtn: 'Submit Form',
+    requiredFieldErr: 'Required field.',
   },
   nav: {
     mainNavAria: 'Main navigation',
@@ -745,6 +892,11 @@ const en: PlaygroundDictionary = {
         summary:
           'Zero-dependency, SSR-safe inline & fullscreen WebRTC camera powered by Signals, front/rear camera switching, built-in and dynamic custom overlays (PNG/SVG via overlayUrl or ng-content), countdown timer, torch, and Canvas capture.',
         highlights: ['WebRTC + Signals', 'Custom Overlays', 'Fullscreen + Timer', 'Zero-Dependency'],
+      },
+      creditCard: {
+        summary:
+          'Zero-dependency, SSR-safe interactive 3D credit card preview and plug-and-play payment form powered by Signals, automatic brand detection & dynamic color themes (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), smooth CVV flip, native masks, Luhn validation, and ControlValueAccessor.',
+        highlights: ['3D Flip + Brands', 'Luhn Validation', 'ControlValueAccessor', 'Zero-Dependency'],
       },
     },
   },
@@ -925,6 +1077,17 @@ const en: PlaygroundDictionary = {
     jsonTitle: 'Current Reactive Viewer State (Signals)',
     snippetUsageTitle: 'Full gallery with magnifier and lightbox (<rss-image-viewer>)',
     snippetDragTitle: 'Standalone [rssDraggable] directive (60 FPS Pointer Events)',
+    formsHeading: 'Form Integration (Signal Forms & Reactive Forms)',
+    formsSubtitle:
+      'Keep the cover photo selected in the gallery above synchronized with Angular 21 Signal Forms or Reactive Forms.',
+    productNameLabel: 'Product Name',
+    skuLabel: 'SKU Code',
+    coverPhotoLabel: 'Cover Photo (Synced with <rss-image-viewer>)',
+    selectedCoverPrefix: 'Bound cover:',
+    evtSignalSubmitted: 'Product submitted via Signal Forms:',
+    evtReactiveSubmitted: 'Product submitted via Reactive Forms:',
+    snippetSignalFormsTitle: 'Angular 21 Signal Forms Integration (form() + [formField])',
+    snippetReactiveFormsTitle: 'Angular Reactive Forms Integration (FormGroup)',
   },
   camera: {
     title: '@rssbr/camera — Interactive Playground',
@@ -1017,6 +1180,59 @@ const en: PlaygroundDictionary = {
     evtGalleryCleared: 'Capture gallery cleared',
     sampleHintText: 'Sample registerable overlay (ID / Badge)',
     simulatedCanvasTitle: '@rssbr/camera — Live Simulated Feed',
+    formsHeading: 'Form Integration (Signal Forms & Reactive Forms)',
+    formsSubtitle:
+      'KYC verification form where capturing a photo above automatically fills and validates the photo field.',
+    fullNameLabel: 'Full Name',
+    docTypeLabel: 'Document Type (Syncs Overlay)',
+    photoFieldTitle: 'Document Photo (Required)',
+    photoCapturedStatus: 'Photo bound to form and ready to submit',
+    photoMissingStatus: 'No photo bound yet — capture with the camera above or attach a sample',
+    attachSamplePhotoBtn: 'Attach Sample Photo',
+    clearPhotoBtn: 'Remove Photo',
+    evtSignalSubmitted: 'KYC validated and submitted via Signal Forms:',
+    evtReactiveSubmitted: 'KYC validated and submitted via Reactive Forms:',
+    snippetSignalFormsTitle: 'Angular 21 Signal Forms Integration (form() + [formField])',
+    snippetReactiveFormsTitle: 'Angular Reactive Forms Integration (FormGroup)',
+  },
+  creditCard: {
+    title: '@rssbr/credit-card — Interactive Playground',
+    lead: 'Zero-dependency, SSR-safe interactive 3D credit card preview and plug-and-play payment form for Angular with Signals, automatic brand detection & dynamic themes (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), smooth CVV 3D flip, native input masks, Luhn validation, and ControlValueAccessor.',
+    configHeading: 'Live Configuration & Test Cards',
+    configSubtitle:
+      'Try each brand with fictitious Luhn-valid test numbers or type directly into the form fields below.',
+    presetsLabel: 'Fill test card (fictitious Luhn-valid numbers):',
+    clearBtn: 'Clear',
+    layoutHorizontal: 'Side-by-Side Layout',
+    layoutVertical: 'Vertical Layout',
+    toggleMaskCvv: 'Mask CVV',
+    toggleValidation: 'Show Validation',
+    toggleSubmit: 'Confirm Button',
+    initialEvent: 'Type a card number or pick a test brand above to see live detection & 3D flip',
+    evtPresetApplied: 'Test card applied:',
+    evtBrandDetected: 'Brand detected:',
+    evtSubmitted: 'Card validated and confirmed:',
+    evtCleared: 'Card fields cleared',
+    formHeadingPrefix: 'Plug-and-Play Complete Form',
+    formSubtitle:
+      'Focus the CVV field to trigger the automatic 3D flip, or click directly on the card to flip it.',
+    badgeValid: 'Valid Card (Luhn OK)',
+    badgePending: 'Incomplete / Pending',
+    standaloneHeadingPrefix: 'Standalone 3D Card Only',
+    standaloneSubtitle:
+      'Use <rss-credit-card> standalone whenever you already have your own form (Material, Tailwind, PrimeNG).',
+    showFrontBtn: '↺ Show Front',
+    showBackBtn: '↻ Show Back (CVV)',
+    jsonTitle: 'Live Reactive State & Validation (Signals)',
+    snippetFormTitle: 'Complete form with auto-flip & Luhn validation (<rss-credit-card-form>)',
+    snippetStandaloneTitle: 'Standalone 3D card paired with your own form (<rss-credit-card>)',
+    modeDirectSignal: 'Signal [(value)]',
+    emailLabel: 'Customer Email',
+    emailError: 'Enter a valid email address.',
+    evtSignalSubmitted: 'Checkout validated via Signal Forms:',
+    evtReactiveSubmitted: 'Checkout validated via Reactive Forms:',
+    snippetSignalFormsTitle: 'Angular 21 Signal Forms Integration (form() + [formField])',
+    snippetReactiveFormsTitle: 'Angular Reactive Forms Integration (FormGroup + formControlName)',
   },
 };
 

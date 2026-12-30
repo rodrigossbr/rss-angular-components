@@ -264,15 +264,77 @@ jobs:
           cd dist/rss-camera
           npm publish --access public --provenance --registry=https://registry.npmjs.org/
 
+  publish-credit-card:
+    name: Publish @rssbr/credit-card
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.check.outputs.should_publish }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Check if @rssbr/credit-card version needs publishing
+        id: check
+        run: |
+          if [[ ! -f projects/rss-credit-card/package.json ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "projects/rss-credit-card not found — skipping."
+            exit 0
+          fi
+
+          PKG_NAME=$(node -p "require('./projects/rss-credit-card/package.json').name")
+          VERSION=$(node -p "require('./projects/rss-credit-card/package.json').version")
+
+          PUBLISHED=$(npm view "${PKG_NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+          if [[ "$PUBLISHED" == "$VERSION" ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${VERSION} is already published on npm — skipping."
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${PKG_NAME}@${VERSION} — will publish."
+          fi
+
+      - name: Install dependencies
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm ci
+
+      - name: Lint @rssbr/credit-card
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run lint:lib:rss-credit-card
+
+      - name: Run tests with coverage
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run test:coverage:rss-credit-card
+
+      - name: Update READMEs and Build Library
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          npm run update-readme:lib:rss-credit-card
+          npm run build:lib:rss-credit-card
+
+      - name: Publish @rssbr/credit-card to npm (OIDC)
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          cd dist/rss-credit-card
+          npm publish --access public --provenance --registry=https://registry.npmjs.org/
+
   sync-readmes:
     name: Sync README versions
-    needs: [publish-state-store, publish-audio, publish-image-viewer, publish-camera]
+    needs: [publish-state-store, publish-audio, publish-image-viewer, publish-camera, publish-credit-card]
     if: >-
       success() && (
         needs.publish-state-store.outputs.published == 'true' ||
         needs.publish-audio.outputs.published == 'true' ||
         needs.publish-image-viewer.outputs.published == 'true' ||
-        needs.publish-camera.outputs.published == 'true'
+        needs.publish-camera.outputs.published == 'true' ||
+        needs.publish-credit-card.outputs.published == 'true'
       )
     runs-on: ubuntu-latest
 
@@ -299,12 +361,15 @@ jobs:
           if [[ "${{ needs.publish-camera.outputs.published }}" == "true" ]]; then
             npm run update-readme:lib:rss-camera
           fi
+          if [[ "${{ needs.publish-credit-card.outputs.published }}" == "true" ]]; then
+            npm run update-readme:lib:rss-credit-card
+          fi
 
       - name: Commit and Push README changes (if any)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md projects/rss-image-viewer/README.md projects/rss-image-viewer/README.pt-br.md projects/rss-camera/README.md projects/rss-camera/README.pt-br.md 2>/dev/null || true
+          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md projects/rss-image-viewer/README.md projects/rss-image-viewer/README.pt-br.md projects/rss-camera/README.md projects/rss-camera/README.pt-br.md projects/rss-credit-card/README.md projects/rss-credit-card/README.pt-br.md 2>/dev/null || true
           if [[ -n "$(git status --porcelain)" ]]; then
             git commit -m "docs: Update README versions [skip ci]"
             git push origin "HEAD:${{ needs.publish-state-store.outputs.target_branch || 'master' }}"

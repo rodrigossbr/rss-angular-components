@@ -45,5 +45,19 @@ describe('ImageViewerPage', () => {
     lockXBtn?.click();
     fixture.detectChanges();
     expect(lockXBtn?.classList.contains('chip-active')).toBe(true);
+
+    // Signal Forms & Reactive Forms integration
+    expect(el.querySelector('#iv-sf-name')).toBeTruthy();
+    el.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Signal Forms');
+
+    const formTabs = Array.from(el.querySelectorAll<HTMLButtonElement>('.forms-mode-tabs button'));
+    formTabs[1]?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#iv-rf-name')).toBeTruthy();
+    el.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Reactive Forms');
   });
 });

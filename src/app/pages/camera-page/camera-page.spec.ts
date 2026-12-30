@@ -49,5 +49,24 @@ describe('CameraPage', () => {
     clearBtn?.click();
     fixture.detectChanges();
     expect(el.textContent).not.toContain('Limpar Moldura Custom');
+
+    // Signal Forms & Reactive Forms KYC integration
+    expect(el.querySelector('#cam-sf-name')).toBeTruthy();
+    const attachSampleBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) =>
+      b.textContent.includes('Anexar Foto de Exemplo'),
+    );
+    attachSampleBtn?.click();
+    fixture.detectChanges();
+    el.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Signal Forms');
+
+    const formTabs = Array.from(el.querySelectorAll<HTMLButtonElement>('.forms-mode-tabs button'));
+    formTabs[1]?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#cam-rf-name')).toBeTruthy();
+    el.querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Reactive Forms');
   });
 });

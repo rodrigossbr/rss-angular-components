@@ -1,0 +1,279 @@
+@let t = i18n.t().creditCard;
+@let common = i18n.t().common;
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img
+        ngSrc="img/credit-card-icon.png"
+        width="44"
+        height="44"
+        priority
+        alt="@rssbr/credit-card"
+      />
+      <div>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.configHeading }}</h3>
+        <small class="subtitle">{{ t.configSubtitle }}</small>
+      </div>
+      <span class="badge active">{{ common.zeroDependency }}</span>
+    </div>
+
+    <div class="presets-section">
+      <span class="presets-label">{{ t.presetsLabel }}</span>
+      <div class="toggles-row presets-row">
+        @for (preset of testPresets; track preset.brand) {
+          <button
+            type="button"
+            class="toggle-chip"
+            [class.chip-active]="activeCardValue().brand === preset.brand"
+            (click)="applyPreset(preset)"
+          >
+            {{ preset.label }}
+          </button>
+        }
+        <button type="button" class="toggle-chip chip-danger" (click)="clearCard()">
+          {{ t.clearBtn }}
+        </button>
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <button
+        type="button"
+        class="toggle-chip"
+        [class.chip-active]="layout() === 'horizontal'"
+        (click)="layout.set('horizontal')"
+      >
+        {{ t.layoutHorizontal }}
+      </button>
+      <button
+        type="button"
+        class="toggle-chip"
+        [class.chip-active]="layout() === 'vertical'"
+        (click)="layout.set('vertical')"
+      >
+        {{ t.layoutVertical }}
+      </button>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="maskCvv()"
+          (ngModelChange)="maskCvv.set($event)"
+        />
+        <span>{{ t.toggleMaskCvv }}</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="showValidation()"
+          (ngModelChange)="showValidation.set($event)"
+        />
+        <span>{{ t.toggleValidation }}</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="showSubmitButton()"
+          (ngModelChange)="showSubmitButton.set($event)"
+        />
+        <span>{{ t.toggleSubmit }}</span>
+      </label>
+    </div>
+
+    <p class="status-banner">{{ common.lastEvent }}: {{ lastEvent() }}</p>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.formHeadingPrefix }} (<code>&lt;rss-credit-card-form&gt;</code>)</h3>
+        <small class="subtitle">{{ t.formSubtitle }}</small>
+      </div>
+      <span class="badge" [class.active]="isActiveFormValid()">
+        {{ isActiveFormValid() ? t.badgeValid : t.badgePending }}
+      </span>
+    </div>
+
+    <div class="forms-mode-tabs" role="tablist">
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'signal'"
+        (click)="formMode.set('signal')"
+      >
+        {{ t.modeDirectSignal }}
+      </button>
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'signal-forms'"
+        (click)="formMode.set('signal-forms')"
+      >
+        {{ common.signalFormsTab }}
+      </button>
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'reactive-forms'"
+        (click)="formMode.set('reactive-forms')"
+      >
+        {{ common.reactiveFormsTab }}
+      </button>
+    </div>
+
+    @switch (formMode()) {
+      @case ('signal') {
+        <div class="credit-card-host">
+          <rss-credit-card-form
+            [(value)]="cardValue"
+            [layout]="layout()"
+            [maskCvv]="maskCvv()"
+            [showValidation]="showValidation()"
+            [showSubmitButton]="showSubmitButton()"
+            [labels]="cardLabels()"
+            (brandChange)="onBrandChange($event)"
+            (validityChange)="onValidityChange($event)"
+            (cardSubmit)="onCardSubmit($event)"
+          />
+        </div>
+      }
+
+      @case ('signal-forms') {
+        <form (submit)="onSignalCheckoutSubmit($event)" novalidate>
+          <div class="forms-demo-grid">
+            <div class="forms-demo-field">
+              <label for="cc-sf-email">{{ t.emailLabel }} (<code>[formField]</code>)</label>
+              <input
+                id="cc-sf-email"
+                type="email"
+                [formField]="signalCheckoutForm.customerEmail"
+                [class.is-invalid]="
+                  signalCheckoutForm.customerEmail().touched() &&
+                  signalCheckoutForm.customerEmail().invalid()
+                "
+              />
+              @if (
+                signalCheckoutForm.customerEmail().touched() &&
+                signalCheckoutForm.customerEmail().invalid()
+              ) {
+                <span class="forms-demo-error">{{ t.emailError }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="credit-card-host">
+            <rss-credit-card-form
+              [formField]="signalCheckoutForm.card"
+              [layout]="layout()"
+              [maskCvv]="maskCvv()"
+              [showValidation]="showValidation()"
+              [showSubmitButton]="false"
+              [labels]="cardLabels()"
+              (brandChange)="onBrandChange($event)"
+            />
+          </div>
+
+          <div class="forms-demo-footer">
+            <span class="badge" [class.active]="signalCheckoutForm().valid()">
+              {{ signalCheckoutForm().valid() ? common.formValidBadge : common.formInvalidBadge }}
+            </span>
+            <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+          </div>
+        </form>
+      }
+
+      @case ('reactive-forms') {
+        <form [formGroup]="reactiveCheckoutForm" (ngSubmit)="onReactiveCheckoutSubmit()" novalidate>
+          <div class="forms-demo-grid">
+            <div class="forms-demo-field">
+              <label for="cc-rf-email">{{ t.emailLabel }} (<code>formControlName</code>)</label>
+              <input
+                id="cc-rf-email"
+                type="email"
+                formControlName="customerEmail"
+                [class.is-invalid]="
+                  reactiveCheckoutForm.controls.customerEmail.touched &&
+                  reactiveCheckoutForm.controls.customerEmail.invalid
+                "
+              />
+              @if (
+                reactiveCheckoutForm.controls.customerEmail.touched &&
+                reactiveCheckoutForm.controls.customerEmail.invalid
+              ) {
+                <span class="forms-demo-error">{{ t.emailError }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="credit-card-host">
+            <rss-credit-card-form
+              formControlName="card"
+              [layout]="layout()"
+              [maskCvv]="maskCvv()"
+              [showValidation]="showValidation()"
+              [showSubmitButton]="false"
+              [labels]="cardLabels()"
+              (brandChange)="onBrandChange($event)"
+            />
+          </div>
+
+          <div class="forms-demo-footer">
+            <span class="badge" [class.active]="reactiveCheckoutForm.valid">
+              {{ reactiveCheckoutForm.valid ? common.formValidBadge : common.formInvalidBadge }}
+            </span>
+            <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+          </div>
+        </form>
+      }
+    }
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.standaloneHeadingPrefix }} (<code>&lt;rss-credit-card&gt;</code>)</h3>
+        <small class="subtitle">{{ t.standaloneSubtitle }}</small>
+      </div>
+      <button
+        type="button"
+        class="toggle-chip"
+        (click)="standaloneFlipped.set(!standaloneFlipped())"
+      >
+        {{ standaloneFlipped() ? t.showFrontBtn : t.showBackBtn }}
+      </button>
+    </div>
+
+    <div class="standalone-host">
+      <rss-credit-card
+        [number]="activeCardValue().number || '4532 0151 1283 0366'"
+        [holderName]="activeCardValue().holderName || 'RODRIGO S SANTOS'"
+        [expiry]="activeCardValue().expiry || '08/30'"
+        [cvv]="activeCardValue().cvv || '412'"
+        [(flipped)]="standaloneFlipped"
+        [maskCvv]="maskCvv()"
+        [labels]="cardLabels()"
+      />
+    </div>
+  </section>
+
+  <app-json-section [title]="t.jsonTitle" [data]="stateSnapshot()" />
+
+  <section class="code-examples-section">
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetFormTitle" [code]="formSnippet" />
+    <app-code-snippet [title]="t.snippetSignalFormsTitle" [code]="signalFormsSnippet" />
+    <app-code-snippet [title]="t.snippetReactiveFormsTitle" [code]="reactiveFormsSnippet" />
+    <app-code-snippet [title]="t.snippetStandaloneTitle" [code]="standaloneSnippet" />
+  </section>
+</div>

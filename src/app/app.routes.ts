@@ -26,6 +26,11 @@ export const routes: Routes = [
       {
         path: 'camera',
         loadComponent: () => import('./pages/camera-page/camera-page').then(c => c.CameraPage)
+      },
+      {
+        path: 'credit-card',
+        loadComponent: () =>
+          import('./pages/credit-card-page/credit-card-page').then(c => c.CreditCardPage)
       }
     ]
   },

@@ -1,6 +1,6 @@
 {
   "name": "rss-angular-libs",
-  "version": "2.2.3",
+  "version": "2.3.0",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-angular-libs#readme",
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
-  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio, @rssbr/image-viewer e @rssbr/camera) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
+  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio, @rssbr/image-viewer, @rssbr/camera e @rssbr/credit-card) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
   "keywords": [
     "angular",
     "monorepo",
@@ -23,7 +23,10 @@
     "zoom",
     "camera",
     "webrtc",
+    "credit-card",
+    "payment-form",
     "signals",
+    "signal-forms",
     "typescript-library",
     "reactive-programming",
     "rssbr",
@@ -36,7 +39,7 @@
     "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-libs/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:lib:rss-camera && npm run lint:demo",
+    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:lib:rss-camera && npm run lint:lib:rss-credit-card && npm run lint:demo",
     "lint:demo": "eslint \"src/**/*.ts\"",
     "build:lib:rss-state-store": "ng build rss-state-store",
     "lint:lib:rss-state-store": "eslint \"projects/rss-state-store/src/**/*.ts\"",
@@ -73,7 +76,16 @@
     "test:lib:watch:rss-camera": "ng test rss-camera",
     "test:coverage:rss-camera": "ng test rss-camera --watch=false --coverage",
     "test:coverage:open:rss-camera": "open-cli coverage/rss-camera/index.html",
-    "update-readme:lib:rss-camera": "node scripts/update-readme-version.js rss-camera"
+    "update-readme:lib:rss-camera": "node scripts/update-readme-version.js rss-camera",
+    "build:lib:rss-credit-card": "ng build rss-credit-card",
+    "lint:lib:rss-credit-card": "eslint \"projects/rss-credit-card/src/**/*.ts\"",
+    "pack:lib:rss-credit-card": "npm run build:lib:rss-credit-card && cd dist/rss-credit-card && npm pack --dry-run",
+    "publish:lib:rss-credit-card": "npm run lint:lib:rss-credit-card && npm run test:coverage:rss-credit-card && npm run update-readme:lib:rss-credit-card && npm run build:lib:rss-credit-card && cd dist/rss-credit-card && npm publish --access public --registry=https://registry.npmjs.org/",
+    "test:lib:rss-credit-card": "ng test rss-credit-card --watch=false",
+    "test:lib:watch:rss-credit-card": "ng test rss-credit-card",
+    "test:coverage:rss-credit-card": "ng test rss-credit-card --watch=false --coverage",
+    "test:coverage:open:rss-credit-card": "open-cli coverage/rss-credit-card/index.html",
+    "update-readme:lib:rss-credit-card": "node scripts/update-readme-version.js rss-credit-card"
   },
   "prettier": {
     "printWidth": 100,

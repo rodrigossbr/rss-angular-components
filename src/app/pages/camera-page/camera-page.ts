@@ -9,7 +9,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { form, FormField, required } from '@angular/forms/signals';
 import { AudioPlayerService, SynthSound } from 'rss-audio';
 import {
   RSS_CAMERA_OVERLAY_SPECS,
@@ -25,6 +27,8 @@ import { CodeSnippet } from '../../shared/components/code-snippet/code-snippet';
 import { JsonSection } from '../../shared/components/json-section/json-section';
 import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 
+type CameraFormMode = 'signal-forms' | 'reactive-forms';
+
 type CameraEvent =
   | { readonly kind: 'initial' }
   | { readonly kind: 'shutter' }
@@ -39,13 +43,17 @@ type CameraEvent =
   | { readonly kind: 'downloadStarted'; readonly filename: string }
   | { readonly kind: 'sampleApplied' }
   | { readonly kind: 'customCleared' }
-  | { readonly kind: 'galleryCleared' };
+  | { readonly kind: 'galleryCleared' }
+  | { readonly kind: 'signalSubmitted'; readonly fullName: string; readonly overlay: RssCameraOverlay }
+  | { readonly kind: 'reactiveSubmitted'; readonly fullName: string; readonly overlay: RssCameraOverlay };
 
 @Component({
   selector: 'app-camera-page',
   imports: [
     NgOptimizedImage,
     FormsModule,
+    ReactiveFormsModule,
+    FormField,
     RssCameraComponent,
     RssImageViewerComponent,
     CodeSnippet,
@@ -74,6 +82,64 @@ export class CameraPage {
   protected readonly simulatedActive = signal<boolean>(false);
   protected readonly captures = signal<readonly RssCameraCapture[]>([]);
   protected readonly selectedCaptureIndex = signal<number>(0);
+  protected readonly formMode = signal<CameraFormMode>('signal-forms');
+
+  // Angular 21 Signal Forms (@angular/forms/signals)
+  protected readonly kycSignalModel = signal<{
+    readonly fullName: string;
+    readonly documentOverlay: RssCameraOverlay;
+    readonly photoDataUrl: string;
+  }>({
+    fullName: 'Rodrigo S. Santos',
+    documentOverlay: 'cnh',
+    photoDataUrl: '',
+  });
+
+  protected readonly kycSignalForm = form(this.kycSignalModel, (f) => {
+    required(f.fullName);
+    required(f.photoDataUrl);
+  });
+
+  // Angular Reactive Forms (@angular/forms)
+  protected readonly kycReactiveForm = new FormGroup({
+    fullName: new FormControl('Rodrigo S. Santos', {
+      nonNullable: true,
+      validators: [(control) => Validators.required(control)],
+    }),
+    documentOverlay: new FormControl<RssCameraOverlay>('cnh', { nonNullable: true }),
+    photoDataUrl: new FormControl('', {
+      nonNullable: true,
+      validators: [(control) => Validators.required(control)],
+    }),
+  });
+
+  private readonly kycReactiveValue = toSignal(this.kycReactiveForm.valueChanges, {
+    initialValue: this.kycReactiveForm.getRawValue(),
+  });
+
+  private readonly kycReactiveStatus = toSignal(this.kycReactiveForm.statusChanges, {
+    initialValue: this.kycReactiveForm.status,
+  });
+
+  protected readonly kycDocOptions: readonly RssCameraOverlay[] = [
+    'cnh',
+    'document',
+    'passport',
+    'card',
+    'selfie-document',
+  ];
+
+  protected readonly boundPhotoDataUrl = computed<string>(() =>
+    this.formMode() === 'signal-forms'
+      ? this.kycSignalModel().photoDataUrl
+      : (this.kycReactiveValue().photoDataUrl ?? ''),
+  );
+
+  protected readonly isKycFormValid = computed<boolean>(() =>
+    this.formMode() === 'signal-forms'
+      ? this.kycSignalForm().valid()
+      : this.kycReactiveStatus() === 'VALID',
+  );
 
   private readonly eventState = signal<CameraEvent>({ kind: 'initial' });
   protected readonly lastEvent = computed<string>(() => {
@@ -106,6 +172,10 @@ export class CameraPage {
         return t.evtCustomCleared;
       case 'galleryCleared':
         return t.evtGalleryCleared;
+      case 'signalSubmitted':
+        return `${t.evtSignalSubmitted} ${evt.fullName} (${evt.overlay})`;
+      case 'reactiveSubmitted':
+        return `${t.evtReactiveSubmitted} ${evt.fullName} (${evt.overlay})`;
       default:
         return t.initialEvent;
     }
@@ -190,6 +260,9 @@ export class CameraPage {
     shutterSoundEnabled: this.shutterSoundEnabled(),
     simulatedStream: this.simulatedActive(),
     capturedCount: this.captures().length,
+    formMode: this.formMode(),
+    kycFormValid: this.isKycFormValid(),
+    kycHasPhoto: this.boundPhotoDataUrl().length > 0,
   }));
 
   protected readonly componentSnippet = `import { Component, signal } from '@angular/core';
@@ -216,6 +289,97 @@ export class DocumentCaptureComponent {
 
   protected onCaptured(shot: RssCameraCapture): void {
     console.log('Photo ready:', shot.width, shot.height, shot.blob);
+  }
+}`;
+
+  protected readonly signalFormsSnippet = `import { Component, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
+import { RssCameraCapture, RssCameraComponent, RssCameraOverlay } from '@rssbr/camera';
+
+@Component({
+  selector: 'app-kyc-signal-form',
+  imports: [FormField, RssCameraComponent],
+  template: \`
+    <rss-camera
+      [overlay]="model().documentOverlay"
+      (captured)="onCaptured($event)"
+    />
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <input type="text" [formField]="kycForm.fullName" />
+      <select [formField]="kycForm.documentOverlay">
+        <option value="cnh">CNH / Driver License</option>
+        <option value="passport">Passport</option>
+      </select>
+      <button type="submit" [disabled]="!kycForm().valid()">Submit KYC</button>
+    </form>
+  \`,
+})
+export class KycSignalFormComponent {
+  protected readonly model = signal({
+    fullName: 'Rodrigo S. Santos',
+    documentOverlay: 'cnh' as RssCameraOverlay,
+    photoDataUrl: '',
+  });
+
+  protected readonly kycForm = form(this.model, (f) => {
+    required(f.fullName);
+    required(f.photoDataUrl);
+  });
+
+  protected onCaptured(shot: RssCameraCapture): void {
+    this.kycForm.photoDataUrl().value.set(shot.dataUrl);
+  }
+
+  protected onSubmit(event: Event): void {
+    event.preventDefault();
+    if (this.kycForm().valid()) console.log(this.model());
+  }
+}`;
+
+  protected readonly reactiveFormsSnippet = `import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RssCameraCapture, RssCameraComponent, RssCameraOverlay } from '@rssbr/camera';
+
+@Component({
+  selector: 'app-kyc-reactive-form',
+  imports: [ReactiveFormsModule, RssCameraComponent],
+  template: \`
+    <rss-camera
+      [overlay]="kycForm.controls.documentOverlay.value"
+      (captured)="onCaptured($event)"
+    />
+
+    <form [formGroup]="kycForm" (ngSubmit)="onSubmit()">
+      <input type="text" formControlName="fullName" />
+      <select formControlName="documentOverlay">
+        <option value="cnh">CNH / Driver License</option>
+        <option value="passport">Passport</option>
+      </select>
+      <button type="submit" [disabled]="kycForm.invalid">Submit KYC</button>
+    </form>
+  \`,
+})
+export class KycReactiveFormComponent {
+  protected readonly kycForm = new FormGroup({
+    fullName: new FormControl('Rodrigo S. Santos', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    documentOverlay: new FormControl<RssCameraOverlay>('cnh', { nonNullable: true }),
+    photoDataUrl: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
+
+  protected onCaptured(shot: RssCameraCapture): void {
+    this.kycForm.controls.photoDataUrl.setValue(shot.dataUrl);
+    this.kycForm.controls.photoDataUrl.markAsTouched();
+  }
+
+  protected onSubmit(): void {
+    if (this.kycForm.valid) console.log(this.kycForm.getRawValue());
   }
 }`;
 
@@ -290,6 +454,8 @@ export class HeadlessCameraComponent {
   protected onCaptured(capture: RssCameraCapture): void {
     this.captures.update((list) => [capture, ...list]);
     this.selectedCaptureIndex.set(0);
+    this.kycSignalForm.photoDataUrl().value.set(capture.dataUrl);
+    this.kycReactiveForm.controls.photoDataUrl.setValue(capture.dataUrl);
     this.eventState.set({
       kind: 'confirmed',
       width: capture.width,
@@ -299,6 +465,57 @@ export class HeadlessCameraComponent {
     if (this.fullscreenOpen()) {
       this.closeFullscreen();
     }
+  }
+
+  protected onKycOverlayChange(nextOverlay: RssCameraOverlay): void {
+    this.overlay.set(nextOverlay);
+    this.kycSignalForm.documentOverlay().value.set(nextOverlay);
+    this.kycReactiveForm.controls.documentOverlay.setValue(nextOverlay);
+  }
+
+  protected attachSampleFormPhoto(): void {
+    const sampleDocSvg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">',
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>',
+      '<rect width="320" height="200" rx="16" fill="#0f172a"/>',
+      '<rect x="12" y="12" width="296" height="176" rx="12" fill="none" stroke="url(#g)" stroke-width="3"/>',
+      '<rect x="28" y="42" width="76" height="96" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>',
+      '<circle cx="66" cy="76" r="18" fill="#38bdf8" opacity="0.8"/>',
+      '<rect x="42" y="102" width="48" height="24" rx="10" fill="#38bdf8" opacity="0.5"/>',
+      '<rect x="122" y="52" width="160" height="14" rx="4" fill="#e2e8f0" opacity="0.85"/>',
+      '<rect x="122" y="78" width="128" height="10" rx="4" fill="#94a3b8" opacity="0.7"/>',
+      '<rect x="122" y="102" width="144" height="10" rx="4" fill="#94a3b8" opacity="0.7"/>',
+      '<text x="122" y="154" fill="#10b981" font-family="sans-serif" font-size="13" font-weight="700">KYC VERIFIED SAMPLE</text>',
+      '</svg>',
+    ].join('');
+    const dataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(sampleDocSvg)}`;
+    this.kycSignalForm.photoDataUrl().value.set(dataUrl);
+    this.kycReactiveForm.controls.photoDataUrl.setValue(dataUrl);
+  }
+
+  protected clearFormPhoto(): void {
+    this.kycSignalForm.photoDataUrl().value.set('');
+    this.kycReactiveForm.controls.photoDataUrl.setValue('');
+  }
+
+  protected onSignalKycSubmit(event: Event): void {
+    event.preventDefault();
+    this.kycSignalForm.fullName().markAsTouched();
+    this.kycSignalForm.photoDataUrl().markAsTouched();
+    if (!this.kycSignalForm().valid()) {
+      return;
+    }
+    const { fullName, documentOverlay } = this.kycSignalModel();
+    this.eventState.set({ kind: 'signalSubmitted', fullName, overlay: documentOverlay });
+  }
+
+  protected onReactiveKycSubmit(): void {
+    this.kycReactiveForm.markAllAsTouched();
+    if (this.kycReactiveForm.invalid) {
+      return;
+    }
+    const { fullName, documentOverlay } = this.kycReactiveForm.getRawValue();
+    this.eventState.set({ kind: 'reactiveSubmitted', fullName, overlay: documentOverlay });
   }
 
   protected onCameraError(err: RssCameraError): void {

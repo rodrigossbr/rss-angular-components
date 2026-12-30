@@ -1,0 +1,77 @@
+.demo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.presets-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presets-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--app-text-secondary);
+}
+
+.toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.presets-row {
+  margin-top: 0;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-active {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.chip-danger {
+  border-color: var(--app-danger-border);
+  color: var(--app-danger);
+}
+
+.credit-card-host,
+.standalone-host {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  --rss-cc-border: var(--app-border);
+  --rss-cc-input-bg: var(--app-surface-alt);
+  --rss-cc-surface: var(--app-surface-alt);
+  --rss-cc-text: var(--app-text);
+  --rss-cc-label: var(--app-text-secondary);
+  --rss-cc-accent: var(--app-primary);
+}
+
+.code-examples-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+}

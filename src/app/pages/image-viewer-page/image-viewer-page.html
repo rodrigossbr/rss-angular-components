@@ -138,7 +138,8 @@
     <div class="viewer-host">
       <rss-image-viewer
         [images]="gallery"
-        [(selectedIndex)]="selectedIndex"
+        [selectedIndex]="selectedIndex()"
+        (selectedIndexChange)="onSelectedIndexChange($event)"
         [size]="size()"
         [thumbnailPosition]="thumbnailPosition()"
         [enableMagnifier]="enableMagnifier()"
@@ -151,6 +152,162 @@
         (lightboxClosed)="onLightboxClosed()"
       />
     </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.formsHeading }}</h3>
+        <small class="subtitle">{{ t.formsSubtitle }}</small>
+      </div>
+      <span class="badge" [class.active]="isProductFormValid()">
+        {{ isProductFormValid() ? common.formValidBadge : common.formInvalidBadge }}
+      </span>
+    </div>
+
+    <div class="forms-mode-tabs" role="tablist">
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'signal-forms'"
+        (click)="formMode.set('signal-forms')"
+      >
+        {{ common.signalFormsTab }}
+      </button>
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'reactive-forms'"
+        (click)="formMode.set('reactive-forms')"
+      >
+        {{ common.reactiveFormsTab }}
+      </button>
+    </div>
+
+    <div class="forms-demo-preview">
+      <img [src]="activeCoverItem().src" [alt]="activeCoverItem().alt ?? ''" />
+      <div>
+        <strong>{{ t.selectedCoverPrefix }} {{ activeCoverItem().title }}</strong>
+        <small>{{ activeCoverItem().src }}</small>
+      </div>
+    </div>
+
+    @if (formMode() === 'signal-forms') {
+      <form (submit)="onSignalProductSubmit($event)" novalidate>
+        <div class="forms-demo-grid">
+          <div class="forms-demo-field">
+            <label for="iv-sf-name">{{ t.productNameLabel }} (<code>[formField]</code>)</label>
+            <input
+              id="iv-sf-name"
+              type="text"
+              [formField]="productSignalForm.productName"
+              [class.is-invalid]="
+                productSignalForm.productName().touched() &&
+                productSignalForm.productName().invalid()
+              "
+            />
+            @if (
+              productSignalForm.productName().touched() &&
+              productSignalForm.productName().invalid()
+            ) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="iv-sf-sku">{{ t.skuLabel }}</label>
+            <input
+              id="iv-sf-sku"
+              type="text"
+              [formField]="productSignalForm.sku"
+              [class.is-invalid]="
+                productSignalForm.sku().touched() && productSignalForm.sku().invalid()
+              "
+            />
+            @if (productSignalForm.sku().touched() && productSignalForm.sku().invalid()) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="iv-sf-cover">{{ t.coverPhotoLabel }}</label>
+            <select
+              id="iv-sf-cover"
+              [formField]="productSignalForm.coverImage"
+              (change)="onCoverImageSelect(productSignalModel().coverImage)"
+            >
+              @for (item of gallery; track item.src) {
+                <option [value]="item.src">{{ item.title }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="forms-demo-footer">
+          <span class="subtitle"><code>&#64;angular/forms/signals</code></span>
+          <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+        </div>
+      </form>
+    } @else {
+      <form [formGroup]="productReactiveForm" (ngSubmit)="onReactiveProductSubmit()" novalidate>
+        <div class="forms-demo-grid">
+          <div class="forms-demo-field">
+            <label for="iv-rf-name">{{ t.productNameLabel }} (<code>formControlName</code>)</label>
+            <input
+              id="iv-rf-name"
+              type="text"
+              formControlName="productName"
+              [class.is-invalid]="
+                productReactiveForm.controls.productName.touched &&
+                productReactiveForm.controls.productName.invalid
+              "
+            />
+            @if (
+              productReactiveForm.controls.productName.touched &&
+              productReactiveForm.controls.productName.invalid
+            ) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="iv-rf-sku">{{ t.skuLabel }}</label>
+            <input
+              id="iv-rf-sku"
+              type="text"
+              formControlName="sku"
+              [class.is-invalid]="
+                productReactiveForm.controls.sku.touched &&
+                productReactiveForm.controls.sku.invalid
+              "
+            />
+            @if (
+              productReactiveForm.controls.sku.touched && productReactiveForm.controls.sku.invalid
+            ) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="iv-rf-cover">{{ t.coverPhotoLabel }}</label>
+            <select
+              id="iv-rf-cover"
+              formControlName="coverImage"
+              (change)="onCoverImageSelect(productReactiveForm.controls.coverImage.value)"
+            >
+              @for (item of gallery; track item.src) {
+                <option [value]="item.src">{{ item.title }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="forms-demo-footer">
+          <span class="subtitle"><code>ReactiveFormsModule</code></span>
+          <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+        </div>
+      </form>
+    }
   </section>
 
   <section class="card-preview">
@@ -227,6 +384,8 @@
   <section class="code-examples-section">
     <h3>{{ common.codeExamples }}</h3>
     <app-code-snippet [title]="t.snippetUsageTitle" [code]="usageSnippet" />
+    <app-code-snippet [title]="t.snippetSignalFormsTitle" [code]="signalFormsSnippet" />
+    <app-code-snippet [title]="t.snippetReactiveFormsTitle" [code]="reactiveFormsSnippet" />
     <app-code-snippet [title]="t.snippetDragTitle" [code]="draggableSnippet" />
   </section>
 </div>

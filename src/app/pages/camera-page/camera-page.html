@@ -239,6 +239,151 @@
     </div>
   </section>
 
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.formsHeading }}</h3>
+        <small class="subtitle">{{ t.formsSubtitle }}</small>
+      </div>
+      <span class="badge" [class.active]="isKycFormValid()">
+        {{ isKycFormValid() ? common.formValidBadge : common.formInvalidBadge }}
+      </span>
+    </div>
+
+    <div class="forms-mode-tabs" role="tablist">
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'signal-forms'"
+        (click)="formMode.set('signal-forms')"
+      >
+        {{ common.signalFormsTab }}
+      </button>
+      <button
+        type="button"
+        class="btn-action"
+        [class.selected]="formMode() === 'reactive-forms'"
+        (click)="formMode.set('reactive-forms')"
+      >
+        {{ common.reactiveFormsTab }}
+      </button>
+    </div>
+
+    <div class="forms-demo-preview">
+      @if (boundPhotoDataUrl()) {
+        <img [src]="boundPhotoDataUrl()" [alt]="t.photoFieldTitle" />
+      }
+      <div style="flex: 1">
+        <strong>{{ t.photoFieldTitle }}</strong>
+        <small>
+          {{ boundPhotoDataUrl() ? t.photoCapturedStatus : t.photoMissingStatus }}
+        </small>
+      </div>
+      <div class="gallery-actions">
+        @if (!boundPhotoDataUrl()) {
+          <button type="button" class="action-pill primary" (click)="attachSampleFormPhoto()">
+            {{ t.attachSamplePhotoBtn }}
+          </button>
+        } @else {
+          <button type="button" class="action-pill" (click)="clearFormPhoto()">
+            {{ t.clearPhotoBtn }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (formMode() === 'signal-forms') {
+      <form (submit)="onSignalKycSubmit($event)" novalidate>
+        <div class="forms-demo-grid">
+          <div class="forms-demo-field">
+            <label for="cam-sf-name">{{ t.fullNameLabel }} (<code>[formField]</code>)</label>
+            <input
+              id="cam-sf-name"
+              type="text"
+              [formField]="kycSignalForm.fullName"
+              [class.is-invalid]="
+                kycSignalForm.fullName().touched() && kycSignalForm.fullName().invalid()
+              "
+            />
+            @if (kycSignalForm.fullName().touched() && kycSignalForm.fullName().invalid()) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="cam-sf-doc">{{ t.docTypeLabel }}</label>
+            <select
+              id="cam-sf-doc"
+              [formField]="kycSignalForm.documentOverlay"
+              (change)="onKycOverlayChange(kycSignalModel().documentOverlay)"
+            >
+              @for (doc of kycDocOptions; track doc) {
+                <option [value]="doc">{{ doc }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (kycSignalForm.photoDataUrl().touched() && kycSignalForm.photoDataUrl().invalid()) {
+          <p class="forms-demo-error" style="margin: 0 0 12px">{{ common.requiredFieldErr }}</p>
+        }
+
+        <div class="forms-demo-footer">
+          <span class="subtitle"><code>&#64;angular/forms/signals</code></span>
+          <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+        </div>
+      </form>
+    } @else {
+      <form [formGroup]="kycReactiveForm" (ngSubmit)="onReactiveKycSubmit()" novalidate>
+        <div class="forms-demo-grid">
+          <div class="forms-demo-field">
+            <label for="cam-rf-name">{{ t.fullNameLabel }} (<code>formControlName</code>)</label>
+            <input
+              id="cam-rf-name"
+              type="text"
+              formControlName="fullName"
+              [class.is-invalid]="
+                kycReactiveForm.controls.fullName.touched &&
+                kycReactiveForm.controls.fullName.invalid
+              "
+            />
+            @if (
+              kycReactiveForm.controls.fullName.touched &&
+              kycReactiveForm.controls.fullName.invalid
+            ) {
+              <span class="forms-demo-error">{{ common.requiredFieldErr }}</span>
+            }
+          </div>
+
+          <div class="forms-demo-field">
+            <label for="cam-rf-doc">{{ t.docTypeLabel }}</label>
+            <select
+              id="cam-rf-doc"
+              formControlName="documentOverlay"
+              (change)="onKycOverlayChange(kycReactiveForm.controls.documentOverlay.value)"
+            >
+              @for (doc of kycDocOptions; track doc) {
+                <option [value]="doc">{{ doc }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (
+          kycReactiveForm.controls.photoDataUrl.touched &&
+          kycReactiveForm.controls.photoDataUrl.invalid
+        ) {
+          <p class="forms-demo-error" style="margin: 0 0 12px">{{ common.requiredFieldErr }}</p>
+        }
+
+        <div class="forms-demo-footer">
+          <span class="subtitle"><code>ReactiveFormsModule</code></span>
+          <button type="submit" class="btn-primary">{{ common.submitFormBtn }}</button>
+        </div>
+      </form>
+    }
+  </section>
+
   @if (fullscreenOpen()) {
     <rss-camera
       #fullscreenCameraCmp
@@ -296,6 +441,8 @@
   <section class="code-examples-section">
     <h3>{{ common.codeExamples }}</h3>
     <app-code-snippet [title]="t.snippetComponentTitle" [code]="componentSnippet" />
+    <app-code-snippet [title]="t.snippetSignalFormsTitle" [code]="signalFormsSnippet" />
+    <app-code-snippet [title]="t.snippetReactiveFormsTitle" [code]="reactiveFormsSnippet" />
     <app-code-snippet [title]="t.snippetCustomTitle" [code]="customOverlaySnippet" />
     <app-code-snippet [title]="t.snippetServiceTitle" [code]="serviceSnippet" />
   </section>

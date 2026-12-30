@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
+import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
@@ -83,6 +84,18 @@ export class WelcomePage {
         installCmd: 'npm install @rssbr/camera',
         summary: libs.camera.summary,
         highlights: libs.camera.highlights,
+      },
+      {
+        id: 'credit-card',
+        title: 'Credit Card',
+        packageName: '@rssbr/credit-card',
+        version: creditCardPkg.version,
+        icon: 'img/credit-card-icon.png',
+        route: '/credit-card',
+        npmUrl: 'https://www.npmjs.com/package/@rssbr/credit-card',
+        installCmd: 'npm install @rssbr/credit-card',
+        summary: libs.creditCard.summary,
+        highlights: libs.creditCard.highlights,
       },
     ];
   });

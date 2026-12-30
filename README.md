@@ -23,6 +23,7 @@
 | [**`rss-audio`**](./projects/rss-audio/README.md) | `1.0.3` | [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/audio?lang=en)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/audio-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/audio)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-audio/README.md) | Zero-dependency SSR-safe Angular audio & Web Audio API synthesizer with Signals, global mute/volume sync, throttling, and built-in presets (Angular 17+). |
 | [**`rss-image-viewer`**](./projects/rss-image-viewer/README.md) | `1.0.4` | [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/image-viewer?lang=en)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-image-viewer/README.md) | Zero-dependency SSR-safe Angular image gallery, configurable hover magnifier (`magnifierPosition`), fullscreen lightbox, 90° rotation, 60 FPS pointer pan, and `cdkDrag`-style `[rssDraggable]` directive (Angular 17+). |
 | [**`rss-camera`**](./projects/rss-camera/README.md) | `1.0.2` | [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera?lang=en)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-camera/README.md) | Zero-dependency SSR-safe Angular WebRTC camera & fullscreen capture library with Signals, front/rear switching, 11 proportional overlays + custom `overlayUrl`/`ng-content`, countdown timer, torch, and Canvas processing (Angular 17+). |
+| [**`rss-credit-card`**](./projects/rss-credit-card/README.md) | `1.0.0` | [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/credit-card?lang=en)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/credit--card-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/credit-card)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-credit-card/README.md) | Zero-dependency SSR-safe Angular 3D credit card preview & payment form with Signals, automatic brand detection & dynamic themes (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), smooth CVV flip, native masks, Luhn validation, and `ControlValueAccessor` (Angular 17+). |
 
 ## 📂 Workspace Structure
 
@@ -33,6 +34,7 @@ The project is organized to separate infrastructure libraries from demonstration
 * [**`rss-audio`**](./projects/rss-audio/README.md): Zero-dependency audio playback and Web Audio API synthesizer library available in the `@rssbr` scope.
 * [**`rss-image-viewer`**](./projects/rss-image-viewer/README.md): Zero-dependency image viewer, hover magnifier, and fullscreen lightbox library available in the `@rssbr` scope.
 * [**`rss-camera`**](./projects/rss-camera/README.md): Zero-dependency WebRTC camera and fullscreen capture library with SVG overlays and Canvas processing available in the `@rssbr` scope.
+* [**`rss-credit-card`**](./projects/rss-credit-card/README.md): Zero-dependency 3D credit card preview and plug-and-play payment form with dynamic brand themes, CVV flip, Luhn validation, and `ControlValueAccessor` available in the `@rssbr` scope.
 
 ### 🖥️ Demo Application (`/src/app`)
 * **`pages/`**: Pages dedicated to testing functionalities in real-time.
@@ -40,6 +42,7 @@ The project is organized to separate infrastructure libraries from demonstration
   * `audio-page`: Interactive Web Audio soundboard, volume/mute controls, and custom synth playground.
   * `image-viewer-page`: Interactive gallery, hover magnifier lens, lightbox, and `[rssDraggable]` playground.
   * `camera-page`: Interactive WebRTC camera & simulated stream playground integrated with `@rssbr/audio` and `@rssbr/image-viewer`.
+  * `credit-card-page`: Interactive 3D credit card & payment form playground with one-click Luhn-valid test presets for all supported brands.
   * `home-page` / `welcome-page`: Initial navigation interfaces.
 * **`shared/`**: Reusable support components within the demo, such as `json-section`.
 
@@ -77,6 +80,7 @@ npm run test:coverage:rss-state-store
 npm run test:coverage:rss-audio
 npm run test:coverage:rss-image-viewer
 npm run test:coverage:rss-camera
+npm run test:coverage:rss-credit-card
 
 # Run all workspace tests (demo app + libraries)
 npx ng test --watch=false
@@ -86,6 +90,7 @@ npm run build:lib:rss-state-store
 npm run build:lib:rss-audio
 npm run build:lib:rss-image-viewer
 npm run build:lib:rss-camera
+npm run build:lib:rss-credit-card
 ```
 
 <div align="center">

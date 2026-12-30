@@ -6,6 +6,7 @@ import { filter, map, startWith } from 'rxjs';
 import rootPkg from '../../../../package.json';
 import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
+import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
@@ -74,6 +75,14 @@ export class HomePage {
       version: cameraPkg.version,
       icon: 'img/camera-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/camera',
+    },
+    {
+      path: '/credit-card',
+      title: 'Credit Card',
+      packageName: '@rssbr/credit-card',
+      version: creditCardPkg.version,
+      icon: 'img/credit-card-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/credit-card',
     },
   ];
 
