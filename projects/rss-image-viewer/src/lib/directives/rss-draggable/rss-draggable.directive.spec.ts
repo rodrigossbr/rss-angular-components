@@ -1,7 +1,7 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { RssDragAxis, RssDragEvent, RssPoint } from '../../models/image-viewer.models';
+import { RssDragAxis, RssDragEvent, RssPoint } from '../../models';
 import { RssDraggableHandleDirective } from './rss-draggable-handle.directive';
 import { RssDraggableDirective } from './rss-draggable.directive';
 

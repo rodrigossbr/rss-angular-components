@@ -38,6 +38,9 @@ jobs:
       - name: Lint @rssbr/credit-card
         run: npm run lint:lib:rss-credit-card
 
+      - name: Lint @rssbr/i18n-translate
+        run: npm run lint:lib:rss-i18n-translate
+
       - name: Lint demo application
         run: npm run lint:demo
 
@@ -55,6 +58,9 @@ jobs:
 
       - name: Run @rssbr/credit-card tests with coverage
         run: npm run test:coverage:rss-credit-card
+
+      - name: Run @rssbr/i18n-translate tests with coverage
+        run: npm run test:coverage:rss-i18n-translate
 
       - name: Run Angular workspace tests (demo + libraries)
         run: npx ng test --watch=false
@@ -74,6 +80,9 @@ jobs:
       - name: Build @rssbr/credit-card
         run: npm run build:lib:rss-credit-card
 
+      - name: Build @rssbr/i18n-translate
+        run: npm run build:lib:rss-i18n-translate
+
       - name: Verify npm package tarballs
         run: |
           (cd dist/rss-state-store && npm pack --dry-run)
@@ -81,6 +90,7 @@ jobs:
           (cd dist/rss-image-viewer && npm pack --dry-run)
           (cd dist/rss-camera && npm pack --dry-run)
           (cd dist/rss-credit-card && npm pack --dry-run)
+          (cd dist/rss-i18n-translate && npm pack --dry-run)
 
       - name: Build demo application
         run: npm run build

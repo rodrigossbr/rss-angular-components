@@ -5,7 +5,7 @@ import {
   RssCardBrandTheme,
   RssCardField,
   RssCreditCardLabels,
-} from '../../models/credit-card.models';
+} from '../../models';
 import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 
 @Component({

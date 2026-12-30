@@ -7,7 +7,7 @@ import {
   EMPTY_CREDIT_CARD_VALUE,
   RSS_CREDIT_CARD_LABELS_PT,
   RssCreditCardValue,
-} from '../../models/credit-card.models';
+} from '../../models';
 import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 import { RssCreditCardFormComponent } from './rss-credit-card-form.component';
 

@@ -8,7 +8,7 @@ import {
   RssCameraOrientation,
   RssCameraStartOptions,
   RssCameraStatus,
-} from '../../models/camera.models';
+} from '../../models';
 
 interface ExtendedTrackCapabilities extends MediaTrackCapabilities {
   torch?: boolean;

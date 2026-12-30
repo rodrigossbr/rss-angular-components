@@ -1,0 +1,43 @@
+{
+  "name": "@rssbr/i18n-translate",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-i18n-translate#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
+    "directory": "projects/rss-i18n-translate"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular internationalization (i18n) library powered by Signals, per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, flat & nested key-value maps, {{param}} interpolation, fallback, URL/storage persistence, cross-tab sync, and standalone | i18nTranslate pipe.",
+  "keywords": [
+    "angular",
+    "i18n",
+    "i18n-translate",
+    "internationalization",
+    "localization",
+    "l10n",
+    "translate",
+    "signals",
+    "zoneless",
+    "ssr",
+    "zero-dependency",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

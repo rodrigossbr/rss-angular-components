@@ -23,7 +23,7 @@ import {
   RssCameraFacingMode,
   RssCameraImageFormat,
   RssCameraOverlay,
-} from '../../models/camera.models';
+} from '../../models';
 import { RssCameraService } from '../../services/rss-camera/rss-camera.service';
 import { RssImageProcessorService } from '../../services/rss-image-processor/rss-image-processor.service';
 import { RssCameraOverlayComponent } from '../rss-camera-overlay/rss-camera-overlay.component';

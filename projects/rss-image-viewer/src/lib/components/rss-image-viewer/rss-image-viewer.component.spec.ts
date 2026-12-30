@@ -1,7 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { RssImageItem } from '../../models/image-viewer.models';
+import { RssImageItem } from '../../models';
 import { RssImageViewerComponent } from './rss-image-viewer.component';
 
 const IMAGES: readonly RssImageItem[] = [

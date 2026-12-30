@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RssDraggableDirective } from '../../directives/rss-draggable/rss-draggable.directive';
-import { RssImageItem, RssPoint } from '../../models/image-viewer.models';
+import { RssImageItem, RssPoint } from '../../models';
 import { RssZoomControlsComponent } from '../rss-zoom-controls/rss-zoom-controls.component';
 
 @Component({

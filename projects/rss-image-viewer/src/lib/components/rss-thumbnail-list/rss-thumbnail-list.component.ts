@@ -8,7 +8,7 @@ import {
   output,
   viewChildren,
 } from '@angular/core';
-import { RssImageItem } from '../../models/image-viewer.models';
+import { RssImageItem } from '../../models';
 
 @Component({
   selector: 'rss-thumbnail-list',

@@ -28,7 +28,7 @@ import {
   RssCreditCardLayout,
   RssCreditCardValidation,
   RssCreditCardValue,
-} from '../../models/credit-card.models';
+} from '../../models';
 import { RssCreditCardUtils } from '../../utils/credit-card.utils';
 import { RssCreditCardComponent } from '../rss-credit-card/rss-credit-card.component';
 

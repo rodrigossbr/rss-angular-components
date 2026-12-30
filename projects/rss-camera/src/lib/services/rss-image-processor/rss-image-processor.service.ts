@@ -5,7 +5,7 @@ import {
   RssCameraCapture,
   RssCameraCaptureOptions,
   RssCameraImageFormat,
-} from '../../models/camera.models';
+} from '../../models';
 
 export interface RssComputedCrop {
   readonly sx: number;

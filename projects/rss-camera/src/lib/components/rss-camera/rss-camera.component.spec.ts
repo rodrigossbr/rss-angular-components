@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { RssCameraCapture } from '../../models/camera.models';
+import { RssCameraCapture } from '../../models';
 import { RssImageProcessorService } from '../../services/rss-image-processor/rss-image-processor.service';
 import { RssCameraComponent } from './rss-camera.component';
 

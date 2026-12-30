@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { RSS_CREDIT_CARD_LABELS_PT, RssCardBrand } from '../../models/credit-card.models';
+import { RSS_CREDIT_CARD_LABELS_PT, RssCardBrand } from '../../models';
 import { RssCreditCardComponent } from './rss-credit-card.component';
 
 describe('RssCreditCardComponent', () => {

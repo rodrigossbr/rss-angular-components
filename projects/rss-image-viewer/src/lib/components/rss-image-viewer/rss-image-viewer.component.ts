@@ -19,7 +19,7 @@ import {
   RssMagnifierPosition,
   RssPoint,
   RssThumbnailPosition,
-} from '../../models/image-viewer.models';
+} from '../../models';
 import { RssImageLightboxComponent } from '../rss-image-lightbox/rss-image-lightbox.component';
 import { RssThumbnailListComponent } from '../rss-thumbnail-list/rss-thumbnail-list.component';
 

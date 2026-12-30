@@ -5,7 +5,7 @@ import {
   RssCreditCardErrors,
   RssCreditCardValidation,
   RssCreditCardValue,
-} from '../models/credit-card.models';
+} from '../models';
 
 export class RssCreditCardUtils {
   private static readonly ELO_BIN_RANGES: readonly (readonly [number, number])[] = [

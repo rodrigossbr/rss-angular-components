@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { RssImageItem } from '../../models/image-viewer.models';
+import { RssImageItem } from '../../models';
 import { RssImageLightboxComponent } from './rss-image-lightbox.component';
 
 const GALLERY: readonly RssImageItem[] = [

@@ -51,6 +51,7 @@ export interface PlaygroundDictionary {
       readonly imageViewer: { readonly summary: string; readonly highlights: readonly string[] };
       readonly camera: { readonly summary: string; readonly highlights: readonly string[] };
       readonly creditCard: { readonly summary: string; readonly highlights: readonly string[] };
+      readonly i18nTranslate: { readonly summary: string; readonly highlights: readonly string[] };
     };
   };
   readonly stateStore: {
@@ -372,6 +373,23 @@ export interface PlaygroundDictionary {
     readonly snippetSignalFormsTitle: string;
     readonly snippetReactiveFormsTitle: string;
   };
+  readonly i18nTranslate: {
+    readonly title: string;
+    readonly lead: string;
+    readonly sandboxHeading: string;
+    readonly sandboxSubtitle: string;
+    readonly nextLangBtn: string;
+    readonly nameParamLabel: string;
+    readonly countParamLabel: string;
+    readonly loadedFilesLabel: string;
+    readonly validateIntegrityBtn: string;
+    readonly registerDynamicBtn: string;
+    readonly jsonTitle: string;
+    readonly snippetClassFilesTitle: string;
+    readonly snippetProviderTitle: string;
+    readonly snippetUsageTitle: string;
+    readonly snippetIntegrityTitle: string;
+  };
 }
 
 const pt: PlaygroundDictionary = {
@@ -466,6 +484,11 @@ const pt: PlaygroundDictionary = {
         summary:
           'Cartão de crédito 3D interativo e formulário pronto zero-dependency com Signals, detecção automática de bandeira (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), flip suave no foco do CVV, máscaras nativas, validação Luhn e ControlValueAccessor.',
         highlights: ['Flip 3D + Bandeiras', 'Validação Luhn', 'ControlValueAccessor', 'Zero-Dependency'],
+      },
+      i18nTranslate: {
+        summary:
+          'Internacionalização (i18n) zero-dependency e SSR-safe com Signals, uma classe TypeScript (.i18n.ts) por idioma implementando RssI18nDictionary com lazy code-splitting, interpolação {{param}}, fallback automático, persistência em URL/Storage, sync entre abas e pipe standalone | i18nTranslate.',
+        highlights: ['Classes .ts / Idioma', 'Pipe i18nTranslate', 'Lazy Code-Split', 'Zero-Dependency'],
       },
     },
   },
@@ -803,6 +826,24 @@ const pt: PlaygroundDictionary = {
     snippetSignalFormsTitle: 'Integração com Angular 21 Signal Forms (form() + [formField])',
     snippetReactiveFormsTitle: 'Integração com Angular Reactive Forms (FormGroup + formControlName)',
   },
+  i18nTranslate: {
+    title: '@rssbr/i18n-translate — Demonstração Interativa',
+    lead: 'Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes TypeScript separadas por idioma (RssI18nDictionary) com lazy code-splitting, dicionários flat ou aninhados, interpolação {{param}}, fallback automático, persistência URL/Storage e pipe standalone | i18nTranslate.',
+    sandboxHeading: 'Sandbox ao Vivo — 1 Classe TypeScript por Idioma (pt.i18n.ts, en.i18n.ts, es.i18n.ts)',
+    sandboxSubtitle:
+      'pt.i18n.ts é carregado sincronamente e es.i18n.ts só baixa o chunk na memória quando você clica em ES!',
+    nextLangBtn: '↻ Próximo Idioma (nextLang)',
+    nameParamLabel: 'Parâmetro Nome',
+    countParamLabel: 'Parâmetro Contador',
+    loadedFilesLabel: 'Idiomas carregados em memória',
+    validateIntegrityBtn: '🛡️ Validar Integridade (validateIntegrity)',
+    registerDynamicBtn: '+ Registrar Dicionário em Runtime (registerDictionary)',
+    jsonTitle: 'Estado Reativo Atual & Catálogo Carregado (Signals)',
+    snippetClassFilesTitle: '1. Classes de dicionário separadas por idioma (implements RssI18nDictionary)',
+    snippetProviderTitle: '2. Registro no app.config.ts — Síncrono ou Lazy Code-Splitting (provideRssI18nTranslate)',
+    snippetUsageTitle: '3. Uso no Componente — RssI18nTranslateService + Pipe | i18nTranslate',
+    snippetIntegrityTitle: '4. Validação de Integridade — Chaves Faltantes & Placeholders (Dev + CI)',
+  },
 };
 
 const en: PlaygroundDictionary = {
@@ -897,6 +938,11 @@ const en: PlaygroundDictionary = {
         summary:
           'Zero-dependency, SSR-safe interactive 3D credit card preview and plug-and-play payment form powered by Signals, automatic brand detection & dynamic color themes (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), smooth CVV flip, native masks, Luhn validation, and ControlValueAccessor.',
         highlights: ['3D Flip + Brands', 'Luhn Validation', 'ControlValueAccessor', 'Zero-Dependency'],
+      },
+      i18nTranslate: {
+        summary:
+          'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, {{param}} interpolation, automatic fallback, URL/storage persistence, cross-tab sync, and standalone | i18nTranslate pipe.',
+        highlights: ['.ts Class / Language', 'i18nTranslate Pipe', 'Lazy Code-Split', 'Zero-Dependency'],
       },
     },
   },
@@ -1233,6 +1279,24 @@ const en: PlaygroundDictionary = {
     evtReactiveSubmitted: 'Checkout validated via Reactive Forms:',
     snippetSignalFormsTitle: 'Angular 21 Signal Forms Integration (form() + [formField])',
     snippetReactiveFormsTitle: 'Angular Reactive Forms Integration (FormGroup + formControlName)',
+  },
+  i18nTranslate: {
+    title: '@rssbr/i18n-translate — Interactive Playground',
+    lead: 'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, separate per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, flat or nested dictionaries, {{param}} interpolation, automatic fallback, URL/storage persistence, and standalone | i18nTranslate pipe.',
+    sandboxHeading: 'Live Sandbox — 1 TypeScript Class per Language (pt.i18n.ts, en.i18n.ts, es.i18n.ts)',
+    sandboxSubtitle:
+      'pt.i18n.ts loads synchronously while es.i18n.ts only fetches its lazy JS chunk the first time you click ES!',
+    nextLangBtn: '↻ Next Language (nextLang)',
+    nameParamLabel: 'Name Parameter',
+    countParamLabel: 'Count Parameter',
+    loadedFilesLabel: 'Loaded languages in memory',
+    validateIntegrityBtn: '🛡️ Validate Integrity (validateIntegrity)',
+    registerDynamicBtn: '+ Register Runtime Dictionary (registerDictionary)',
+    jsonTitle: 'Live Reactive State & Loaded Dictionary (Signals)',
+    snippetClassFilesTitle: '1. Per-language dictionary classes (implements RssI18nDictionary)',
+    snippetProviderTitle: '2. Setup in app.config.ts — Sync or Lazy Code-Splitting (provideRssI18nTranslate)',
+    snippetUsageTitle: '3. Component Usage — RssI18nTranslateService + | i18nTranslate Pipe',
+    snippetIntegrityTitle: '4. Dictionary Integrity Check — Missing Keys & Placeholders (Dev + CI)',
   },
 };
 

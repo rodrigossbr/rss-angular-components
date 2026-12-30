@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { RssCameraOverlay } from '../../models/camera.models';
+import { RssCameraOverlay } from '../../models';
 import { RssCameraOverlayComponent } from './rss-camera-overlay.component';
 
 describe('RssCameraOverlayComponent', () => {

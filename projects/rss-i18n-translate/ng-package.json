@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/rss-i18n-translate",
+  "assets": ["./LICENSE"],
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  }
+}

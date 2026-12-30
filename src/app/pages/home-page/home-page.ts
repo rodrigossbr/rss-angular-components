@@ -7,6 +7,7 @@ import rootPkg from '../../../../package.json';
 import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
 import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
+import i18nTranslatePkg from '../../../../projects/rss-i18n-translate/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
@@ -83,6 +84,14 @@ export class HomePage {
       version: creditCardPkg.version,
       icon: 'img/credit-card-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/credit-card',
+    },
+    {
+      path: '/i18n-translate',
+      title: 'i18n Translate',
+      packageName: '@rssbr/i18n-translate',
+      version: i18nTranslatePkg.version,
+      icon: 'img/i18n-translate-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/i18n-translate',
     },
   ];
 

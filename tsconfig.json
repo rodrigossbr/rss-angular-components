@@ -26,6 +26,9 @@
       ],
       "rss-credit-card": [
         "./projects/rss-credit-card/src/public-api.ts"
+      ],
+      "rss-i18n-translate": [
+        "./projects/rss-i18n-translate/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -76,6 +79,12 @@
     },
     {
       "path": "./projects/rss-credit-card/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-i18n-translate/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-i18n-translate/tsconfig.spec.json"
     }
   ]
 }

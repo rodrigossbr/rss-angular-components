@@ -31,6 +31,11 @@ export const routes: Routes = [
         path: 'credit-card',
         loadComponent: () =>
           import('./pages/credit-card-page/credit-card-page').then(c => c.CreditCardPage)
+      },
+      {
+        path: 'i18n-translate',
+        loadComponent: () =>
+          import('./pages/i18n-translate-page/i18n-translate-page').then(c => c.I18nTranslatePage)
       }
     ]
   },

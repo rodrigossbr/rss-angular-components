@@ -44,7 +44,8 @@ describe('WelcomePage', () => {
     expect(el.textContent).toContain('@rssbr/image-viewer');
     expect(el.textContent).toContain('@rssbr/camera');
     expect(el.textContent).toContain('@rssbr/credit-card');
-    expect(el.querySelectorAll('.library-card')).toHaveLength(5);
+    expect(el.textContent).toContain('@rssbr/i18n-translate');
+    expect(el.querySelectorAll('.library-card')).toHaveLength(6);
     expect(el.querySelectorAll('.pillar-card')).toHaveLength(4);
 
     const copyBtn = el.querySelector<HTMLButtonElement>('.copy-btn');

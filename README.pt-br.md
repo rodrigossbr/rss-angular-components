@@ -24,6 +24,7 @@
 | [**`rss-image-viewer`**](./projects/rss-image-viewer/README.pt-br.md) | `1.0.4` | [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/image-viewer?lang=pt)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/image--viewer-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/image-viewer)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-image-viewer/README.pt-br.md) | Visualizador de imagens e lightbox zero-dependency e SSR-safe com Signals, lupa configurável (`magnifierPosition`), miniaturas em 5 posições, zoom, rotação 90°, pan 60 FPS e diretiva `[rssDraggable]` estilo `cdkDrag` (Angular 17+). |
 | [**`rss-camera`**](./projects/rss-camera/README.pt-br.md) | `1.0.2` | [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera?lang=pt)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-camera/README.pt-br.md) | Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca frontal/traseira, 11 molduras proporcionais + overlays cadastráveis (`overlayUrl`/`ng-content`), temporizador, lanterna e Canvas (Angular 17+). |
 | [**`rss-credit-card`**](./projects/rss-credit-card/README.pt-br.md) | `1.0.1` | [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/credit-card?lang=pt)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/credit--card-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/credit-card)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-credit-card/README.pt-br.md) | Cartão de crédito 3D interativo e formulário de pagamento zero-dependency e SSR-safe com Signals, detecção automática de bandeira e cores dinâmicas (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), flip suave no CVV, máscaras nativas, validação Luhn e `ControlValueAccessor` (Angular 17+). |
+| [**`rss-i18n-translate`**](./projects/rss-i18n-translate/README.pt-br.md) | `1.0.0` | [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/i18n-translate?lang=pt)<br>[![npm](https://img.shields.io/badge/npm-@rssbr/i18n--translate-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/i18n-translate)<br>[![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-i18n-translate/README.pt-br.md) | Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes TypeScript por idioma (`RssI18nDictionary`) com lazy code-splitting, interpolação `{{param}}`, fallback, persistência URL/Storage, sync entre abas e pipe `\| i18nTranslate` (Angular 17+). |
 
 ## 📂 Estrutura do Workspace
 
@@ -35,6 +36,7 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
 * [**`rss-image-viewer`**](./projects/rss-image-viewer/README.pt-br.md): Biblioteca zero-dependency de galeria de imagens, lupa no hover e lightbox em tela cheia disponível no escopo `@rssbr`.
 * [**`rss-camera`**](./projects/rss-camera/README.pt-br.md): Biblioteca zero-dependency de câmera WebRTC inline e tela cheia com overlays SVG e processamento Canvas disponível no escopo `@rssbr`.
 * [**`rss-credit-card`**](./projects/rss-credit-card/README.pt-br.md): Biblioteca zero-dependency de cartão de crédito 3D e formulário de pagamento com temas por bandeira, flip no CVV, validação Luhn e `ControlValueAccessor` disponível no escopo `@rssbr`.
+* [**`rss-i18n-translate`**](./projects/rss-i18n-translate/README.pt-br.md): Biblioteca zero-dependency de internacionalização (i18n) com Signals, classes TypeScript por idioma (`RssI18nDictionary`), lazy code-splitting, interpolação, fallback e pipe `| i18nTranslate` disponível no escopo `@rssbr`.
 
 ### 🖥️ Aplicação de Demo (`/src/app`)
 * **`pages/`**: Páginas dedicadas a testar as funcionalidades em tempo real.
@@ -43,6 +45,7 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
   * `image-viewer-page`: Galeria interativa com lupa magnifier no hover, lightbox e sandbox `[rssDraggable]`.
   * `camera-page`: Playground interativo de câmera WebRTC e câmera simulada integrado com `@rssbr/audio` e `@rssbr/image-viewer`.
   * `credit-card-page`: Playground interativo de cartão de crédito 3D e formulário com cartões de teste válidos no Luhn para todas as bandeiras.
+  * `i18n-translate-page`: Playground interativo do `@rssbr/i18n-translate` usando classes TypeScript separadas por idioma (`pt.i18n.ts`, `en.i18n.ts`, `es.i18n.ts`), interpolação ao vivo, fallback, pipe `| i18nTranslate` e registro em runtime.
   * `home-page` / `welcome-page`: Interfaces de navegação inicial.
 * **`shared/`**: Componentes de suporte reutilizáveis dentro da demo como o `json-section`.
 
@@ -81,6 +84,7 @@ npm run test:coverage:rss-audio
 npm run test:coverage:rss-image-viewer
 npm run test:coverage:rss-camera
 npm run test:coverage:rss-credit-card
+npm run test:coverage:rss-i18n-translate
 
 # Executar todos os testes do workspace (app demo + bibliotecas)
 npx ng test --watch=false
@@ -91,6 +95,7 @@ npm run build:lib:rss-audio
 npm run build:lib:rss-image-viewer
 npm run build:lib:rss-camera
 npm run build:lib:rss-credit-card
+npm run build:lib:rss-i18n-translate
 ```
 
 <div align="center">

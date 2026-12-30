@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { RssCameraOverlay } from '../../models/camera.models';
+import { RssCameraOverlay } from '../../models';
 
 @Component({
   selector: 'rss-camera-overlay',

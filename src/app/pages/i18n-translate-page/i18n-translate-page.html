@@ -1,0 +1,131 @@
+@let t = i18n.t().i18nTranslate;
+@let common = i18n.t().common;
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img
+        ngSrc="img/i18n-translate-icon.png"
+        width="44"
+        height="44"
+        priority
+        alt="@rssbr/i18n-translate"
+      />
+      <div>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.sandboxHeading }}</h3>
+        <small class="subtitle">{{ t.sandboxSubtitle }}</small>
+      </div>
+      <span class="badge active">{{ common.zeroDependency }}</span>
+    </div>
+
+    <div class="toggles-row">
+      @for (code of demoI18n.supportedLangs(); track code) {
+        <button
+          type="button"
+          class="btn-action"
+          [class.selected]="demoI18n.lang() === code"
+          (click)="switchDemoLang(code)"
+        >
+          {{ code.toUpperCase() }} (<code>{{ code }}.i18n.ts</code>)
+          @if (demoI18n.isLoaded(code)) {
+            <span class="loaded-dot" aria-hidden="true">●</span>
+          }
+        </button>
+      }
+      <button type="button" class="btn-action" (click)="cycleDemoLang()">
+        {{ t.nextLangBtn }}
+      </button>
+    </div>
+
+    <div class="forms-demo-grid i18n-inputs">
+      <div class="forms-demo-field">
+        <label for="i18n-name">{{ t.nameParamLabel }} (<code>{{ '{{name}}' }}</code>)</label>
+        <input
+          id="i18n-name"
+          type="text"
+          [ngModel]="userName()"
+          (ngModelChange)="userName.set($event)"
+        />
+      </div>
+
+      <div class="forms-demo-field">
+        <label for="i18n-count">{{ t.countParamLabel }} (<code>{{ '{{count}}' }}</code>)</label>
+        <input
+          id="i18n-count"
+          type="number"
+          min="0"
+          [ngModel]="notificationCount()"
+          (ngModelChange)="notificationCount.set(+$event)"
+        />
+      </div>
+    </div>
+
+    <div class="preview-output">
+      <div class="output-row">
+        <span class="output-tag">Pipe <code>| i18nTranslate</code></span>
+        <strong>{{ 'demo.pipeTitle' | i18nTranslate }}</strong>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">Interpolation <code>t()</code></span>
+        <strong>{{
+          demoI18n.t('demo.greeting', { name: userName(), count: notificationCount() })
+        }}</strong>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">Class <code>{{ demoI18n.lang() }}.i18n.ts</code></span>
+        <span>{{ 'demo.description' | i18nTranslate }}</span>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">Nested Key</span>
+        <span>{{ 'nested.status' | i18nTranslate }}</span>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">Fallback → <code>en.i18n.ts</code></span>
+        <span>{{ 'fallback.onlyEn' | i18nTranslate }}</span>
+      </div>
+      @if (customKeyRegistered()) {
+        <div class="output-row runtime-row">
+          <span class="output-tag"><code>registerDictionary()</code></span>
+          <strong>{{ 'runtime.banner' | i18nTranslate }}</strong>
+        </div>
+      }
+    </div>
+
+    <div class="forms-demo-footer">
+      <span class="subtitle">
+        {{ t.loadedFilesLabel }}:
+        <code>{{ demoI18n.loadedLangs().join(', ') }}</code>
+      </span>
+      <div class="toggles-row">
+        <button type="button" class="btn-action" (click)="runIntegrityCheck()">
+          {{ t.validateIntegrityBtn }}
+        </button>
+        <button type="button" class="btn-primary" (click)="registerDynamicKeys()">
+          {{ t.registerDynamicBtn }}
+        </button>
+      </div>
+    </div>
+
+    @if (integritySummary()) {
+      <pre class="integrity-box">{{ integritySummary() }}</pre>
+    }
+  </section>
+
+  <app-json-section [title]="t.jsonTitle" [data]="stateSnapshot()" />
+
+  <section class="code-examples-section">
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetClassFilesTitle" [code]="dictionaryClassSnippet" />
+    <app-code-snippet [title]="t.snippetProviderTitle" [code]="providerSnippet" />
+    <app-code-snippet [title]="t.snippetUsageTitle" [code]="usageSnippet" />
+    <app-code-snippet [title]="t.snippetIntegrityTitle" [code]="integritySnippet" />
+  </section>
+</div>

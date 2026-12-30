@@ -10,7 +10,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { RssDragAxis, RssDragEvent, RssPoint } from '../../models/image-viewer.models';
+import { RssDragAxis, RssDragEvent, RssPoint } from '../../models';
 import { RssDraggableHandleDirective } from './rss-draggable-handle.directive';
 
 @Directive({
