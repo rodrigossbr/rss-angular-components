@@ -190,4 +190,44 @@ describe('RssI18nTranslateUtils', () => {
     const missingRef = RssI18nTranslateUtils.validateDictionaries({ pt: CompletePt }, 'de');
     expect(missingRef.valid).toBe(true);
   });
+
+  it('should resolve plural categories and templates via Intl.PluralRules with safe fallbacks', () => {
+    expect(RssI18nTranslateUtils.resolvePluralCategory(1, 'pt-BR')).toBe('one');
+    expect(RssI18nTranslateUtils.resolvePluralCategory(5, 'pt-BR')).toBe('other');
+    expect(RssI18nTranslateUtils.resolvePluralCategory(1, 'invalid___locale!!!')).toBe('one');
+    expect(RssI18nTranslateUtils.resolvePluralCategory(3, 'invalid___locale!!!')).toBe('other');
+
+    const withZero = {
+      'inbox.zero': 'Nenhuma mensagem',
+      'inbox.one': '1 mensagem',
+      'inbox.other': '{{count}} mensagens',
+    };
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(withZero, 'inbox', 0, 'pt-BR')).toBe(
+      'Nenhuma mensagem',
+    );
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(withZero, 'inbox', 1, 'pt-BR')).toBe(
+      '1 mensagem',
+    );
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(withZero, 'inbox', 7, 'pt-BR')).toBe(
+      '{{count}} mensagens',
+    );
+
+    // Without .zero or .one, falls back to .other cleanly
+    const onlyOther = { 'items.other': '{{count}} items' };
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(onlyOther, 'items', 0, 'en')).toBe(
+      '{{count}} items',
+    );
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(onlyOther, 'items', 1, 'en')).toBe(
+      '{{count}} items',
+    );
+    expect(RssI18nTranslateUtils.resolvePluralTemplate(onlyOther, 'missing', 2, 'en')).toBeUndefined();
+
+    // Compile-time check: RssI18nDotKeys exposes parent plural group key
+    const pluralDict = {
+      inbox: { zero: 'Zero', one: 'One', other: '{{count}} many' },
+    } as const;
+    const pluralParentKey: RssI18nDotKeys<typeof pluralDict> = 'inbox';
+    expect(pluralParentKey).toBe('inbox');
+    expect(RssI18nTranslateUtils.flattenValues(pluralDict)['inbox.zero']).toBe('Zero');
+  });
 });

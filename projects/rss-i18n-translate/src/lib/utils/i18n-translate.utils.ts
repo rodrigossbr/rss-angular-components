@@ -10,12 +10,14 @@ import {
   RssI18nIntegrityReport,
   RssI18nParams,
   RssI18nPlaceholderMismatch,
+  RssI18nPluralCategory,
   RssI18nStaticDictionary,
   RssI18nValues,
 } from '../models';
 
 export class RssI18nTranslateUtils {
   private static readonly PARAM_PATTERN = /\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g;
+  private static readonly PLURAL_RULES_CACHE = new Map<string, Intl.PluralRules>();
 
   public static isStaticDictionary(value: unknown): value is RssI18nStaticDictionary {
     return (
@@ -109,6 +111,47 @@ export class RssI18nTranslateUtils {
       }
       return match;
     });
+  }
+
+  public static resolvePluralCategory(count: number, lang: string): RssI18nPluralCategory {
+    const locale = lang.trim().replace(/_/g, '-') || 'en';
+    try {
+      let rules = RssI18nTranslateUtils.PLURAL_RULES_CACHE.get(locale);
+      if (!rules) {
+        rules = new Intl.PluralRules(locale);
+        RssI18nTranslateUtils.PLURAL_RULES_CACHE.set(locale, rules);
+      }
+      return rules.select(count);
+    } catch {
+      return Math.abs(count) === 1 ? 'one' : 'other';
+    }
+  }
+
+  public static resolvePluralTemplate(
+    catalog: Readonly<Record<string, string>>,
+    key: string,
+    count: number,
+    lang: string,
+  ): string | undefined {
+    if (count === 0) {
+      const zeroKey = `${key}.zero`;
+      if (Object.prototype.hasOwnProperty.call(catalog, zeroKey)) {
+        return catalog[zeroKey];
+      }
+    }
+
+    const category = RssI18nTranslateUtils.resolvePluralCategory(count, lang);
+    const categoryKey = `${key}.${category}`;
+    if (Object.prototype.hasOwnProperty.call(catalog, categoryKey)) {
+      return catalog[categoryKey];
+    }
+
+    const otherKey = `${key}.other`;
+    if (Object.prototype.hasOwnProperty.call(catalog, otherKey)) {
+      return catalog[otherKey];
+    }
+
+    return undefined;
   }
 
   public static resolveSupportedLang(

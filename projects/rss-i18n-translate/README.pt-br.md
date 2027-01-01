@@ -1,11 +1,11 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/rodrigossbr/rss-angular-libs/master/projects/rss-i18n-translate/logo.png" alt="@rssbr/i18n-translate Logo" width="200" />
   <h1>@rssbr/i18n-translate</h1>
-  <p><strong>Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes de dicionário TypeScript por idioma (<code>RssI18nDictionary</code>), lazy code-splitting, interpolação, fallback e pipe <code>| i18nTranslate</code></strong></p>
+  <p><strong>Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes de dicionário TypeScript por idioma (<code>RssI18nDictionary</code>), lazy code-splitting, autocompletar na IDE, pluralização nativa (<code>Intl.PluralRules</code>), validação de integridade e pipe <code>| i18nTranslate</code></strong></p>
 
   <p><a href="https://github.com/rodrigossbr/rss-angular-libs/blob/master/projects/rss-i18n-translate/README.md">Read in English</a></p>
 
-  [![npm version](https://img.shields.io/badge/version-1.0.1-blue?style=flat-square)](https://www.npmjs.com/package/@rssbr/i18n-translate)
+  [![npm version](https://img.shields.io/badge/version-1.1.0-blue?style=flat-square)](https://www.npmjs.com/package/@rssbr/i18n-translate)
   [![npm](https://img.shields.io/badge/npm-@rssbr/i18n--translate-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/i18n-translate)
   [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/i18n-translate?lang=pt)
   [![Angular](https://img.shields.io/badge/Angular-17%2B-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
@@ -17,10 +17,12 @@
 
 ## ✨ Por que usar `@rssbr/i18n-translate`?
 
-- **1 classe TypeScript `.ts` por idioma (`implements RssI18nDictionary`)**: arquitetura 100% OOP com tipagem real, sem precisar de `resolveJsonModule` e sem risco de caminhos quebrados de assets em sub-rotas.
+- **1 classe TypeScript `.ts` por idioma (`implements RssI18nDictionary` ou `static getValues()`)**: arquitetura 100% OOP com tipagem real, sem precisar de `resolveJsonModule` e sem risco de caminhos quebrados de assets em sub-rotas.
 - **Síncrono ou Lazy Code-Splitting**: registre a classe diretamente (`pt: PtDictionary`) para carregamento imediato sem flicker, ou sob demanda via import dinâmico (`en: () => import('./i18n/en.i18n')`) gerando um chunk separado por idioma.
 - **Dicionários Flat ou Aninhados**: aceite `'hud.score': 'Pontos: {{value}}'` ou `{ hud: { score: 'Pontos: {{value}}' } }` — ambos acessados por chave com ponto.
-- **Signals & Zoneless First**: `lang()`, `ready()`, `loading()`, `loadedLangs()`, `supportedLangs()`, `t(key, params?)`, `select(key, params?)` e pipe standalone `| i18nTranslate`.
+- **Autocompletar na IDE & Validação de Integridade**: *module augmentation* opcional em `RssI18nSchema` habilita autocompletar em `| i18nTranslate`, `t()`, `select()` e `hasKey()`; `RssI18nShape` e `assertIntegrity()` detectam chaves faltantes ou placeholders `{{param}}` divergentes em dev e CI.
+- **Pluralização Nativa (`Intl.PluralRules`)**: regras CLDR zero-dependency (`zero`, `one`, `two`, `few`, `many`, `other`) passando `{ count }` — sem sintaxe ICU.
+- **Signals & Zoneless First**: `lang()`, `ready()`, `loading()`, `loadedLangs()`, `supportedLangs()`, `t(key, params?)`, `select(key, params?)`, `hasKey()`, `registerDictionary()` e pipe standalone `| i18nTranslate`.
 - **Detecção Inteligente**: query param `?lang=` → `localStorage`/`sessionStorage` → `navigator.languages` → `defaultLang`, com atualização automática de `<html lang>` e sincronização entre abas.
 - **Zero Dependências & SSR-Safe**: compatível com Angular 17+ (`>=17.0.0 <23.0.0`), `sideEffects: false` e suporte opcional a `basePath` / `loader` customizado para backends REST.
 
@@ -39,7 +41,7 @@ npm install @rssbr/i18n-translate
 ### 1. Crie uma classe `.ts` de dicionário por idioma
 
 ```ts
-// src/app/i18n/pt.i18n.ts
+// src/app/i18n/pt.i18n.ts (suporta objetos aninhados, chaves flat 'hud.score' ou static getValues())
 import { RssI18nDictionary, RssI18nValues } from '@rssbr/i18n-translate';
 
 export default class PtDictionary implements RssI18nDictionary {
@@ -55,6 +57,8 @@ export default class PtDictionary implements RssI18nDictionary {
   }
 }
 ```
+
+> **Dica:** Prefere classe estática sem precisar instanciar? `public static getValues(): RssI18nValues` também é suportado nativamente, assim como chaves *flat* no formato `'hud.score': 'Pontos: {{value}}'`.
 
 ```ts
 // src/app/i18n/en.i18n.ts
@@ -100,21 +104,32 @@ export const appConfig: ApplicationConfig = {
 ### 3. Use nos Componentes e Templates
 
 ```ts
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-hud',
   imports: [RssI18nTranslatePipe],
   template: `
-    <h1>{{ 'home.title' | i18nTranslate }}</h1>
+    <h1>{{ title() }}</h1>
     <p>{{ 'hud.score' | i18nTranslate: { value: score() } }}</p>
+
+    <button (click)="i18n.setLang('pt')">PT</button>
+    <button (click)="i18n.toggleLang('pt', 'en')">PT ↔ EN</button>
     <button (click)="i18n.nextLang()">{{ i18n.lang().toUpperCase() }}</button>
   `,
 })
 export class HudComponent {
   protected readonly i18n = inject(RssI18nTranslateService);
   protected readonly score = signal(1250);
+
+  // Signal<string> reativo vinculado a uma chave específica
+  protected readonly title = this.i18n.select('home.title');
+
+  // Uso de t() e hasKey() dentro de computed() ou serviços TypeScript
+  protected readonly scoreText = computed(() =>
+    this.i18n.hasKey('hud.score') ? this.i18n.t('hud.score', { value: this.score() }) : '',
+  );
 }
 ```
 
@@ -163,6 +178,32 @@ Nos idiomas secundários (`en.i18n.ts`, `es.i18n.ts`), use `RssI18nShape<AppI18n
 
 ---
 
+## 🔢 Pluralização Nativa (`Intl.PluralRules`, Zero-Dependency)
+
+Defina um bloco plural usando as categorias padrão CLDR (`zero`, `one`, `two`, `few`, `many`, `other`) — sem precisar aprender sintaxe ICU:
+
+```ts
+// pt.i18n.ts
+notifications: {
+  zero: 'Nenhuma notificação',
+  one: 'Você tem 1 notificação',
+  other: 'Você tem {{count}} notificações',
+}
+```
+
+Passe `{ count }` no mesmo pipe ou em `t()` (a chave-pai `'notifications'` entra automaticamente no autocompletar do `RssI18nSchema`!):
+
+```html
+<!-- 0 -> "Nenhuma notificação" | 1 -> "Você tem 1 notificação" | 5 -> "Você tem 5 notificações" -->
+<p>{{ 'notifications' | i18nTranslate: { count: total() } }}</p>
+```
+
+- Usa a API nativa **`Intl.PluralRules`** (com cache por locale para máxima performance);
+- Verifica `.zero` quando `count === 0`, aplica `Intl.PluralRules(locale).select(count)` e cai em `.other` como fallback;
+- 100% validado por `RssI18nShape` e `assertIntegrity()`.
+
+---
+
 ## 🛡️ Validação de Integridade dos Dicionários (Runtime + CI)
 
 Detecte automaticamente **chaves faltantes**, **chaves extras/órfãs** e **placeholders `{{param}}` divergentes** entre todas as classes de idioma:
@@ -189,6 +230,60 @@ it('todos os dicionários devem estar íntegros', () => {
 ```
 
 Você também pode chamar `await i18n.validateIntegrity()` no `RssI18nTranslateService` para carregar e comparar todos os idiomas configurados (incluindo os lazy) de uma só vez.
+
+---
+
+## 🌐 Registro em Runtime & Loaders Remotos
+
+Mescle dicionários de módulos *lazy* em tempo de execução, carregue arquivos JSON via HTTP ou busque traduções em qualquer API REST / CMS:
+
+```ts
+import { provideRssI18nTranslate } from '@rssbr/i18n-translate';
+
+// 1. Registrar dicionários dinamicamente em rotas lazy / plugins
+i18n.registerDictionary('pt', CheckoutPtDictionary);
+i18n.registerDictionary('en', CheckoutEnDictionary);
+
+// 2. Carregar arquivos JSON estáticos via HTTP (ex.: public/i18n/pt.json, public/i18n/en.json)
+provideRssI18nTranslate({
+  defaultLang: 'pt',
+  supportedLangs: ['pt', 'en'],
+  basePath: 'i18n',
+});
+
+// 3. Loader assíncrono customizado (API REST, GraphQL ou CMS Headless)
+provideRssI18nTranslate({
+  defaultLang: 'pt',
+  supportedLangs: ['pt', 'en', 'es'],
+  loader: async (lang) => {
+    const res = await fetch(`/api/translations/${lang}`);
+    return res.json();
+  },
+});
+```
+
+---
+
+## 📡 API do Serviço (`RssI18nTranslateService`)
+
+| Membro | Tipo | Descrição |
+| :--- | :---: | :--- |
+| `lang` | `Signal<string>` | Código do idioma ativo no momento. |
+| `ready` | `Signal<boolean>` | `true` quando o catálogo do idioma ativo já está carregado em memória. |
+| `loading` | `Signal<boolean>` | `true` enquanto houver algum carregamento lazy/remoto em andamento. |
+| `loadedLangs` | `Signal<readonly string[]>` | Lista de idiomas já carregados em memória. |
+| `supportedLangs` | `Signal<readonly string[]>` | Lista de idiomas configurados / disponíveis. |
+| `t(key, params?)` | Método | Traduz uma chave (incluindo grupos plurais via `{ count }`) com interpolação `{{param}}` e fallback. |
+| `select(key, params?)` | Método | Retorna um `Signal<string>` reativo vinculado a uma chave de tradução. |
+| `hasKey(key, lang?)` | Método | Retorna `true` se a chave (ou grupo plural via `.other`) existir no idioma ativo ou alvo. |
+| `isLoaded(lang)` | Método | Retorna `true` se o catálogo daquele idioma já estiver em memória. |
+| `setLang(lang)` | Método Async | Altera o idioma, persiste no storage, sincroniza `?lang=` se presente e carrega o catálogo. |
+| `nextLang()` | Método Async | Alterna ciclicamente para o próximo idioma de `supportedLangs()`. |
+| `toggleLang(langA?, langB?)` | Método Async | Alterna entre dois idiomas (padrão: os dois primeiros idiomas suportados). |
+| `ensureLoaded(lang)` | Método Async | Pré-carrega um catálogo lazy/remoto sem trocar o idioma ativo. |
+| `registerDictionary(lang, dict)` | Método | Mescla uma classe de dicionário, classe estática ou objeto simples em `lang` em runtime. |
+| `validateIntegrity(mode?)` | Método Async | Carrega todos os idiomas suportados e valida paridade de chaves e placeholders contra `defaultLang`. |
+| `getLoadedDictionary(lang?)` | Método | Retorna um snapshot `readonly` do catálogo achatado para debug e inspeção. |
 
 ---
 

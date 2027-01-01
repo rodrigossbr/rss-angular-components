@@ -6,5 +6,6 @@ export * from './i18n-integrity-report.model';
 export * from './i18n-key.model';
 export * from './i18n-params.model';
 export * from './i18n-placeholder-mismatch.model';
+export * from './i18n-plural-category.model';
 export * from './i18n-translate-config.model';
 export * from './i18n-values.model';

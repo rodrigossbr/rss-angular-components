@@ -40,6 +40,9 @@
           }
         </button>
       }
+      <button type="button" class="btn-action" (click)="togglePtEn()">
+        {{ t.toggleLangBtn }}
+      </button>
       <button type="button" class="btn-action" (click)="cycleDemoLang()">
         {{ t.nextLangBtn }}
       </button>
@@ -63,7 +66,7 @@
           type="number"
           min="0"
           [ngModel]="notificationCount()"
-          (ngModelChange)="notificationCount.set(+$event)"
+          (ngModelChange)="setNotificationCount(+$event)"
         />
       </div>
     </div>
@@ -84,8 +87,15 @@
         <span>{{ 'demo.description' | i18nTranslate }}</span>
       </div>
       <div class="output-row">
-        <span class="output-tag">Nested Key</span>
-        <span>{{ 'nested.status' | i18nTranslate }}</span>
+        <span class="output-tag">Signal <code>select()</code></span>
+        <span>{{ selectedStatus() }}</span>
+      </div>
+      <div class="output-row">
+        <span class="output-tag">Check <code>hasKey()</code></span>
+        <span>
+          <code>demo.notifications</code>: <strong>{{ demoI18n.hasKey('demo.notifications') }}</strong>
+          · <code>runtime.banner</code>: <strong>{{ demoI18n.hasKey('runtime.banner') }}</strong>
+        </span>
       </div>
       <div class="output-row">
         <span class="output-tag">Fallback → <code>en.i18n.ts</code></span>
@@ -119,6 +129,67 @@
     }
   </section>
 
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.pluralHeading }}</h3>
+        <small class="subtitle">{{ t.pluralSubtitle }}</small>
+      </div>
+      <span class="badge active"><code>Intl.PluralRules</code></span>
+    </div>
+
+    <div class="toggles-row plural-controls">
+      <button
+        type="button"
+        class="btn-action"
+        [disabled]="notificationCount() <= 0"
+        (click)="adjustNotificationCount(-1)"
+      >
+        − 1
+      </button>
+      @for (preset of pluralPresets; track preset) {
+        <button
+          type="button"
+          class="btn-action"
+          [class.selected]="notificationCount() === preset"
+          (click)="setNotificationCount(preset)"
+        >
+          count = {{ preset }}
+        </button>
+      }
+      <button type="button" class="btn-action" (click)="adjustNotificationCount(1)">+ 1</button>
+    </div>
+
+    <div class="plural-highlight">
+      <div class="plural-meta">
+        <span class="plural-pill">
+          {{ t.pluralCategoryLabel }}: <code>{{ activePluralCategory() }}</code>
+        </span>
+        <span class="plural-pill">
+          {{ t.pluralResolvedKeyLabel }}: <code>{{ resolvedPluralKey() }}</code>
+        </span>
+      </div>
+      <strong class="plural-result">
+        {{ 'demo.notifications' | i18nTranslate: { count: notificationCount() } }}
+      </strong>
+    </div>
+
+    <div class="preview-output">
+      <div class="output-row">
+        <span class="output-tag"><code>count: 0</code> → <code>.zero</code></span>
+        <span>{{ 'demo.notifications' | i18nTranslate: { count: 0 } }}</span>
+      </div>
+      <div class="output-row">
+        <span class="output-tag"><code>count: 1</code> → <code>.one</code></span>
+        <span>{{ 'demo.notifications' | i18nTranslate: { count: 1 } }}</span>
+      </div>
+      <div class="output-row">
+        <span class="output-tag"><code>count: 5</code> → <code>.other</code></span>
+        <span>{{ 'demo.notifications' | i18nTranslate: { count: 5 } }}</span>
+      </div>
+    </div>
+  </section>
+
   <app-json-section [title]="t.jsonTitle" [data]="stateSnapshot()" />
 
   <section class="code-examples-section">
@@ -126,6 +197,8 @@
     <app-code-snippet [title]="t.snippetClassFilesTitle" [code]="dictionaryClassSnippet" />
     <app-code-snippet [title]="t.snippetProviderTitle" [code]="providerSnippet" />
     <app-code-snippet [title]="t.snippetUsageTitle" [code]="usageSnippet" />
+    <app-code-snippet [title]="t.snippetPluralTitle" [code]="pluralSnippet" />
     <app-code-snippet [title]="t.snippetIntegrityTitle" [code]="integritySnippet" />
+    <app-code-snippet [title]="t.snippetAdvancedTitle" [code]="advancedLoadersSnippet" />
   </section>
 </div>

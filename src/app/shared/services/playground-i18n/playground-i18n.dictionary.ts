@@ -379,16 +379,23 @@ export interface PlaygroundDictionary {
     readonly sandboxHeading: string;
     readonly sandboxSubtitle: string;
     readonly nextLangBtn: string;
+    readonly toggleLangBtn: string;
     readonly nameParamLabel: string;
     readonly countParamLabel: string;
     readonly loadedFilesLabel: string;
     readonly validateIntegrityBtn: string;
     readonly registerDynamicBtn: string;
+    readonly pluralHeading: string;
+    readonly pluralSubtitle: string;
+    readonly pluralCategoryLabel: string;
+    readonly pluralResolvedKeyLabel: string;
     readonly jsonTitle: string;
     readonly snippetClassFilesTitle: string;
     readonly snippetProviderTitle: string;
     readonly snippetUsageTitle: string;
+    readonly snippetPluralTitle: string;
     readonly snippetIntegrityTitle: string;
+    readonly snippetAdvancedTitle: string;
   };
 }
 
@@ -487,8 +494,8 @@ const pt: PlaygroundDictionary = {
       },
       i18nTranslate: {
         summary:
-          'Internacionalização (i18n) zero-dependency e SSR-safe com Signals, uma classe TypeScript (.i18n.ts) por idioma implementando RssI18nDictionary com lazy code-splitting, interpolação {{param}}, fallback automático, persistência em URL/Storage, sync entre abas e pipe standalone | i18nTranslate.',
-        highlights: ['Classes .ts / Idioma', 'Pipe i18nTranslate', 'Lazy Code-Split', 'Zero-Dependency'],
+          'Internacionalização (i18n) zero-dependency e SSR-safe com Signals, classes TypeScript (.i18n.ts) por idioma com lazy code-splitting, autocompletar na IDE, pluralização nativa (Intl.PluralRules), validação de integridade, interpolação {{param}}, fallback e pipe | i18nTranslate.',
+        highlights: ['Classes .ts + Autocomplete', 'Pluralização Nativa', 'Integridade Dev/CI', 'Zero-Dependency'],
       },
     },
   },
@@ -828,21 +835,29 @@ const pt: PlaygroundDictionary = {
   },
   i18nTranslate: {
     title: '@rssbr/i18n-translate — Demonstração Interativa',
-    lead: 'Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes TypeScript separadas por idioma (RssI18nDictionary) com lazy code-splitting, dicionários flat ou aninhados, interpolação {{param}}, fallback automático, persistência URL/Storage e pipe standalone | i18nTranslate.',
+    lead: 'Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes TypeScript por idioma (RssI18nDictionary) com lazy code-splitting, autocompletar na IDE, pluralização nativa (Intl.PluralRules), validação de integridade, interpolação {{param}} e pipe | i18nTranslate.',
     sandboxHeading: 'Sandbox ao Vivo — 1 Classe TypeScript por Idioma (pt.i18n.ts, en.i18n.ts, es.i18n.ts)',
     sandboxSubtitle:
       'pt.i18n.ts é carregado sincronamente e es.i18n.ts só baixa o chunk na memória quando você clica em ES!',
-    nextLangBtn: '↻ Próximo Idioma (nextLang)',
+    nextLangBtn: '↻ Próximo (nextLang)',
+    toggleLangBtn: '⇄ PT ↔ EN (toggleLang)',
     nameParamLabel: 'Parâmetro Nome',
     countParamLabel: 'Parâmetro Contador',
     loadedFilesLabel: 'Idiomas carregados em memória',
     validateIntegrityBtn: '🛡️ Validar Integridade (validateIntegrity)',
     registerDynamicBtn: '+ Registrar Dicionário em Runtime (registerDictionary)',
+    pluralHeading: '🔢 Pluralização Nativa (zero / one / other)',
+    pluralSubtitle:
+      'Passe { count } para a chave-pai demo.notifications e a lib seleciona automaticamente .zero, .one ou .other via Intl.PluralRules — sem sintaxe ICU.',
+    pluralCategoryLabel: 'Categoria resolvida',
+    pluralResolvedKeyLabel: 'Chave selecionada',
     jsonTitle: 'Estado Reativo Atual & Catálogo Carregado (Signals)',
-    snippetClassFilesTitle: '1. Classes de dicionário separadas por idioma (implements RssI18nDictionary)',
-    snippetProviderTitle: '2. Registro no app.config.ts — Síncrono ou Lazy Code-Splitting (provideRssI18nTranslate)',
-    snippetUsageTitle: '3. Uso no Componente — RssI18nTranslateService + Pipe | i18nTranslate',
-    snippetIntegrityTitle: '4. Validação de Integridade — Chaves Faltantes & Placeholders (Dev + CI)',
+    snippetClassFilesTitle: '1. Classes de dicionário por idioma — RssI18nDictionary, RssI18nSchema & RssI18nShape',
+    snippetProviderTitle: '2. Registro no app.config.ts — Síncrono, Lazy, Persistência, URL & Sync entre Abas',
+    snippetUsageTitle: '3. Uso no Componente — Pipe | i18nTranslate, t(), select(), hasKey(), setLang() & toggleLang()',
+    snippetPluralTitle: '4. Pluralização Nativa — Intl.PluralRules (zero / one / other)',
+    snippetIntegrityTitle: '5. Validação de Integridade — Chaves Faltantes & Placeholders (Dev + CI)',
+    snippetAdvancedTitle: '6. Registro em Runtime (registerDictionary) & Loaders Remotos (basePath / loader API)',
   },
 };
 
@@ -941,8 +956,8 @@ const en: PlaygroundDictionary = {
       },
       i18nTranslate: {
         summary:
-          'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, {{param}} interpolation, automatic fallback, URL/storage persistence, cross-tab sync, and standalone | i18nTranslate pipe.',
-        highlights: ['.ts Class / Language', 'i18nTranslate Pipe', 'Lazy Code-Split', 'Zero-Dependency'],
+          'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, per-language TypeScript dictionary classes with lazy code-splitting, IDE autocomplete, built-in pluralization (Intl.PluralRules), integrity checks, {{param}} interpolation, fallback, and | i18nTranslate pipe.',
+        highlights: ['.ts Class + Autocomplete', 'Built-In Pluralization', 'Dev/CI Integrity', 'Zero-Dependency'],
       },
     },
   },
@@ -1282,21 +1297,29 @@ const en: PlaygroundDictionary = {
   },
   i18nTranslate: {
     title: '@rssbr/i18n-translate — Interactive Playground',
-    lead: 'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, separate per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, flat or nested dictionaries, {{param}} interpolation, automatic fallback, URL/storage persistence, and standalone | i18nTranslate pipe.',
+    lead: 'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, per-language TypeScript dictionary classes (RssI18nDictionary) with lazy code-splitting, IDE autocomplete, built-in pluralization (Intl.PluralRules), integrity checks, {{param}} interpolation, and | i18nTranslate pipe.',
     sandboxHeading: 'Live Sandbox — 1 TypeScript Class per Language (pt.i18n.ts, en.i18n.ts, es.i18n.ts)',
     sandboxSubtitle:
       'pt.i18n.ts loads synchronously while es.i18n.ts only fetches its lazy JS chunk the first time you click ES!',
-    nextLangBtn: '↻ Next Language (nextLang)',
+    nextLangBtn: '↻ Next (nextLang)',
+    toggleLangBtn: '⇄ PT ↔ EN (toggleLang)',
     nameParamLabel: 'Name Parameter',
     countParamLabel: 'Count Parameter',
     loadedFilesLabel: 'Loaded languages in memory',
     validateIntegrityBtn: '🛡️ Validate Integrity (validateIntegrity)',
     registerDynamicBtn: '+ Register Runtime Dictionary (registerDictionary)',
+    pluralHeading: '🔢 Built-In Pluralization (zero / one / other)',
+    pluralSubtitle:
+      'Pass { count } to the parent key demo.notifications and the library resolves .zero, .one, or .other via Intl.PluralRules — no ICU syntax required.',
+    pluralCategoryLabel: 'Resolved category',
+    pluralResolvedKeyLabel: 'Selected key',
     jsonTitle: 'Live Reactive State & Loaded Dictionary (Signals)',
-    snippetClassFilesTitle: '1. Per-language dictionary classes (implements RssI18nDictionary)',
-    snippetProviderTitle: '2. Setup in app.config.ts — Sync or Lazy Code-Splitting (provideRssI18nTranslate)',
-    snippetUsageTitle: '3. Component Usage — RssI18nTranslateService + | i18nTranslate Pipe',
-    snippetIntegrityTitle: '4. Dictionary Integrity Check — Missing Keys & Placeholders (Dev + CI)',
+    snippetClassFilesTitle: '1. Per-language dictionary classes — RssI18nDictionary, RssI18nSchema & RssI18nShape',
+    snippetProviderTitle: '2. Setup in app.config.ts — Sync, Lazy, Storage, URL & Cross-Tab Sync',
+    snippetUsageTitle: '3. Component Usage — | i18nTranslate Pipe, t(), select(), hasKey(), setLang() & toggleLang()',
+    snippetPluralTitle: '4. Built-In Pluralization — Intl.PluralRules (zero / one / other)',
+    snippetIntegrityTitle: '5. Dictionary Integrity Check — Missing Keys & Placeholders (Dev + CI)',
+    snippetAdvancedTitle: '6. Runtime Registration (registerDictionary) & Remote Loaders (basePath / API loader)',
   },
 };
 

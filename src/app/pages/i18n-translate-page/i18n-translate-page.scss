@@ -64,3 +64,37 @@
   white-space: pre-wrap;
   overflow-x: auto;
 }
+
+.plural-controls {
+  margin-bottom: 14px;
+}
+
+.plural-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 8%, var(--app-surface-alt));
+}
+
+.plural-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+.plural-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plural-result {
+  font-size: 1.05rem;
+  color: var(--app-text);
+}

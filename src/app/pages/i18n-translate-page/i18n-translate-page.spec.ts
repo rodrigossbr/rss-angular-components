@@ -25,7 +25,42 @@ describe('I18nTranslatePage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('@rssbr/i18n-translate');
     expect(el.textContent).toContain('Olá, Rodrigo!');
+    expect(el.textContent).toContain('Você tem 3 novas notificações.');
+    expect(el.textContent).toContain('Dicionários aninhados funcionam com notação de ponto automaticamente.');
     expect(el.textContent).toContain('Fallback active: this key only exists in en.i18n.ts!');
+    expect(demoI18n.hasKey('runtime.banner')).toBe(false);
+
+    // Toggle PT <-> EN using toggleLang()
+    const toggleBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.toggles-row button')).find(
+      (btn) => btn.textContent.includes('toggleLang'),
+    );
+    toggleBtn?.click();
+    await demoI18n.ensureLoaded('en');
+    fixture.detectChanges();
+    expect(demoI18n.lang()).toBe('en');
+    expect(el.textContent).toContain('Hello, Rodrigo!');
+
+    // Toggle back to PT
+    toggleBtn?.click();
+    fixture.detectChanges();
+    expect(demoI18n.lang()).toBe('pt');
+
+    // Click count = 0 and count = 1 plural presets
+    const zeroBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.plural-controls button')).find(
+      (btn) => btn.textContent.trim() === 'count = 0',
+    );
+    zeroBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('demo.notifications.zero');
+    expect(el.textContent).toContain('Você não tem novas notificações.');
+
+    const oneBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.plural-controls button')).find(
+      (btn) => btn.textContent.trim() === 'count = 1',
+    );
+    oneBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('demo.notifications.one');
+    expect(el.textContent).toContain('Você tem 1 nova notificação.');
 
     // Click ES button to lazy-load locales/es.i18n.ts
     const esBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('.toggles-row button')).find(
@@ -39,6 +74,7 @@ describe('I18nTranslatePage', () => {
     // Register runtime dictionary classes
     el.querySelector<HTMLButtonElement>('.btn-primary')?.click();
     fixture.detectChanges();
+    expect(demoI18n.hasKey('runtime.banner')).toBe(true);
     expect(el.textContent).toContain('¡Diccionario registrado dinámicamente');
 
     // Run integrity check button

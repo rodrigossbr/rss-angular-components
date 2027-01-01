@@ -285,4 +285,62 @@ describe('RssI18nTranslateService', () => {
 
     await expect(service.validateIntegrity('error')).rejects.toThrow(RssI18nIntegrityError);
   });
+
+  it('should resolve pluralized keys with zero/one/other in active and fallback languages', async () => {
+    class PluralPt implements RssI18nDictionary {
+      public getValues(): RssI18nValues {
+        return {
+          notifications: {
+            zero: 'Nenhuma notificação',
+            one: 'Você tem 1 notificação',
+            other: 'Você tem {{count}} notificações',
+          },
+        };
+      }
+    }
+
+    class PluralEn implements RssI18nDictionary {
+      public getValues(): RssI18nValues {
+        return {
+          notifications: {
+            zero: 'No notifications',
+            one: 'You have 1 notification',
+            other: 'You have {{count}} notifications',
+          },
+          fallbackOnly: {
+            one: '1 fallback item',
+            other: '{{count}} fallback items',
+          },
+        };
+      }
+    }
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideRssI18nTranslate({
+          defaultLang: 'pt',
+          fallbackLang: 'en',
+          supportedLangs: ['pt', 'en'],
+          storage: 'memory',
+          detectBrowserLang: false,
+          urlParam: null,
+          htmlLangMap: { pt: 'pt-BR', en: 'en' },
+          dictionaries: { pt: PluralPt, en: PluralEn },
+        }),
+      ],
+    });
+
+    const service = TestBed.inject(RssI18nTranslateService);
+    expect(service.hasKey('notifications')).toBe(true);
+    expect(service.t('notifications', { count: 0 })).toBe('Nenhuma notificação');
+    expect(service.t('notifications', { count: 1 })).toBe('Você tem 1 notificação');
+    expect(service.t('notifications', { count: 4 })).toBe('Você tem 4 notificações');
+    expect(service.t('fallbackOnly', { count: 1 })).toBe('1 fallback item');
+    expect(service.t('fallbackOnly', { count: 3 })).toBe('3 fallback items');
+
+    await service.setLang('en');
+    expect(service.t('notifications', { count: 0 })).toBe('No notifications');
+    expect(service.t('notifications', { count: 1 })).toBe('You have 1 notification');
+    expect(service.t('notifications', { count: 5 })).toBe('You have 5 notifications');
+  });
 });

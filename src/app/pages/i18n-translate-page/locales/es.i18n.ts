@@ -11,6 +11,11 @@ export default class EsDemoDictionary implements RssI18nDictionary {
         greeting: '¡Hola, {{name}}! Tienes {{count}} notificaciones nuevas.',
         description:
           'Cargado bajo demanda desde una clase TypeScript (locales/es.i18n.ts) que implementa RssI18nDictionary.',
+        notifications: {
+          zero: 'No tienes notificaciones nuevas.',
+          one: 'Tienes 1 notificación nueva.',
+          other: 'Tienes {{count}} notificaciones nuevas.',
+        },
       },
       nested: {
         status: 'Los diccionarios anidados se resuelven automáticamente con notación de punto.',

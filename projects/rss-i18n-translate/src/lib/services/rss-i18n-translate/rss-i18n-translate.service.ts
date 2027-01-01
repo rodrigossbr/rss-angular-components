@@ -119,16 +119,16 @@ export class RssI18nTranslateService implements OnDestroy {
     const currentLang = this.activeLangState();
     this.catalogVersion();
 
-    const activeCatalog = this.catalogs.get(currentLang);
-    if (activeCatalog && Object.prototype.hasOwnProperty.call(activeCatalog, key)) {
-      return RssI18nTranslateUtils.interpolate(activeCatalog[key], params);
+    const activeMatch = this.lookupTemplate(currentLang, key, params);
+    if (activeMatch !== undefined) {
+      return RssI18nTranslateUtils.interpolate(activeMatch, params);
     }
 
     const fallbackLang = this.config.fallbackLang;
     if (fallbackLang && fallbackLang !== currentLang) {
-      const fallbackCatalog = this.catalogs.get(fallbackLang);
-      if (fallbackCatalog && Object.prototype.hasOwnProperty.call(fallbackCatalog, key)) {
-        return RssI18nTranslateUtils.interpolate(fallbackCatalog[key], params);
+      const fallbackMatch = this.lookupTemplate(fallbackLang, key, params);
+      if (fallbackMatch !== undefined) {
+        return RssI18nTranslateUtils.interpolate(fallbackMatch, params);
       }
     }
 
@@ -143,7 +143,11 @@ export class RssI18nTranslateService implements OnDestroy {
     this.catalogVersion();
     const target = lang ?? this.activeLangState();
     const catalog = this.catalogs.get(target);
-    return catalog !== undefined && Object.prototype.hasOwnProperty.call(catalog, key);
+    return (
+      catalog !== undefined &&
+      (Object.prototype.hasOwnProperty.call(catalog, key) ||
+        Object.prototype.hasOwnProperty.call(catalog, `${key}.other`))
+    );
   }
 
   public isLoaded(lang: string): boolean {
@@ -201,6 +205,22 @@ export class RssI18nTranslateService implements OnDestroy {
     this.catalogVersion();
     const target = lang ?? this.activeLangState();
     return { ...(this.catalogs.get(target) ?? {}) };
+  }
+
+  private lookupTemplate(lang: string, key: string, params?: RssI18nParams): string | undefined {
+    const catalog = this.catalogs.get(lang);
+    if (!catalog) {
+      return undefined;
+    }
+    if (Object.prototype.hasOwnProperty.call(catalog, key)) {
+      return catalog[key];
+    }
+    const count = params?.['count'];
+    if (typeof count === 'number' && Number.isFinite(count)) {
+      const locale = this.config.htmlLangMap?.[lang] ?? lang;
+      return RssI18nTranslateUtils.resolvePluralTemplate(catalog, key, count, locale);
+    }
+    return undefined;
   }
 
   private async ensureLoadedInternal(lang: string, runIntegrityCheck: boolean): Promise<void> {
