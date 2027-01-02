@@ -41,6 +41,11 @@ export const routes: Routes = [
         path: 'media-query',
         loadComponent: () =>
           import('./pages/media-query-page/media-query-page').then(c => c.MediaQueryPage)
+      },
+      {
+        path: 'drag-drop',
+        loadComponent: () =>
+          import('./pages/drag-drop-page/drag-drop-page').then(c => c.DragDropPage)
       }
     ]
   },

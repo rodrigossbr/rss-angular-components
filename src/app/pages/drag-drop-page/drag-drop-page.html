@@ -1,0 +1,369 @@
+@let t = i18n.t().dragDrop;
+@let common = i18n.t().common;
+@let active = dragDropService.activeDrag();
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img
+        ngSrc="img/drag-drop-icon.png"
+        width="44"
+        height="44"
+        priority
+        alt="@rssbr/drag-drop"
+      />
+      <div>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="service-bar">
+    <strong>{{ t.liveServiceHeading }}</strong>
+    <div class="service-metrics">
+      <span class="tag-pill" [class.active-pill]="dragDropService.isDragging()">
+        {{ t.liveServiceStatus }}: {{ dragDropService.isDragging() ? t.liveServiceDragging : t.liveServiceIdle }}
+      </span>
+      <span class="tag-pill">{{ t.liveServiceHover }}: {{ active?.hoveredContainer?.id() ?? '—' }}</span>
+      <span class="tag-pill">{{ t.liveServiceDropIndex }}: {{ active?.dropIndex ?? -1 }}</span>
+      <span class="tag-pill">{{ t.liveServiceLists }}: {{ registeredListsCount() }}</span>
+      <span class="tag-pill">start: {{ dragStartCount() }} · move: {{ dragMoveCount() }}</span>
+      <span class="tag-pill">{{ t.liveServiceEnterExit }}: {{ enterCount() }}/{{ exitCount() }}</span>
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.freeDragHeading }}</h3>
+        <small class="subtitle">{{ t.freeDragSubtitle }}</small>
+      </div>
+      <span class="badge active">{{ common.zeroDependency }}</span>
+    </div>
+
+    <div class="controls-row">
+      <div class="btn-group">
+        <span class="ctrl-label">{{ t.boundaryLabel }}:</span>
+        <button type="button" class="pill-btn" [class.active]="boundaryMode() === 'stage'" (click)="setBoundaryMode('stage')">{{ t.boundaryStage }}</button>
+        <button type="button" class="pill-btn" [class.active]="boundaryMode() === 'viewport'" (click)="setBoundaryMode('viewport')">{{ t.boundaryViewport }}</button>
+        <button type="button" class="pill-btn" [class.active]="boundaryMode() === 'none'" (click)="setBoundaryMode('none')">{{ t.boundaryNone }}</button>
+      </div>
+
+      <div class="btn-group">
+        <span class="ctrl-label">{{ t.axisLabel }}:</span>
+        <button type="button" class="pill-btn" [class.active]="lockAxis() === null" (click)="setLockAxis(null)">{{ t.axisFree }}</button>
+        <button type="button" class="pill-btn" [class.active]="lockAxis() === 'x'" (click)="setLockAxis('x')">X</button>
+        <button type="button" class="pill-btn" [class.active]="lockAxis() === 'y'" (click)="setLockAxis('y')">Y</button>
+      </div>
+
+      <div class="btn-group">
+        <span class="ctrl-label">{{ t.gridLabel }}:</span>
+        <button type="button" class="pill-btn" [class.active]="gridMode() === 'off'" (click)="setGridMode('off')">Off</button>
+        <button type="button" class="pill-btn" [class.active]="gridMode() === '20'" (click)="setGridMode('20')">20px</button>
+        <button type="button" class="pill-btn" [class.active]="gridMode() === '40'" (click)="setGridMode('40')">40px</button>
+        <button type="button" class="pill-btn" [class.active]="gridMode() === '40x20'" (click)="setGridMode('40x20')">40×20</button>
+      </div>
+
+      <label class="toggle-chip">
+        <input type="checkbox" [checked]="threshold() > 0" (change)="toggleThreshold()" />
+        <span>{{ t.thresholdLabel }} (8px)</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input type="checkbox" [checked]="autoTransform()" (change)="toggleAutoTransform()" />
+        <span>{{ t.autoTransformLabel }}</span>
+      </label>
+
+      <label class="toggle-chip">
+        <input type="checkbox" [checked]="freeDisabled()" (change)="toggleFreeDisabled()" />
+        <span>{{ t.disabledLabel }}</span>
+      </label>
+
+      <button type="button" class="pill-btn" (click)="moveFreeTilePreset(freeBox)">
+        {{ t.setPositionBtn }}
+      </button>
+
+      <button type="button" class="pill-btn" (click)="resetFreeCards()">
+        {{ t.resetBtn }}
+      </button>
+    </div>
+
+    <div
+      class="free-stage"
+      [class.grid-bg]="stageGridBgSize() !== null"
+      [class.overflow-visible]="boundaryMode() !== 'stage'"
+      [style.background-size]="stageGridBgSize()"
+    >
+      <div
+        #freeBox="rssDrag"
+        class="drag-tile"
+        rssDrag
+        [rssDragBoundary]="activeBoundary()"
+        [rssDragInitialPosition]="initialFreePosition"
+        [rssDragLockAxis]="lockAxis()"
+        [rssDragGrid]="activeGrid()"
+        [rssDragThreshold]="threshold()"
+        [rssDragAutoTransform]="autoTransform()"
+        [rssDragDisabled]="freeDisabled()"
+        [style.left.px]="customLeft()"
+        [style.top.px]="customTop()"
+        [style.rotate]="customRotate()"
+        (dragStarted)="onDragStart('free-tile', $event.position)"
+        (dragMoved)="onDragMove($event.position, 'free')"
+        (positionChange)="freePosition.set($event)"
+        (dragEnded)="onFreeEnd('free-tile', $event)"
+      >
+        <strong>{{ t.freeTileLabel }}</strong>
+        @if (!autoTransform()) {
+          <small>{{ t.customTransformHint }}</small>
+        }
+        <code>x: {{ freePosition().x }} · y: {{ freePosition().y }}</code>
+      </div>
+
+      <div
+        #handleCard="rssDrag"
+        class="drag-card"
+        rssDrag
+        [rssDragBoundary]="activeBoundary()"
+        [rssDragGrid]="activeGrid()"
+        [rssDragThreshold]="threshold()"
+        [rssDragDisabled]="freeDisabled()"
+        (dragStarted)="onDragStart('handle-card', $event.position)"
+        (dragMoved)="onDragMove($event.position, 'handle')"
+        (positionChange)="handlePosition.set($event)"
+        (dragEnded)="onFreeEnd('handle-card', $event)"
+      >
+        <div class="drag-card-handle" rssDragHandle [rssDragHandleDisabled]="freeDisabled()">
+          <span>⋮⋮</span> {{ t.handleLabel }}
+        </div>
+        <div class="drag-card-body">
+          <span>{{ t.handleHint }}</span>
+          <code>x: {{ handlePosition().x }} · y: {{ handlePosition().y }}</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="drop-zone-row">
+      <div class="chips-tray">
+        <span class="ctrl-label">{{ t.standaloneChipsLabel }}:</span>
+        @for (chip of sandboxChips; track chip.id) {
+          <div
+            class="chip-drag"
+            [class.high]="chip.priority === 'high'"
+            rssDrag
+            [rssDragData]="chip"
+            [rssDragConnectTo]="['sandbox-drop-zone']"
+            [rssDragResetOnDrop]="true"
+            (dragStarted)="onDragStart(chip.label, $event.position)"
+          >
+            {{ chip.label }}
+            <small>{{ chip.priority }}</small>
+          </div>
+        }
+      </div>
+
+      <div
+        class="drop-zone-target"
+        rssDropList
+        rssDropListId="sandbox-drop-zone"
+        [rssDropListEnterPredicate]="chipPredicate()"
+        (dragEntered)="onContainerEnter()"
+        (dragExited)="onContainerExit()"
+        (dropped)="onChipDrop($event)"
+      >
+        <div class="drop-zone-head">
+          <strong>{{ t.dropZoneTitle }}</strong>
+          <label class="toggle-chip">
+            <input type="checkbox" [checked]="onlyHighPriority()" (change)="toggleOnlyHighPriority()" />
+            <span>{{ t.onlyHighLabel }}</span>
+          </label>
+        </div>
+        <div class="dropped-list">
+          @for (item of droppedChips(); track item.id) {
+            <span class="dropped-pill">
+              {{ item.label }}
+              <button type="button" (click)="removeChip(item.id)">×</button>
+            </span>
+          } @empty {
+            <span class="subtitle">{{ t.dropZoneEmpty }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.sortableHeading }}</h3>
+        <small class="subtitle">{{ t.sortableSubtitle }}</small>
+      </div>
+      <div class="btn-group">
+        <label class="toggle-chip">
+          <input type="checkbox" [checked]="sortingDisabled()" (change)="sortingDisabled.set(!sortingDisabled())" />
+          <span>{{ t.sortingDisabledLabel }}</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" [checked]="sortableDisabled()" (change)="sortableDisabled.set(!sortableDisabled())" />
+          <span>{{ t.dropDisabledLabel }}</span>
+        </label>
+        <button type="button" class="pill-btn" [class.active]="listOrientation() === 'vertical'" (click)="listOrientation.set('vertical')">Vertical</button>
+        <button type="button" class="pill-btn" [class.active]="listOrientation() === 'horizontal'" (click)="listOrientation.set('horizontal')">Horizontal</button>
+        <button type="button" class="pill-btn" (click)="resetSortable()">{{ t.resetBtn }}</button>
+      </div>
+    </div>
+
+    <div
+      #sortable="rssDropList"
+      class="sortable-list"
+      [class.horizontal]="listOrientation() === 'horizontal'"
+      rssDropList
+      rssDropListId="sortable-demo"
+      [rssDropListOrientation]="listOrientation()"
+      [rssDropListSortingDisabled]="sortingDisabled()"
+      [rssDropListDisabled]="sortableDisabled()"
+      [rssDropListData]="sortableItems()"
+      (dragEntered)="onContainerEnter()"
+      (dragExited)="onContainerExit()"
+      (dropped)="onSortableDrop($event)"
+    >
+      @for (task of sortableItems(); track task.id; let i = $index) {
+        <div
+          class="sortable-item"
+          [class.drop-before]="sortable.isDropIndicatorAt(i)"
+          [class.drop-after]="i === sortableItems().length - 1 && sortable.isDropIndicatorAt(sortableItems().length)"
+          rssDrag
+          [rssDragData]="task"
+          (dragStarted)="onDragStart(task.label, $event.position)"
+        >
+          <span class="grip" rssDragHandle>⋮⋮</span>
+          <span class="item-label">{{ task.label }}</span>
+          <span class="tag-pill">{{ task.tag }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.kanbanHeading }}</h3>
+        <small class="subtitle">{{ t.kanbanSubtitle }}</small>
+      </div>
+      <div class="btn-group">
+        <label class="toggle-chip">
+          <input type="checkbox" [checked]="copyMode()" (change)="copyMode.set(!copyMode())" />
+          <span>{{ t.copyModeLabel }}</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" [checked]="enforceWipLimit()" (change)="enforceWipLimit.set(!enforceWipLimit())" />
+          <span>{{ t.wipLimitLabel }}</span>
+        </label>
+        <button type="button" class="pill-btn" (click)="resetKanban()">{{ t.resetBtn }}</button>
+      </div>
+    </div>
+
+    <div class="kanban-board">
+      <div
+        #colBacklog="rssDropList"
+        class="kanban-col"
+        rssDropList
+        rssDropListId="kanban-backlog"
+        [rssDropListData]="backlog()"
+        [rssDropListConnectedTo]="[colProgress, colDone]"
+        (dragEntered)="onContainerEnter()"
+        (dragExited)="onContainerExit()"
+        (dropped)="onKanbanDrop($event)"
+      >
+        <div class="kanban-col-head">
+          <strong>{{ t.colBacklog }}</strong>
+          <span class="count-badge">{{ backlog().length }}</span>
+        </div>
+        @for (card of backlog(); track card.id; let i = $index) {
+          <div
+            class="kanban-card"
+            [class.drop-before]="colBacklog.isDropIndicatorAt(i)"
+            [class.drop-after]="i === backlog().length - 1 && colBacklog.isDropIndicatorAt(backlog().length)"
+            rssDrag
+            [rssDragData]="card"
+            (dragStarted)="onDragStart(card.title, $event.position)"
+          >
+            <span class="card-title">{{ card.title }}</span>
+            <span class="tag-pill">{{ card.tag }}</span>
+          </div>
+        }
+      </div>
+
+      <div
+        #colProgress="rssDropList"
+        class="kanban-col"
+        rssDropList
+        rssDropListId="kanban-in-progress"
+        [rssDropListData]="inProgress()"
+        [rssDropListConnectedTo]="[colBacklog, colDone]"
+        [rssDropListEnterPredicate]="inProgressPredicate()"
+        (dragEntered)="onContainerEnter()"
+        (dragExited)="onContainerExit()"
+        (dropped)="onKanbanDrop($event)"
+      >
+        <div class="kanban-col-head">
+          <strong>{{ t.colInProgress }}</strong>
+          <span class="count-badge">{{ inProgress().length }}@if (enforceWipLimit()) { / 3 }</span>
+        </div>
+        @for (card of inProgress(); track card.id; let i = $index) {
+          <div
+            class="kanban-card"
+            [class.drop-before]="colProgress.isDropIndicatorAt(i)"
+            [class.drop-after]="i === inProgress().length - 1 && colProgress.isDropIndicatorAt(inProgress().length)"
+            rssDrag
+            [rssDragData]="card"
+            (dragStarted)="onDragStart(card.title, $event.position)"
+          >
+            <span class="card-title">{{ card.title }}</span>
+            <span class="tag-pill">{{ card.tag }}</span>
+          </div>
+        }
+      </div>
+
+      <div
+        #colDone="rssDropList"
+        class="kanban-col"
+        rssDropList
+        rssDropListId="kanban-done"
+        [rssDropListData]="done()"
+        [rssDropListConnectedTo]="[colBacklog, colProgress]"
+        (dragEntered)="onContainerEnter()"
+        (dragExited)="onContainerExit()"
+        (dropped)="onKanbanDrop($event)"
+      >
+        <div class="kanban-col-head">
+          <strong>{{ t.colDone }}</strong>
+          <span class="count-badge">{{ done().length }}</span>
+        </div>
+        @for (card of done(); track card.id; let i = $index) {
+          <div
+            class="kanban-card"
+            [class.drop-before]="colDone.isDropIndicatorAt(i)"
+            [class.drop-after]="i === done().length - 1 && colDone.isDropIndicatorAt(done().length)"
+            rssDrag
+            [rssDragData]="card"
+            (dragStarted)="onDragStart(card.title, $event.position)"
+          >
+            <span class="card-title">{{ card.title }}</span>
+            <span class="tag-pill">{{ card.tag }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-json-section [title]="t.jsonTitle" [data]="lastEvent()" />
+
+  <section class="card-preview">
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetFreeDragTitle" [code]="snippetFreeDrag" language="html" />
+    <app-code-snippet [title]="t.snippetSortableTitle" [code]="snippetSortable" language="ts" />
+    <app-code-snippet [title]="t.snippetKanbanTitle" [code]="snippetKanban" language="ts" />
+    <app-code-snippet [title]="t.snippetDropZoneTitle" [code]="snippetDropZone" language="ts" />
+  </section>
+</div>

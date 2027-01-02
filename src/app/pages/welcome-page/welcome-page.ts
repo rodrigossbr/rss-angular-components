@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
 import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
+import dragDropPkg from '../../../../projects/rss-drag-drop/package.json';
 import i18nTranslatePkg from '../../../../projects/rss-i18n-translate/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import mediaQueryPkg from '../../../../projects/rss-media-query/package.json';
@@ -122,6 +123,18 @@ export class WelcomePage {
         installCmd: 'npm install @rssbr/media-query',
         summary: libs.mediaQuery.summary,
         highlights: libs.mediaQuery.highlights,
+      },
+      {
+        id: 'drag-drop',
+        title: 'Drag & Drop',
+        packageName: '@rssbr/drag-drop',
+        version: dragDropPkg.version,
+        icon: 'img/drag-drop-icon.png',
+        route: '/drag-drop',
+        npmUrl: 'https://www.npmjs.com/package/@rssbr/drag-drop',
+        installCmd: 'npm install @rssbr/drag-drop',
+        summary: libs.dragDrop.summary,
+        highlights: libs.dragDrop.highlights,
       },
     ];
   });

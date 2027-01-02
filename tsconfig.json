@@ -32,6 +32,9 @@
       ],
       "rss-media-query": [
         "./projects/rss-media-query/src/public-api.ts"
+      ],
+      "rss-drag-drop": [
+        "./projects/rss-drag-drop/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -94,6 +97,12 @@
     },
     {
       "path": "./projects/rss-media-query/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-drag-drop/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-drag-drop/tsconfig.spec.json"
     }
   ]
 }

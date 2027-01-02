@@ -1,0 +1,45 @@
+{
+  "name": "@rssbr/drag-drop",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-drag-drop#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
+    "directory": "projects/rss-drag-drop"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular drag-and-drop & free-drag library powered by Pointer Events and Signals ([rssDrag], [rssDragHandle], [rssDropList], RssDragDropService, RssDragDropUtils).",
+  "keywords": [
+    "angular",
+    "drag-and-drop",
+    "drag-drop",
+    "draggable",
+    "drop-list",
+    "sortable",
+    "kanban",
+    "pointer-events",
+    "touch",
+    "signals",
+    "zoneless",
+    "ssr",
+    "zero-dependency",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

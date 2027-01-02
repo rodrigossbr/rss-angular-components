@@ -1,6 +1,6 @@
 {
   "name": "rss-angular-libs",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "author": "Rodrigo S. Santos",
   "license": "MIT",
   "homepage": "https://github.com/rodrigossbr/rss-angular-libs#readme",
@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
   },
-  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio, @rssbr/image-viewer, @rssbr/camera, @rssbr/credit-card, @rssbr/i18n-translate e @rssbr/media-query) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
+  "description": "Monorepo de bibliotecas Angular open-source (@rssbr/state-store, @rssbr/audio, @rssbr/image-viewer, @rssbr/camera, @rssbr/credit-card, @rssbr/i18n-translate, @rssbr/media-query e @rssbr/drag-drop) com demonstrações interativas, Signals, SSR-safe e cobertura acima de 95%.",
   "keywords": [
     "angular",
     "monorepo",
@@ -31,6 +31,9 @@
     "media-query",
     "responsive",
     "breakpoints",
+    "drag-drop",
+    "draggable",
+    "kanban",
     "signals",
     "signal-forms",
     "typescript-library",
@@ -45,7 +48,7 @@
     "build:gh-pages": "ng build --configuration=production --base-href /rss-angular-libs/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:lib:rss-camera && npm run lint:lib:rss-credit-card && npm run lint:lib:rss-i18n-translate && npm run lint:lib:rss-media-query && npm run lint:demo",
+    "lint": "npm run lint:lib:rss-state-store && npm run lint:lib:rss-audio && npm run lint:lib:rss-image-viewer && npm run lint:lib:rss-camera && npm run lint:lib:rss-credit-card && npm run lint:lib:rss-i18n-translate && npm run lint:lib:rss-media-query && npm run lint:lib:rss-drag-drop && npm run lint:demo",
     "lint:demo": "eslint \"src/**/*.ts\"",
     "build:lib:rss-state-store": "ng build rss-state-store",
     "lint:lib:rss-state-store": "eslint \"projects/rss-state-store/src/**/*.ts\"",
@@ -109,7 +112,16 @@
     "test:lib:watch:rss-media-query": "ng test rss-media-query",
     "test:coverage:rss-media-query": "ng test rss-media-query --watch=false --coverage",
     "test:coverage:open:rss-media-query": "open-cli coverage/rss-media-query/index.html",
-    "update-readme:lib:rss-media-query": "node scripts/update-readme-version.js rss-media-query"
+    "update-readme:lib:rss-media-query": "node scripts/update-readme-version.js rss-media-query",
+    "build:lib:rss-drag-drop": "ng build rss-drag-drop",
+    "lint:lib:rss-drag-drop": "eslint \"projects/rss-drag-drop/src/**/*.ts\"",
+    "pack:lib:rss-drag-drop": "npm run build:lib:rss-drag-drop && cd dist/rss-drag-drop && npm pack --dry-run",
+    "publish:lib:rss-drag-drop": "npm run lint:lib:rss-drag-drop && npm run test:coverage:rss-drag-drop && npm run update-readme:lib:rss-drag-drop && npm run build:lib:rss-drag-drop && cd dist/rss-drag-drop && npm publish --access public --registry=https://registry.npmjs.org/",
+    "test:lib:rss-drag-drop": "ng test rss-drag-drop --watch=false",
+    "test:lib:watch:rss-drag-drop": "ng test rss-drag-drop",
+    "test:coverage:rss-drag-drop": "ng test rss-drag-drop --watch=false --coverage",
+    "test:coverage:open:rss-drag-drop": "open-cli coverage/rss-drag-drop/index.html",
+    "update-readme:lib:rss-drag-drop": "node scripts/update-readme-version.js rss-drag-drop"
   },
   "prettier": {
     "printWidth": 100,

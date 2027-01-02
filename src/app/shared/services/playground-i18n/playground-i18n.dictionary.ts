@@ -53,6 +53,7 @@ export interface PlaygroundDictionary {
       readonly creditCard: { readonly summary: string; readonly highlights: readonly string[] };
       readonly i18nTranslate: { readonly summary: string; readonly highlights: readonly string[] };
       readonly mediaQuery: { readonly summary: string; readonly highlights: readonly string[] };
+      readonly dragDrop: { readonly summary: string; readonly highlights: readonly string[] };
     };
   };
   readonly stateStore: {
@@ -437,6 +438,56 @@ export interface PlaygroundDictionary {
     readonly snippetDirectiveTitle: string;
     readonly snippetMediaIfTitle: string;
   };
+  readonly dragDrop: {
+    readonly title: string;
+    readonly lead: string;
+    readonly freeDragHeading: string;
+    readonly freeDragSubtitle: string;
+    readonly axisLabel: string;
+    readonly axisFree: string;
+    readonly gridLabel: string;
+    readonly thresholdLabel: string;
+    readonly disabledLabel: string;
+    readonly resetBtn: string;
+    readonly freeTileLabel: string;
+    readonly handleLabel: string;
+    readonly handleHint: string;
+    readonly standaloneChipsLabel: string;
+    readonly dropZoneTitle: string;
+    readonly onlyHighLabel: string;
+    readonly dropZoneEmpty: string;
+    readonly sortableHeading: string;
+    readonly sortableSubtitle: string;
+    readonly kanbanHeading: string;
+    readonly kanbanSubtitle: string;
+    readonly wipLimitLabel: string;
+    readonly colBacklog: string;
+    readonly colInProgress: string;
+    readonly colDone: string;
+    readonly jsonTitle: string;
+    readonly snippetFreeDragTitle: string;
+    readonly snippetSortableTitle: string;
+    readonly snippetKanbanTitle: string;
+    readonly boundaryLabel: string;
+    readonly boundaryStage: string;
+    readonly boundaryViewport: string;
+    readonly boundaryNone: string;
+    readonly autoTransformLabel: string;
+    readonly setPositionBtn: string;
+    readonly customTransformHint: string;
+    readonly liveServiceHeading: string;
+    readonly liveServiceStatus: string;
+    readonly liveServiceIdle: string;
+    readonly liveServiceDragging: string;
+    readonly liveServiceHover: string;
+    readonly liveServiceDropIndex: string;
+    readonly liveServiceLists: string;
+    readonly liveServiceEnterExit: string;
+    readonly sortingDisabledLabel: string;
+    readonly dropDisabledLabel: string;
+    readonly copyModeLabel: string;
+    readonly snippetDropZoneTitle: string;
+  };
 }
 
 const pt: PlaygroundDictionary = {
@@ -541,6 +592,11 @@ const pt: PlaygroundDictionary = {
         summary:
           'Detecção responsiva de breakpoints, dispositivo, touch, orientação e preferências do sistema via window.matchMedia() nativo — sem Angular Material/CDK, SSR-safe, Signals + RxJS, diretivas [rssMediaQuery] e *rssMediaIf.',
         highlights: ['Zero-Dependency', 'Sem Material/CDK', 'Signals + Diretivas', 'Touch & Orientação'],
+      },
+      dragDrop: {
+        summary:
+          'Drag-and-drop e arraste livre zero-dependency e SSR-safe baseado em Pointer Events e Signals — suporta handles, limites, snap em grade, drop zones, listas ordenáveis e quadros Kanban.',
+        highlights: ['Zero-Dependency', 'Arraste Livre', 'Sortable + Kanban', 'Signals + Touch'],
       },
     },
   },
@@ -947,6 +1003,59 @@ const pt: PlaygroundDictionary = {
     snippetDirectiveTitle: '3. Diretiva de atributo [rssMediaQuery]',
     snippetMediaIfTitle: '4. Diretiva estrutural *rssMediaIf (com else & touch)',
   },
+  dragDrop: {
+    title: '@rssbr/drag-drop — Demonstração Interativa',
+    lead: 'Drag-and-drop e arraste livre zero-dependency e SSR-safe com Pointer Events e Signals. Teste arraste livre, handles, limites, snap em grade, drop zones, listas ordenáveis e quadro Kanban conectado.',
+    freeDragHeading: '1. Arraste Livre & Drop Zone ([rssDrag] + [rssDragHandle])',
+    freeDragSubtitle:
+      'Arraste livremente dentro da área limitada, teste trava de eixo, snap em grade e solte os chips na zona com predicado.',
+    axisLabel: 'Eixo',
+    axisFree: 'Livre',
+    gridLabel: 'Grade',
+    thresholdLabel: 'Threshold',
+    disabledLabel: 'Desabilitado',
+    resetBtn: 'Resetar',
+    freeTileLabel: 'Arraste Livre',
+    handleLabel: 'Handle (puxe aqui)',
+    handleHint: 'Apenas a barra acima inicia o arraste.',
+    standaloneChipsLabel: 'Chips soltos (rssDragConnectTo)',
+    dropZoneTitle: 'Drop Zone',
+    onlyHighLabel: 'Aceitar apenas high',
+    dropZoneEmpty: 'Arraste um chip aqui...',
+    sortableHeading: '2. Lista Ordenável ([rssDropList] + moveItemInArray)',
+    sortableSubtitle:
+      'Alterne entre vertical e horizontal e veja a linha indicadora exata ao arrastar pelo handle.',
+    kanbanHeading: '3. Quadro Kanban Conectado (transferArrayItem)',
+    kanbanSubtitle:
+      'Reordene dentro da coluna ou transfira entre colunas conectadas com limite WIP opcional.',
+    wipLimitLabel: 'Limite WIP (máx 3 em Em Progresso)',
+    colBacklog: 'Backlog',
+    colInProgress: 'Em Progresso',
+    colDone: 'Concluído',
+    jsonTitle: 'Último Evento Emitido (JSON)',
+    snippetFreeDragTitle: '1. Arraste livre com handle, limite, eixo e grade',
+    snippetSortableTitle: '2. Lista ordenável com indicador visual',
+    snippetKanbanTitle: '3. Quadro Kanban conectado entre colunas',
+    boundaryLabel: 'Limite',
+    boundaryStage: 'Stage',
+    boundaryViewport: 'Viewport',
+    boundaryNone: 'Livre',
+    autoTransformLabel: 'Auto transform',
+    setPositionBtn: 'Mover (120, 60)',
+    customTransformHint: 'Transform customizado via position()',
+    liveServiceHeading: 'RssDragDropService (ao vivo)',
+    liveServiceStatus: 'Status',
+    liveServiceIdle: 'Livre',
+    liveServiceDragging: 'Arrastando',
+    liveServiceHover: 'Hover',
+    liveServiceDropIndex: 'dropIndex',
+    liveServiceLists: 'Listas',
+    liveServiceEnterExit: 'enter/exit',
+    sortingDisabledLabel: 'Bloquear ordem (sortingDisabled)',
+    dropDisabledLabel: 'Desabilitar drop (rssDropListDisabled)',
+    copyModeLabel: 'Modo cópia (copyArrayItem)',
+    snippetDropZoneTitle: '4. Drop zone, predicado, eventos enter/exit e RssDragDropService',
+  },
 };
 
 const en: PlaygroundDictionary = {
@@ -1051,6 +1160,11 @@ const en: PlaygroundDictionary = {
         summary:
           'Responsive breakpoint, device, touch, orientation, and system preference detection powered by native window.matchMedia() — zero Angular Material/CDK dependency, SSR-safe, Signals + RxJS, [rssMediaQuery] and *rssMediaIf directives.',
         highlights: ['Zero-Dependency', 'No Material/CDK', 'Signals + Directives', 'Touch & Orientation'],
+      },
+      dragDrop: {
+        summary:
+          'Zero-dependency, SSR-safe drag-and-drop and free-drag library powered by Pointer Events and Signals — supports handles, boundaries, grid snapping, drop zones, sortable lists, and connected Kanban boards.',
+        highlights: ['Zero-Dependency', 'Free Drag', 'Sortable + Kanban', 'Signals + Touch'],
       },
     },
   },
@@ -1456,6 +1570,59 @@ const en: PlaygroundDictionary = {
     snippetServiceTitle: '2. Using RssMediaQueryService — Signals & RxJS',
     snippetDirectiveTitle: '3. Attribute directive [rssMediaQuery]',
     snippetMediaIfTitle: '4. Structural directive *rssMediaIf (with else & touch)',
+  },
+  dragDrop: {
+    title: '@rssbr/drag-drop — Interactive Playground',
+    lead: 'Zero-dependency, SSR-safe drag-and-drop & free-drag powered by Pointer Events and Signals. Try free dragging, handles, boundaries, grid snapping, drop zones, sortable lists, and connected Kanban columns.',
+    freeDragHeading: '1. Free Drag & Drop Zone ([rssDrag] + [rssDragHandle])',
+    freeDragSubtitle:
+      'Drag freely inside the bounded stage, toggle axis lock or grid snapping, and drop standalone chips into the predicate zone.',
+    axisLabel: 'Axis',
+    axisFree: 'Free',
+    gridLabel: 'Grid',
+    thresholdLabel: 'Threshold',
+    disabledLabel: 'Disabled',
+    resetBtn: 'Reset',
+    freeTileLabel: 'Free Drag',
+    handleLabel: 'Handle (grab here)',
+    handleHint: 'Only the header bar initiates dragging.',
+    standaloneChipsLabel: 'Standalone chips (rssDragConnectTo)',
+    dropZoneTitle: 'Drop Zone',
+    onlyHighLabel: 'High priority only',
+    dropZoneEmpty: 'Drop a chip here...',
+    sortableHeading: '2. Sortable List ([rssDropList] + moveItemInArray)',
+    sortableSubtitle:
+      'Switch between vertical and horizontal orientations and watch the live insertion indicator line.',
+    kanbanHeading: '3. Connected Kanban Board (transferArrayItem)',
+    kanbanSubtitle:
+      'Reorder within a column or transfer cards across connected columns with an optional WIP limit.',
+    wipLimitLabel: 'WIP limit (max 3 in In Progress)',
+    colBacklog: 'Backlog',
+    colInProgress: 'In Progress',
+    colDone: 'Done',
+    jsonTitle: 'Last Emitted Event (JSON)',
+    snippetFreeDragTitle: '1. Free drag with handle, boundary, axis & grid',
+    snippetSortableTitle: '2. Sortable list with visual drop indicator',
+    snippetKanbanTitle: '3. Connected Kanban board transfers',
+    boundaryLabel: 'Boundary',
+    boundaryStage: 'Stage',
+    boundaryViewport: 'Viewport',
+    boundaryNone: 'None',
+    autoTransformLabel: 'Auto transform',
+    setPositionBtn: 'Move (120, 60)',
+    customTransformHint: 'Custom transform via position()',
+    liveServiceHeading: 'RssDragDropService (live)',
+    liveServiceStatus: 'Status',
+    liveServiceIdle: 'Idle',
+    liveServiceDragging: 'Dragging',
+    liveServiceHover: 'Hover',
+    liveServiceDropIndex: 'dropIndex',
+    liveServiceLists: 'Lists',
+    liveServiceEnterExit: 'enter/exit',
+    sortingDisabledLabel: 'Lock order (sortingDisabled)',
+    dropDisabledLabel: 'Disable drop (rssDropListDisabled)',
+    copyModeLabel: 'Copy mode (copyArrayItem)',
+    snippetDropZoneTitle: '4. Drop zone, predicate, enter/exit events & RssDragDropService',
   },
 };
 

@@ -1,0 +1,136 @@
+.demo-container, .sortable-list, .kanban-col, .service-bar, .drop-zone-target, .drag-card-body { display: flex; flex-direction: column; gap: 8px; }
+.demo-container { gap: 20px; }
+.service-bar { gap: 6px; padding: 10px 12px; font-size: 0.78rem; }
+.drag-card-body { gap: 4px; padding: 8px 10px; }
+.drop-zone-target { padding: 10px 12px; border-radius: 10px; border: 2px dashed var(--app-border); background: var(--app-surface-alt); }
+
+.controls-row,
+.btn-group,
+.chips-tray,
+.dropped-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls-row { margin-bottom: 12px; }
+.ctrl-label, .grip { font-size: 0.78rem; color: var(--app-text-muted); }
+.grip { font-weight: 700; }
+.toggle-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; cursor: pointer; }
+
+.pill-btn, .tag-pill, .count-badge, .chip-drag, .dropped-pill {
+  border-radius: 99px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  font-size: 0.76rem;
+}
+
+.pill-btn {
+  padding: 5px 10px;
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.pill-btn.active { border-color: var(--app-accent); background: rgba(14, 165, 233, 0.16); }
+
+.service-bar, .kanban-col, .sortable-item, .kanban-card {
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-alt);
+}
+
+.service-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px;
+}
+
+.service-metrics .tag-pill { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+
+.active-pill { border-color: var(--app-accent); background: rgba(14, 165, 233, 0.18); }
+
+.free-stage {
+  position: relative;
+  height: 220px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px dashed var(--app-border);
+  background: var(--app-surface-alt);
+
+  &.overflow-visible { overflow: visible; }
+  &.grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  }
+}
+
+.drag-tile, .drag-card {
+  position: relative;
+  display: inline-flex;
+  vertical-align: top;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.drag-tile { padding: 10px 14px; gap: 4px; }
+.drag-card { width: 210px; margin-left: 40px; overflow: hidden; }
+.drag-card-handle { padding: 6px 10px; font-weight: 600; border-bottom: 1px solid var(--app-border); background: rgba(14, 165, 233, 0.14); }
+.rss-dragging { opacity: 0.94; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); }
+
+.drop-zone-row, .kanban-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+.chip-drag, .dropped-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  small { opacity: 0.7; }
+  &.high { border-color: var(--app-accent); }
+}
+
+.dropped-pill button { border: none; background: transparent; color: inherit; cursor: pointer; }
+
+.rss-drop-list-over { border-color: var(--app-accent); background: rgba(14, 165, 233, 0.1); }
+
+.drop-zone-head, .kanban-col-head, .sortable-item, .kanban-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sortable-item, .kanban-card {
+  position: relative;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+
+  &.drop-before::before, &.drop-after::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--app-accent);
+    pointer-events: none;
+  }
+
+  &.drop-before::before { top: -6px; }
+  &.drop-after::after { bottom: -6px; }
+}
+
+.sortable-list.horizontal { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+.horizontal > .drop-before::before, .horizontal > .drop-after::after { inset-block: 0; width: 3px; height: auto; }
+.horizontal > .drop-before::before { left: -6px; right: auto; }
+.horizontal > .drop-after::after { right: -6px; left: auto; }
+
+.item-label, .card-title { flex: 1; }
+.tag-pill, .count-badge { padding: 2px 8px; font-size: 0.72rem; }
+.kanban-col { min-height: 180px; padding: 12px; }

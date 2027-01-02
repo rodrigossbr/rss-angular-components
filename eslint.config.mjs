@@ -16,6 +16,7 @@ export default tseslint.config(
       'projects/rss-credit-card/src/**/*.ts',
       'projects/rss-i18n-translate/src/**/*.ts',
       'projects/rss-media-query/src/**/*.ts',
+      'projects/rss-drag-drop/src/**/*.ts',
     ],
     extends: [
       eslint.configs.recommended,
@@ -95,6 +96,7 @@ export default tseslint.config(
       'projects/rss-credit-card/src/**/*.spec.ts',
       'projects/rss-i18n-translate/src/**/*.spec.ts',
       'projects/rss-media-query/src/**/*.spec.ts',
+      'projects/rss-drag-drop/src/**/*.spec.ts',
       'src/**/*.spec.ts',
     ],
     rules: {

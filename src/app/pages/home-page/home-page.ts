@@ -7,6 +7,7 @@ import rootPkg from '../../../../package.json';
 import audioPkg from '../../../../projects/rss-audio/package.json';
 import cameraPkg from '../../../../projects/rss-camera/package.json';
 import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
+import dragDropPkg from '../../../../projects/rss-drag-drop/package.json';
 import i18nTranslatePkg from '../../../../projects/rss-i18n-translate/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
 import mediaQueryPkg from '../../../../projects/rss-media-query/package.json';
@@ -101,6 +102,14 @@ export class HomePage {
       version: mediaQueryPkg.version,
       icon: 'img/media-query-icon.png',
       npmUrl: 'https://www.npmjs.com/package/@rssbr/media-query',
+    },
+    {
+      path: '/drag-drop',
+      title: 'Drag & Drop',
+      packageName: '@rssbr/drag-drop',
+      version: dragDropPkg.version,
+      icon: 'img/drag-drop-icon.png',
+      npmUrl: 'https://www.npmjs.com/package/@rssbr/drag-drop',
     },
   ];
 
