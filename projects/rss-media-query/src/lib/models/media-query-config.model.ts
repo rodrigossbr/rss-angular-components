@@ -17,9 +17,11 @@ export interface RssMediaQueryConfig {
   readonly tabletBreakpoints: readonly RssMediaQuery[];
   /** Breakpoints classified as desktop (`isDesktop()`). Defaults to `[Large, XLarge]`. */
   readonly desktopBreakpoints: readonly RssMediaQuery[];
+  /** Optional prefix prepended to breakpoint & state CSS classes (e.g. `'mq-'` -> `mq-xsmall`, `mq-mobile`). Defaults to `''`. */
+  readonly classPrefix: string;
   /** CSS class name mapped to each `RssMediaQuery` breakpoint. */
   readonly classMap: RssMediaClassMap;
-  /** Applies helper state classes (`rss-mq-mobile`, `rss-mq-tablet`, `rss-mq-desktop`, `rss-mq-touch`, `rss-mq-portrait`, `rss-mq-landscape`). */
+  /** Applies helper state classes (`mobile`, `tablet`, `desktop`, `touch`, `portrait`, `landscape`). */
   readonly applyStateClasses: boolean;
   /** Automatically invokes `startMonitoring()` on `document.body` during app bootstrap. */
   readonly autoStartBodyMonitoring: boolean;
@@ -28,11 +30,11 @@ export interface RssMediaQueryConfig {
 }
 
 export const DEFAULT_RSS_MEDIA_QUERY_CLASS_MAP: RssMediaClassMap = {
-  [RssMediaQuery.XSmall]: 'rss-mq-xs',
-  [RssMediaQuery.Small]: 'rss-mq-sm',
-  [RssMediaQuery.Medium]: 'rss-mq-md',
-  [RssMediaQuery.Large]: 'rss-mq-lg',
-  [RssMediaQuery.XLarge]: 'rss-mq-xl',
+  [RssMediaQuery.XSmall]: 'xsmall',
+  [RssMediaQuery.Small]: 'small',
+  [RssMediaQuery.Medium]: 'medium',
+  [RssMediaQuery.Large]: 'large',
+  [RssMediaQuery.XLarge]: 'xlarge',
 };
 
 export const DEFAULT_RSS_MEDIA_QUERY_CONFIG: RssMediaQueryConfig = {
@@ -40,6 +42,7 @@ export const DEFAULT_RSS_MEDIA_QUERY_CONFIG: RssMediaQueryConfig = {
   mobileBreakpoints: [RssMediaQuery.XSmall, RssMediaQuery.Small],
   tabletBreakpoints: [RssMediaQuery.Medium],
   desktopBreakpoints: [RssMediaQuery.Large, RssMediaQuery.XLarge],
+  classPrefix: '',
   classMap: DEFAULT_RSS_MEDIA_QUERY_CLASS_MAP,
   applyStateClasses: true,
   autoStartBodyMonitoring: false,

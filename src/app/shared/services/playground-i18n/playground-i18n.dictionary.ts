@@ -909,7 +909,7 @@ const pt: PlaygroundDictionary = {
     lead: 'Detecção responsiva de breakpoints, dispositivo, entrada touch, orientação e preferências do sistema usando window.matchMedia() nativo — zero-dependency, sem Angular Material/CDK, SSR-safe, com Signals, RxJS e diretivas standalone.',
     inspectorHeading: 'Inspetor ao Vivo (RssMediaQueryService)',
     inspectorSubtitle:
-      'Redimensione a janela do navegador ou abra no celular para ver breakpoints, touch, orientação e preferências reagirem instantaneamente.',
+      'Redimensione a janela, abra no celular ou use a ferramenta de inspeção do navegador (F12 → Elementos + Device Toolbar / Renderização) para acompanhar as classes xsmall..xlarge, mobile, touch e orientação no <body> e simular Dark Mode ou Reduced Motion em tempo real.',
     activeBreakpointLabel: 'Breakpoint ativo',
     startMonitorBtn: 'Ativar Monitoramento no <body>',
     stopMonitorBtn: 'Parar Monitoramento no <body>',
@@ -917,7 +917,7 @@ const pt: PlaygroundDictionary = {
     noClassesApplied: 'nenhuma (monitoramento pausado)',
     directiveHeading: 'Sandbox da Diretiva [rssMediaQuery]',
     directiveSubtitle:
-      'Aplica e remove automaticamente as classes CSS no elemento host e emite eventos de mudança.',
+      'Aplica e remove automaticamente as classes CSS no elemento host (acompanhe também ao vivo pela inspeção do navegador em F12 → Elementos) e emite eventos de mudança.',
     applyClassesLabel: 'Aplicar classes CSS',
     applyStateLabel: 'Incluir classes de estado (mobile/touch/orientação)',
     hostClassesLabel: 'Classes no host',
@@ -1419,7 +1419,7 @@ const en: PlaygroundDictionary = {
     lead: 'Responsive breakpoint, device, touch input, orientation, and system preference detection powered by native window.matchMedia() — zero-dependency, no Angular Material/CDK, SSR-safe, with Signals, RxJS, and standalone directives.',
     inspectorHeading: 'Live Inspector (RssMediaQueryService)',
     inspectorSubtitle:
-      'Resize your browser window or open on mobile to watch breakpoints, touch, orientation, and system preferences update live.',
+      'Resize your browser window, open on mobile, or use Browser DevTools (F12 → Elements + Device Toolbar / Rendering) to inspect live xsmall..xlarge, mobile, touch, and orientation classes on <body> and emulate Dark Mode or Reduced Motion.',
     activeBreakpointLabel: 'Active breakpoint',
     startMonitorBtn: 'Start <body> Monitoring',
     stopMonitorBtn: 'Stop <body> Monitoring',
@@ -1427,7 +1427,7 @@ const en: PlaygroundDictionary = {
     noClassesApplied: 'none (monitoring paused)',
     directiveHeading: '[rssMediaQuery] Directive Sandbox',
     directiveSubtitle:
-      'Automatically syncs responsive CSS classes onto the host element and emits change outputs.',
+      'Automatically syncs responsive CSS classes onto the host element (also inspectable live in Browser DevTools under F12 → Elements) and emits change outputs.',
     applyClassesLabel: 'Apply CSS classes',
     applyStateLabel: 'Include state classes (mobile/touch/orientation)',
     hostClassesLabel: 'Host classes',

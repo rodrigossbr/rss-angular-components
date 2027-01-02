@@ -18,10 +18,10 @@
 ## ✨ Why `@rssbr/media-query`?
 
 - **Zero Angular Material / CDK Dependency**: uses native browser `window.matchMedia()` directly — lightweight, tree-shakeable (`sideEffects: false`), and fully SSR-safe.
-- **Signals & Zoneless First + RxJS Compatible**: exposes reactive `Signal`s (`current()`, `isMobile()`, `isTouch()`, `orientation()`, `prefersDark()`, `snapshot()`) alongside RxJS observables (`observe()`, `getMediaQuery()`, `isOnMediaQuery()`).
+- **Signals & Zoneless First + RxJS Compatible**: lean core Signals (`current()`, `monitoring()`, `snapshot()`) plus a unified lazy `matches()` / `observe()` API for every breakpoint, `RssMediaFeature`, or custom CSS query — opening `matchMedia` listeners only for what you actually use.
 - **Predefined Presets & Features**: built-in `material` (default), `tailwind`, and `bootstrap` breakpoint scales, device groups, range shortcuts (`sm-up`..`lg-down`), `touch` / `coarse-pointer` / `fine-pointer` / `can-hover`, `retina`, `portrait` / `landscape`, `prefers-dark`, `reduced-motion`, `high-contrast`, and `print`.
 - **Two Standalone Directives**: `[rssMediaQuery]` attribute directive (syncs CSS classes and emits change events) and `*rssMediaIf` structural directive (declarative conditional rendering with `else` template).
-- **Optional `<body>` Class Monitoring**: syncs `rss-mq-xs`..`rss-mq-xl` plus `rss-mq-mobile`, `rss-mq-tablet`, `rss-mq-desktop`, `rss-mq-touch`, `rss-mq-portrait`, and `rss-mq-landscape` onto `document.body` cleanly.
+- **Optional `<body>` Class Monitoring**: syncs `xsmall`..`xlarge` plus `mobile`, `tablet`, `desktop`, `touch`, `portrait`, and `landscape` onto `document.body` cleanly (with optional `classPrefix`, e.g. `'mq-'` to avoid Bootstrap's `.small` collision).
 
 ---
 
@@ -45,8 +45,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRssMediaQuery({
       preset: 'material',            // 'material' | 'tailwind' | 'bootstrap'
-      autoStartBodyMonitoring: true, // Syncs rss-mq-* classes on <body>
-      applyStateClasses: true,
+      autoStartBodyMonitoring: true, // Syncs xsmall..xlarge classes on <body>
+      applyStateClasses: true,       // Adds mobile / tablet / desktop / touch / portrait / landscape
+      classPrefix: '',               // Optional prefix (e.g. 'mq-' for Bootstrap)
       ssrFallbackBreakpoint: RssMediaQuery.Large,
       mobileBreakpoints: [RssMediaQuery.XSmall, RssMediaQuery.Small],
       tabletBreakpoints: [RssMediaQuery.Medium],
@@ -73,8 +74,8 @@ import { RssMediaFeature, RssMediaQuery, RssMediaQueryService } from '@rssbr/med
 @Component({
   selector: 'app-hud',
   template: `
-    <p>Breakpoint: {{ mq.current() }} ({{ mq.orientation() }})</p>
-    @if (mq.isTouch() || mq.isMobile()) {
+    <p>Breakpoint: {{ mq.current() }} ({{ mq.snapshot().orientation }})</p>
+    @if (isTouch() || isMobile()) {
       <app-touch-gamepad />
     }
   `,
@@ -82,6 +83,8 @@ import { RssMediaFeature, RssMediaQuery, RssMediaQueryService } from '@rssbr/med
 export class HudComponent {
   protected readonly mq = inject(RssMediaQueryService);
 
+  protected readonly isTouch = this.mq.matches(RssMediaFeature.Touch);
+  protected readonly isMobile = this.mq.matches(RssMediaFeature.Mobile);
   protected readonly isTabletUp = this.mq.isAtLeast(RssMediaQuery.Medium);
   protected readonly isMobileDown = this.mq.isAtMost(RssMediaQuery.Small);
   protected readonly prefersDark = this.mq.matches(RssMediaFeature.PrefersDark);
@@ -102,7 +105,13 @@ export class HudComponent {
 
 ```ts
 import { Component } from '@angular/core';
-import { RssMediaIfDirective, RssMediaQuery, RssMediaQueryDirective } from '@rssbr/media-query';
+import {
+  RssMediaIfDirective,
+  RssMediaOrientation,
+  RssMediaQuery,
+  RssMediaQueryDirective,
+  RssMediaQuerySnapshot,
+} from '@rssbr/media-query';
 
 @Component({
   selector: 'app-shell',
@@ -125,6 +134,8 @@ import { RssMediaIfDirective, RssMediaQuery, RssMediaQueryDirective } from '@rss
         Mobile Nav
       </nav>
       <ng-template #desktopNav><nav>Desktop Nav</nav></ng-template>
+
+      <aside *rssMediaIf="'(min-width: 1400px)'">Ultra-wide Panel</aside>
     </main>
   `,
 })
@@ -133,48 +144,50 @@ export class ShellComponent {
   protected onBreakpoint(bp: RssMediaQuery): void { console.log(bp); }
   protected onMobile(isMobile: boolean): void { console.log(isMobile); }
   protected onTouch(isTouch: boolean): void { console.log(isTouch); }
-  protected onOrientation(orientation: string): void { console.log(orientation); }
-  protected onSnapshot(snapshot: unknown): void { console.log(snapshot); }
+  protected onOrientation(orientation: RssMediaOrientation): void { console.log(orientation); }
+  protected onSnapshot(snapshot: RssMediaQuerySnapshot): void { console.log(snapshot); }
 }
 ```
+
+> **Tip (Browser DevTools):** You can also follow every change live using your browser's inspection tools (`F12` → **Elements** to watch `xsmall`..`xlarge`, `mobile`, `tablet`, `desktop`, `touch`, `portrait`, and `landscape` classes update on `<body>` or `[rssMediaQuery]` hosts, plus **Device Toolbar** and **Rendering** to emulate smartphones, touch input, orientation, `prefers-color-scheme`, and `prefers-reduced-motion`).
 
 ---
 
 ## 🎯 Built-In `RssMediaFeature` Presets (31 Ready-to-Use)
 
-| Category | Enum Member | String Value | Resolved CSS Query |
-| :--- | :--- | :--- | :--- |
-| **Device Groups** | `Mobile` | `'mobile'` | Combined queries from `mobileBreakpoints` (default: `XSmall`, `Small`) |
-| | `Tablet` | `'tablet'` | Combined queries from `tabletBreakpoints` (default: `Medium`) |
-| | `Desktop` | `'desktop'` | Combined queries from `desktopBreakpoints` (default: `Large`, `XLarge`) |
-| **Material Combos** | `Handset` | `'handset'` | `(max-width: 599.98px) and (orientation: portrait), (max-width: 959.98px) and (orientation: landscape)` |
-| | `HandsetPortrait` | `'handset-portrait'` | `(max-width: 599.98px) and (orientation: portrait)` |
-| | `HandsetLandscape` | `'handset-landscape'` | `(max-width: 959.98px) and (orientation: landscape)` |
-| | `TabletPortrait` | `'tablet-portrait'` | `(min-width: 600px) and (max-width: 839.98px) and (orientation: portrait)` |
-| | `TabletLandscape` | `'tablet-landscape'` | `(min-width: 960px) and (max-width: 1279.98px) and (orientation: landscape)` |
-| | `Web` | `'web'` | `(min-width: 840px) and (orientation: portrait), (min-width: 1280px) and (orientation: landscape)` |
-| | `WebPortrait` | `'web-portrait'` | `(min-width: 840px) and (orientation: portrait)` |
-| | `WebLandscape` | `'web-landscape'` | `(min-width: 1280px) and (orientation: landscape)` |
-| **Range Shortcuts** | `SmUp` | `'sm-up'` | Active preset: `Small` + `Medium` + `Large` + `XLarge` |
-| | `MdUp` | `'md-up'` | Active preset: `Medium` + `Large` + `XLarge` |
-| | `LgUp` | `'lg-up'` | Active preset: `Large` + `XLarge` |
-| | `XlUp` | `'xl-up'` | Active preset: `XLarge` |
-| | `SmDown` | `'sm-down'` | Active preset: `XSmall` + `Small` |
-| | `MdDown` | `'md-down'` | Active preset: `XSmall` + `Small` + `Medium` |
-| | `LgDown` | `'lg-down'` | Active preset: `XSmall` + `Small` + `Medium` + `Large` |
-| **Orientation** | `Portrait` | `'portrait'` | `(orientation: portrait)` |
-| | `Landscape` | `'landscape'` | `(orientation: landscape)` |
-| **Input & Display** | `Touch` | `'touch'` | `(pointer: coarse), (any-pointer: coarse)` |
-| | `CoarsePointer` | `'coarse-pointer'` | `(pointer: coarse)` |
-| | `FinePointer` | `'fine-pointer'` | `(pointer: fine)` |
-| | `CanHover` | `'can-hover'` | `(hover: hover)` |
-| | `NoHover` | `'no-hover'` | `(hover: none)` |
-| | `Retina` | `'retina'` | `(min-resolution: 2dppx)` |
-| **Preferences & Media** | `PrefersDark` | `'prefers-dark'` | `(prefers-color-scheme: dark)` |
-| | `PrefersLight` | `'prefers-light'` | `(prefers-color-scheme: light)` |
-| | `ReducedMotion` | `'reduced-motion'` | `(prefers-reduced-motion: reduce)` |
-| | `HighContrast` | `'high-contrast'` | `(prefers-contrast: more)` |
-| | `Print` | `'print'` | `print` |
+| Category | Enum Member | String Value | What It Detects | Resolved CSS Query |
+| :--- | :--- | :--- | :--- | :--- |
+| **Device Groups** | `Mobile` | `'mobile'` | Mobile viewport sizes (configurable) | Combined queries from `mobileBreakpoints` (default: `XSmall`, `Small`) |
+| | `Tablet` | `'tablet'` | Tablet viewport sizes (configurable) | Combined queries from `tabletBreakpoints` (default: `Medium`) |
+| | `Desktop` | `'desktop'` | Desktop viewport sizes (configurable) | Combined queries from `desktopBreakpoints` (default: `Large`, `XLarge`) |
+| **Material Combos** | `Handset` | `'handset'` | Phone-sized screen in portrait or landscape | `(max-width: 599.98px) and (orientation: portrait), (max-width: 959.98px) and (orientation: landscape)` |
+| | `HandsetPortrait` | `'handset-portrait'` | Phone held vertically | `(max-width: 599.98px) and (orientation: portrait)` |
+| | `HandsetLandscape` | `'handset-landscape'` | Phone rotated horizontally | `(max-width: 959.98px) and (orientation: landscape)` |
+| | `TabletPortrait` | `'tablet-portrait'` | Tablet held vertically | `(min-width: 600px) and (max-width: 839.98px) and (orientation: portrait)` |
+| | `TabletLandscape` | `'tablet-landscape'` | Tablet rotated horizontally | `(min-width: 960px) and (max-width: 1279.98px) and (orientation: landscape)` |
+| | `Web` | `'web'` | Desktop-sized viewport in portrait or landscape | `(min-width: 840px) and (orientation: portrait), (min-width: 1280px) and (orientation: landscape)` |
+| | `WebPortrait` | `'web-portrait'` | Large vertical screen / monitor | `(min-width: 840px) and (orientation: portrait)` |
+| | `WebLandscape` | `'web-landscape'` | Standard widescreen desktop | `(min-width: 1280px) and (orientation: landscape)` |
+| **Range Shortcuts** | `SmUp` | `'sm-up'` | `Small` and wider | Active preset: `Small` + `Medium` + `Large` + `XLarge` |
+| | `MdUp` | `'md-up'` | `Medium` and wider | Active preset: `Medium` + `Large` + `XLarge` |
+| | `LgUp` | `'lg-up'` | `Large` and wider | Active preset: `Large` + `XLarge` |
+| | `XlUp` | `'xl-up'` | `XLarge` only | Active preset: `XLarge` |
+| | `SmDown` | `'sm-down'` | `Small` and narrower | Active preset: `XSmall` + `Small` |
+| | `MdDown` | `'md-down'` | `Medium` and narrower | Active preset: `XSmall` + `Small` + `Medium` |
+| | `LgDown` | `'lg-down'` | `Large` and narrower | Active preset: `XSmall` + `Small` + `Medium` + `Large` |
+| **Orientation** | `Portrait` | `'portrait'` | Height greater than or equal to width | `(orientation: portrait)` |
+| | `Landscape` | `'landscape'` | Width greater than height | `(orientation: landscape)` |
+| **Input & Display** | `Touch` | `'touch'` | Touchscreens (phones & tablets, even in landscape) | `(pointer: coarse), (any-pointer: coarse)` |
+| | `CoarsePointer` | `'coarse-pointer'` | Primary input is touch / finger | `(pointer: coarse)` |
+| | `FinePointer` | `'fine-pointer'` | Primary input is mouse / trackpad | `(pointer: fine)` |
+| | `CanHover` | `'can-hover'` | Device supports true hover states | `(hover: hover)` |
+| | `NoHover` | `'no-hover'` | Device has no hover capability (touch-only) | `(hover: none)` |
+| | `Retina` | `'retina'` | High-DPI / 2x pixel density displays | `(min-resolution: 2dppx)` |
+| **Preferences & Media** | `PrefersDark` | `'prefers-dark'` | OS or browser dark mode preference | `(prefers-color-scheme: dark)` |
+| | `PrefersLight` | `'prefers-light'` | OS or browser light mode preference | `(prefers-color-scheme: light)` |
+| | `ReducedMotion` | `'reduced-motion'` | Accessibility setting to minimize animations | `(prefers-reduced-motion: reduce)` |
+| | `HighContrast` | `'high-contrast'` | Accessibility setting for increased contrast | `(prefers-contrast: more)` |
+| | `Print` | `'print'` | Print preview or printed page | `print` |
 
 ---
 
@@ -182,11 +195,11 @@ export class ShellComponent {
 
 | Breakpoint | `material` (default) | `tailwind` | `bootstrap` | Default Class |
 | :--- | :--- | :--- | :--- | :--- |
-| `XSmall` | `< 600px` | `< 640px` | `< 576px` | `rss-mq-xs` |
-| `Small` | `600px – 959.98px` | `640px – 767.98px` | `576px – 767.98px` | `rss-mq-sm` |
-| `Medium` | `960px – 1279.98px` | `768px – 1023.98px` | `768px – 991.98px` | `rss-mq-md` |
-| `Large` | `1280px – 1919.98px` | `1024px – 1279.98px` | `992px – 1199.98px` | `rss-mq-lg` |
-| `XLarge` | `>= 1920px` | `>= 1280px` | `>= 1200px` | `rss-mq-xl` |
+| `XSmall` | `< 600px` | `< 640px` | `< 576px` | `xsmall` |
+| `Small` | `600px – 959.98px` | `640px – 767.98px` | `576px – 767.98px` | `small` |
+| `Medium` | `960px – 1279.98px` | `768px – 1023.98px` | `768px – 991.98px` | `medium` |
+| `Large` | `1280px – 1919.98px` | `1024px – 1279.98px` | `992px – 1199.98px` | `large` |
+| `XLarge` | `>= 1920px` | `>= 1280px` | `>= 1200px` | `xlarge` |
 
 ---
 
@@ -195,19 +208,33 @@ export class ShellComponent {
 | Member | Kind | Description |
 | :--- | :---: | :--- |
 | `current` | `Signal<RssMediaQuery>` | Active breakpoint (`XSmall`..`XLarge`). |
-| `isXSmall` .. `isXLarge` | `Signal<boolean>` | Individual breakpoint signals. |
-| `isMobile`, `isTablet`, `isDesktop` | `Signal<boolean>` | Device group signals (configurable via `provideRssMediaQuery`). |
-| `isTouch`, `isFinePointer`, `canHover`, `isRetina` | `Signal<boolean>` | Input & display capability signals. |
-| `orientation`, `isPortrait`, `isLandscape` | `Signal` | Live orientation signals. |
-| `prefersDark`, `prefersLight`, `prefersReducedMotion`, `prefersHighContrast`, `isPrint` | `Signal<boolean>` | System preference & print media signals. |
-| `snapshot` | `Signal<RssMediaQuerySnapshot>` | Immutable snapshot of all signals above. |
-| `matches(query)` | Method | Returns `Signal<boolean>` for any breakpoint, `RssMediaFeature`, array (OR), or CSS query string. |
+| `monitoring` | `Signal<boolean>` | `true` while `startMonitoring()` is active on `document.body` (or target element). |
+| `snapshot` | `Signal<RssMediaQuerySnapshot>` | Core immutable snapshot (`breakpoint`, `isMobile`, `isTablet`, `isDesktop`, `isTouch`, `orientation`). |
+| `matches(query)` | Method | Lazy `Signal<boolean>` for any breakpoint, `RssMediaFeature`, array (OR), or CSS query string. |
 | `isAtLeast(bp)` / `isAtMost(bp)` | Method | Returns `Signal<boolean>` comparing against `bp`. |
 | `observe(query)` | Method | Returns RxJS `Observable<boolean>` with `distinctUntilChanged()`. |
 | `getMediaQuery()` | Method | Returns RxJS `Observable<RssMediaQuery>`. |
 | `isOnMediaQuery(types)` | Method | Returns RxJS `Observable<boolean>` matching one or more breakpoints. |
 | `startMonitoring(target?)` / `stopMonitoring()` | Method | Syncs/removes responsive CSS classes on `document.body` (or custom element). |
-| `getClassName(bp?)` | Method | Returns CSS class mapped to `bp` (or active breakpoint). |
+| `getClassName(bp?)` | Method | Returns CSS class mapped to `bp` (or active breakpoint), including `classPrefix`. |
+| `getConfig()` | Method | Returns the resolved immutable `RssMediaQueryConfig`. |
+
+---
+
+## 🧩 Directives API (`[rssMediaQuery]` & `*rssMediaIf`)
+
+| Directive | Member | Kind | Type / Default | Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `[rssMediaQuery]` | `exportAs` | Template ref | `'rssMediaQuery'` | Exposes `current()`, `snapshot()`, and `mediaQuery` in templates. |
+| | `applyClasses` | Input | `boolean` (`true`) | Syncs the active breakpoint CSS class (`xsmall`..`xlarge`) onto the host element. |
+| | `applyStateClasses` | Input | `boolean \| undefined` | Overrides global `applyStateClasses` (`mobile`, `tablet`, `desktop`, `touch`, `portrait`, `landscape`). |
+| | `mediaQueryChange` | Output | `RssMediaQuery` | Emits whenever the active breakpoint changes. |
+| | `isMobileChange` | Output | `boolean` | Emits when entering/leaving mobile breakpoints. |
+| | `isTouchChange` | Output | `boolean` | Emits when touch capability changes. |
+| | `orientationChange` | Output | `RssMediaOrientation` | Emits when switching between `'portrait'` and `'landscape'`. |
+| | `snapshotChange` | Output | `RssMediaQuerySnapshot` | Emits the full core snapshot on any layout change. |
+| `*rssMediaIf` | `rssMediaIf` | Input (req.) | `RssMediaQueryInput` | Breakpoint, `RssMediaFeature`, array (OR), or raw CSS media query. |
+| | `rssMediaIfElse` | Input | `TemplateRef \| null` | Optional fallback template rendered when the query does not match. |
 
 ---
 
@@ -220,8 +247,9 @@ export class ShellComponent {
 | `mobileBreakpoints` | `readonly RssMediaQuery[]` | `[XSmall, Small]` | Breakpoints treated as mobile. |
 | `tabletBreakpoints` | `readonly RssMediaQuery[]` | `[Medium]` | Breakpoints treated as tablet. |
 | `desktopBreakpoints` | `readonly RssMediaQuery[]` | `[Large, XLarge]` | Breakpoints treated as desktop. |
-| `classMap` | `RssMediaClassMap` | `rss-mq-xs`..`rss-mq-xl` | CSS class applied per breakpoint. |
-| `applyStateClasses` | `boolean` | `true` | Adds `rss-mq-mobile`, `rss-mq-tablet`, `rss-mq-desktop`, `rss-mq-touch`, `rss-mq-portrait`, `rss-mq-landscape`. |
+| `classPrefix` | `string` | `''` | Optional prefix prepended to breakpoint & state classes (e.g. `'mq-'` → `mq-small`, `mq-mobile`). |
+| `classMap` | `RssMediaClassMap` | `xsmall`..`xlarge` | CSS class applied per breakpoint. |
+| `applyStateClasses` | `boolean` | `true` | Adds `mobile`, `tablet`, `desktop`, `touch`, `portrait`, `landscape`. |
 | `autoStartBodyMonitoring` | `boolean` | `false` | Automatically monitors `document.body` on app startup. |
 | `ssrFallbackBreakpoint` | `RssMediaQuery` | `RssMediaQuery.Large` | Breakpoint returned during SSR / non-browser execution. |
 

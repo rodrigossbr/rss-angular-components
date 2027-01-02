@@ -114,9 +114,9 @@ describe('RssMediaQueryDirective', () => {
     if (!box) {
       throw new Error('Expected .mq-box to be rendered');
     }
-    expect(box.classList.contains('rss-mq-lg')).toBe(true);
-    expect(box.classList.contains('rss-mq-desktop')).toBe(true);
-    expect(box.classList.contains('rss-mq-landscape')).toBe(true);
+    expect(box.classList.contains('large')).toBe(true);
+    expect(box.classList.contains('desktop')).toBe(true);
+    expect(box.classList.contains('landscape')).toBe(true);
     expect(comp.breakpoints).toEqual([RssMediaQuery.Large]);
     expect(comp.lastSnapshot?.breakpoint).toBe(RssMediaQuery.Large);
 
@@ -125,11 +125,11 @@ describe('RssMediaQueryDirective', () => {
     mock.setMatch(RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Portrait], true);
     fixture.detectChanges();
 
-    expect(box.classList.contains('rss-mq-lg')).toBe(false);
-    expect(box.classList.contains('rss-mq-xs')).toBe(true);
-    expect(box.classList.contains('rss-mq-mobile')).toBe(true);
-    expect(box.classList.contains('rss-mq-touch')).toBe(true);
-    expect(box.classList.contains('rss-mq-portrait')).toBe(true);
+    expect(box.classList.contains('large')).toBe(false);
+    expect(box.classList.contains('xsmall')).toBe(true);
+    expect(box.classList.contains('mobile')).toBe(true);
+    expect(box.classList.contains('touch')).toBe(true);
+    expect(box.classList.contains('portrait')).toBe(true);
     expect(comp.breakpoints).toEqual([RssMediaQuery.Large, RssMediaQuery.XSmall]);
     expect(comp.mobileEvents).toEqual([false, true]);
     expect(comp.touchEvents).toEqual([false, true]);
@@ -137,17 +137,17 @@ describe('RssMediaQueryDirective', () => {
 
     mock.setBreakpoint(RssMediaQuery.Medium);
     fixture.detectChanges();
-    expect(box.classList.contains('rss-mq-md')).toBe(true);
-    expect(box.classList.contains('rss-mq-tablet')).toBe(true);
+    expect(box.classList.contains('medium')).toBe(true);
+    expect(box.classList.contains('tablet')).toBe(true);
 
     comp.applyStateClasses.set(false);
     fixture.detectChanges();
-    expect(box.classList.contains('rss-mq-md')).toBe(true);
-    expect(box.classList.contains('rss-mq-tablet')).toBe(false);
+    expect(box.classList.contains('medium')).toBe(true);
+    expect(box.classList.contains('tablet')).toBe(false);
 
     comp.applyClasses.set(false);
     fixture.detectChanges();
-    expect(box.classList.contains('rss-mq-md')).toBe(false);
+    expect(box.classList.contains('medium')).toBe(false);
 
     fixture.destroy();
   });

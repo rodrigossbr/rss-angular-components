@@ -38,12 +38,26 @@ export class MediaQueryPage {
     readonly range: string;
     readonly cssClass: string;
   }[] = [
-    { key: RssMediaQuery.XSmall, range: '< 600px', cssClass: 'rss-mq-xs' },
-    { key: RssMediaQuery.Small, range: '600–959px', cssClass: 'rss-mq-sm' },
-    { key: RssMediaQuery.Medium, range: '960–1279px', cssClass: 'rss-mq-md' },
-    { key: RssMediaQuery.Large, range: '1280–1919px', cssClass: 'rss-mq-lg' },
-    { key: RssMediaQuery.XLarge, range: '≥ 1920px', cssClass: 'rss-mq-xl' },
+    { key: RssMediaQuery.XSmall, range: '< 600px', cssClass: 'xsmall' },
+    { key: RssMediaQuery.Small, range: '600–959px', cssClass: 'small' },
+    { key: RssMediaQuery.Medium, range: '960–1279px', cssClass: 'medium' },
+    { key: RssMediaQuery.Large, range: '1280–1919px', cssClass: 'large' },
+    { key: RssMediaQuery.XLarge, range: '≥ 1920px', cssClass: 'xlarge' },
   ];
+
+  private readonly managedBodyClasses = new Set<string>([
+    'xsmall',
+    'small',
+    'medium',
+    'large',
+    'xlarge',
+    'mobile',
+    'tablet',
+    'desktop',
+    'touch',
+    'portrait',
+    'landscape',
+  ]);
 
   protected readonly applyClasses = signal(true);
   protected readonly applyStateClasses = signal(true);
@@ -59,6 +73,28 @@ export class MediaQueryPage {
     const q = this.customQuery().trim();
     return q.length > 0 ? this.mq.matches(q)() : false;
   });
+
+  protected readonly statusChecks = (
+    [
+      { label: 'Mobile', query: RssMediaFeature.Mobile },
+      { label: 'Tablet', query: RssMediaFeature.Tablet },
+      { label: 'Desktop', query: RssMediaFeature.Desktop },
+      { label: 'Touch', query: RssMediaFeature.Touch },
+      { label: 'Fine Pointer', query: RssMediaFeature.FinePointer },
+      { label: 'Hover', query: RssMediaFeature.CanHover },
+      { label: 'Retina', query: RssMediaFeature.Retina },
+      { label: 'Portrait', query: RssMediaFeature.Portrait },
+      { label: 'Landscape', query: RssMediaFeature.Landscape },
+      { label: 'Dark', query: RssMediaFeature.PrefersDark },
+      { label: 'Light', query: RssMediaFeature.PrefersLight },
+      { label: 'Reduced Motion', query: RssMediaFeature.ReducedMotion },
+      { label: 'High Contrast', query: RssMediaFeature.HighContrast },
+      { label: 'Print', query: RssMediaFeature.Print },
+    ] as const
+  ).map((item) => ({
+    label: item.label,
+    active: this.mq.matches(item.query),
+  }));
 
   protected readonly rangeChecks = [
     { label: 'isAtLeast(Small)', active: this.mq.isAtLeast(RssMediaQuery.Small) },
@@ -122,8 +158,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRssMediaQuery({
       preset: 'material',                    // 'material' | 'tailwind' | 'bootstrap'
-      autoStartBodyMonitoring: true,         // Syncs rss-mq-* classes on <body>
-      applyStateClasses: true,               // Adds rss-mq-mobile / tablet / desktop / touch / portrait / landscape
+      autoStartBodyMonitoring: true,         // Syncs xsmall..xlarge classes on <body>
+      applyStateClasses: true,               // Adds mobile / tablet / desktop / touch / portrait / landscape
+      classPrefix: '',                       // Optional prefix (e.g. 'mq-' to avoid Bootstrap .small collision)
       ssrFallbackBreakpoint: RssMediaQuery.Large,
       mobileBreakpoints: [RssMediaQuery.XSmall, RssMediaQuery.Small],
       tabletBreakpoints: [RssMediaQuery.Medium],
@@ -142,15 +179,15 @@ export const appConfig: ApplicationConfig = {
   ],
 };`;
 
-  protected readonly serviceSnippet = `// 2. Inject RssMediaQueryService anywhere — Signals First + RxJS + manual monitoring
+  protected readonly serviceSnippet = `// 2. Inject RssMediaQueryService anywhere — minimal core Signals + unified matches() + RxJS
 import { Component, inject } from '@angular/core';
 import { RssMediaFeature, RssMediaQuery, RssMediaQueryService } from '@rssbr/media-query';
 
 @Component({
   selector: 'app-game-hud',
   template: \`
-    <p>Breakpoint: {{ mq.current() }} ({{ mq.orientation() }}) — {{ activeClass }}</p>
-    @if (mq.isTouch() || mq.isMobile()) {
+    <p>Breakpoint: {{ mq.current() }} ({{ mq.snapshot().orientation }}) — {{ activeClass }}</p>
+    @if (isTouch() || isMobile()) {
       <app-touch-gamepad />
     }
   \`,
@@ -159,7 +196,9 @@ export class GameHudComponent {
   protected readonly mq = inject(RssMediaQueryService);
   protected readonly activeClass = this.mq.getClassName();
 
-  // Range & custom Signal helpers:
+  // Unified matches() + range helpers (all lazy Signal<boolean>):
+  protected readonly isTouch = this.mq.matches(RssMediaFeature.Touch);
+  protected readonly isMobile = this.mq.matches(RssMediaFeature.Mobile);
   protected readonly isTabletUp = this.mq.isAtLeast(RssMediaQuery.Medium);
   protected readonly isMobileDown = this.mq.isAtMost(RssMediaQuery.Small);
   protected readonly isCompact = this.mq.matches([RssMediaQuery.XSmall, RssMediaQuery.Small]);
@@ -200,7 +239,7 @@ import {
       (orientationChange)="onOrientation($event)"
       (snapshotChange)="onSnapshot($event)"
     >
-      Active: {{ mq.current() }} — Touch: {{ mq.isTouch() }}
+      Active: {{ mq.current() }} — Touch: {{ mq.snapshot().isTouch }}
     </main>
   \`,
 })
@@ -280,7 +319,7 @@ export class ControlsComponent {
   private syncBodyClasses(): void {
     this.bodyClasses.set(
       Array.from(this.document.body.classList)
-        .filter((cls) => cls.startsWith('rss-mq-'))
+        .filter((cls) => this.managedBodyClasses.has(cls))
         .join(' '),
     );
   }

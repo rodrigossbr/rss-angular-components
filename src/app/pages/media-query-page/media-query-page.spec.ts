@@ -41,13 +41,14 @@ describe('MediaQueryPage', () => {
     const input = el.querySelector<HTMLInputElement>('#mq-custom-query');
     expect(input?.value).toBe('touch');
 
+    const bpClasses = ['xsmall', 'small', 'medium', 'large', 'xlarge'];
     const monitorBtn = el.querySelector<HTMLButtonElement>('.btn-primary');
     monitorBtn?.click();
     fixture.detectChanges();
-    expect(Array.from(document.body.classList).some((c) => c.startsWith('rss-mq-'))).toBe(true);
+    expect(Array.from(document.body.classList).some((c) => bpClasses.includes(c))).toBe(true);
 
     monitorBtn?.click();
     fixture.detectChanges();
-    expect(Array.from(document.body.classList).some((c) => c.startsWith('rss-mq-'))).toBe(false);
+    expect(Array.from(document.body.classList).some((c) => bpClasses.includes(c))).toBe(false);
   });
 });

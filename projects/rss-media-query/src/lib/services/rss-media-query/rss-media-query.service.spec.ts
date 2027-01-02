@@ -83,20 +83,21 @@ describe('RssMediaQueryService', () => {
     vi.restoreAllMocks();
   });
 
-  it('should expose reactive signals for breakpoints, device groups, input, orientation, and preferences', () => {
+  it('should expose core signals and unified matches() for breakpoints, devices, input, orientation, and preferences', () => {
     TestBed.configureTestingModule({});
     const service = TestBed.inject(RssMediaQueryService);
 
     expect(service.current()).toBe(RssMediaQuery.Large);
-    expect(service.isLarge()).toBe(true);
-    expect(service.isDesktop()).toBe(true);
-    expect(service.isMobile()).toBe(false);
-    expect(service.isTablet()).toBe(false);
-    expect(service.isLandscape()).toBe(true);
-    expect(service.orientation()).toBe('landscape');
-    expect(service.getClassName()).toBe('rss-mq-lg');
+    expect(service.matches(RssMediaQuery.Large)()).toBe(true);
+    expect(service.matches(RssMediaFeature.Desktop)()).toBe(true);
+    expect(service.matches(RssMediaFeature.Mobile)()).toBe(false);
+    expect(service.matches(RssMediaFeature.Tablet)()).toBe(false);
+    expect(service.snapshot().orientation).toBe('landscape');
+    expect(service.getClassName()).toBe('large');
     expect(service.getConfig().preset).toBe('material');
 
+    const prefersDark = service.matches(RssMediaFeature.PrefersDark);
+    const reducedMotion = service.matches(RssMediaFeature.ReducedMotion);
     mock.setBreakpoint(RssMediaQuery.XSmall);
     mock.setMatch(RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Touch], true);
     mock.setMatch(RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Portrait], true);
@@ -104,15 +105,21 @@ describe('RssMediaQueryService', () => {
     mock.setMatch(RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.ReducedMotion], true);
 
     expect(service.current()).toBe(RssMediaQuery.XSmall);
-    expect(service.isXSmall()).toBe(true);
-    expect(service.isMobile()).toBe(true);
-    expect(service.isDesktop()).toBe(false);
-    expect(service.isTouch()).toBe(true);
-    expect(service.isPortrait()).toBe(true);
-    expect(service.orientation()).toBe('portrait');
-    expect(service.prefersDark()).toBe(true);
-    expect(service.prefersReducedMotion()).toBe(true);
-    expect(service.snapshot().breakpoint).toBe(RssMediaQuery.XSmall);
+    expect(service.matches(RssMediaQuery.XSmall)()).toBe(true);
+    expect(service.matches(RssMediaFeature.Mobile)()).toBe(true);
+    expect(service.matches(RssMediaFeature.Desktop)()).toBe(false);
+    expect(service.matches(RssMediaFeature.Touch)()).toBe(true);
+    expect(service.matches(RssMediaFeature.Portrait)()).toBe(true);
+    expect(service.snapshot()).toEqual({
+      breakpoint: RssMediaQuery.XSmall,
+      isMobile: true,
+      isTablet: false,
+      isDesktop: false,
+      isTouch: true,
+      orientation: 'portrait',
+    });
+    expect(prefersDark()).toBe(true);
+    expect(reducedMotion()).toBe(true);
     expect(service.isAtMost(RssMediaQuery.Small)()).toBe(true);
     expect(service.isAtLeast(RssMediaQuery.Medium)()).toBe(false);
   });
@@ -163,9 +170,9 @@ describe('RssMediaQueryService', () => {
 
     const service = TestBed.inject(RssMediaQueryService);
     expect(service.monitoring()).toBe(true);
-    expect(document.body.classList.contains('rss-mq-lg')).toBe(true);
-    expect(document.body.classList.contains('rss-mq-desktop')).toBe(true);
-    expect(document.body.classList.contains('rss-mq-landscape')).toBe(true);
+    expect(document.body.classList.contains('large')).toBe(true);
+    expect(document.body.classList.contains('desktop')).toBe(true);
+    expect(document.body.classList.contains('landscape')).toBe(true);
 
     const customEl = document.createElement('div');
     mock.setBreakpoint(RssMediaQuery.Medium, 'tailwind');
@@ -174,22 +181,39 @@ describe('RssMediaQueryService', () => {
     service.startMonitoring(customEl);
     TestBed.tick();
 
-    expect(document.body.classList.contains('rss-mq-lg')).toBe(false);
-    expect(customEl.classList.contains('rss-mq-md')).toBe(true);
-    expect(customEl.classList.contains('rss-mq-tablet')).toBe(true);
-    expect(customEl.classList.contains('rss-mq-touch')).toBe(true);
-    expect(customEl.classList.contains('rss-mq-portrait')).toBe(true);
+    expect(document.body.classList.contains('large')).toBe(false);
+    expect(customEl.classList.contains('medium')).toBe(true);
+    expect(customEl.classList.contains('tablet')).toBe(true);
+    expect(customEl.classList.contains('touch')).toBe(true);
+    expect(customEl.classList.contains('portrait')).toBe(true);
 
     mock.setBreakpoint(RssMediaQuery.XSmall, 'tailwind');
     TestBed.tick();
-    expect(customEl.classList.contains('rss-mq-md')).toBe(false);
-    expect(customEl.classList.contains('rss-mq-xs')).toBe(true);
-    expect(customEl.classList.contains('rss-mq-mobile')).toBe(true);
+    expect(customEl.classList.contains('medium')).toBe(false);
+    expect(customEl.classList.contains('xsmall')).toBe(true);
+    expect(customEl.classList.contains('mobile')).toBe(true);
 
     service.stopMonitoring();
     expect(service.monitoring()).toBe(false);
-    expect(customEl.classList.contains('rss-mq-xs')).toBe(false);
-    expect(customEl.classList.contains('rss-mq-mobile')).toBe(false);
+    expect(customEl.classList.contains('xsmall')).toBe(false);
+    expect(customEl.classList.contains('mobile')).toBe(false);
+  });
+
+  it('should support optional classPrefix to avoid CSS collisions (e.g. Bootstrap)', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRssMediaQuery({
+          classPrefix: 'mq-',
+          autoStartBodyMonitoring: true,
+        }),
+      ],
+    });
+
+    const service = TestBed.inject(RssMediaQueryService);
+    expect(service.getClassName()).toBe('mq-large');
+    expect(document.body.classList.contains('mq-large')).toBe(true);
+    expect(document.body.classList.contains('mq-desktop')).toBe(true);
+    expect(document.body.classList.contains('mq-landscape')).toBe(true);
   });
 
   it('should operate safely on SSR without window.matchMedia', () => {
@@ -202,9 +226,14 @@ describe('RssMediaQueryService', () => {
 
     const service = TestBed.inject(RssMediaQueryService);
     expect(service.current()).toBe(RssMediaQuery.Medium);
-    expect(service.isTablet()).toBe(true);
-    expect(service.isTouch()).toBe(false);
-    expect(service.isLandscape()).toBe(true);
+    expect(service.snapshot()).toEqual({
+      breakpoint: RssMediaQuery.Medium,
+      isMobile: false,
+      isTablet: true,
+      isDesktop: false,
+      isTouch: false,
+      orientation: 'landscape',
+    });
     expect(service.matches('(min-width: 500px)')()).toBe(false);
   });
 });

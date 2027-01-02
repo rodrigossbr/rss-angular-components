@@ -5,6 +5,7 @@ import {
   RssMediaQuery,
   RssMediaQueryConfig,
   RssMediaQueryInput,
+  RssMediaQuerySnapshot,
 } from '../models';
 
 /**
@@ -74,12 +75,12 @@ export class RssMediaQueryUtils {
   };
 
   public static readonly STATE_CLASSES = {
-    mobile: 'rss-mq-mobile',
-    tablet: 'rss-mq-tablet',
-    desktop: 'rss-mq-desktop',
-    touch: 'rss-mq-touch',
-    portrait: 'rss-mq-portrait',
-    landscape: 'rss-mq-landscape',
+    mobile: 'mobile',
+    tablet: 'tablet',
+    desktop: 'desktop',
+    touch: 'touch',
+    portrait: 'portrait',
+    landscape: 'landscape',
   } as const;
 
   private static readonly RANGE_BOUNDS: Readonly<
@@ -170,13 +171,78 @@ export class RssMediaQueryUtils {
   ): readonly string[] {
     const tokens = Array.isArray(input) ? input : [input];
     const resolved = new Set<string>();
-    for (const token of tokens) {
-      const cssQuery = RssMediaQueryUtils.resolveCssQuery(String(token), breakpoints, config);
+    for (const rawToken of tokens) {
+      const token = String(rawToken);
+      const group = RssMediaQueryUtils.resolveBreakpointGroup(token, config);
+      if (group) {
+        for (const bp of group) {
+          resolved.add(breakpoints[bp]);
+        }
+        continue;
+      }
+      const cssQuery = RssMediaQueryUtils.resolveCssQuery(token, breakpoints, config);
       if (cssQuery.length > 0) {
         resolved.add(cssQuery);
       }
     }
     return Array.from(resolved);
+  }
+
+  public static formatClassName(name: string, prefix: string): string {
+    return prefix ? `${prefix}${name}` : name;
+  }
+
+  public static collectClasses(
+    snapshot: RssMediaQuerySnapshot,
+    config: RssMediaQueryConfig,
+    includeState: boolean,
+  ): string[] {
+    const classes: string[] = [
+      RssMediaQueryUtils.formatClassName(config.classMap[snapshot.breakpoint], config.classPrefix),
+    ];
+    if (includeState) {
+      if (snapshot.isMobile) {
+        classes.push(
+          RssMediaQueryUtils.formatClassName(
+            RssMediaQueryUtils.STATE_CLASSES.mobile,
+            config.classPrefix,
+          ),
+        );
+      }
+      if (snapshot.isTablet) {
+        classes.push(
+          RssMediaQueryUtils.formatClassName(
+            RssMediaQueryUtils.STATE_CLASSES.tablet,
+            config.classPrefix,
+          ),
+        );
+      }
+      if (snapshot.isDesktop) {
+        classes.push(
+          RssMediaQueryUtils.formatClassName(
+            RssMediaQueryUtils.STATE_CLASSES.desktop,
+            config.classPrefix,
+          ),
+        );
+      }
+      if (snapshot.isTouch) {
+        classes.push(
+          RssMediaQueryUtils.formatClassName(
+            RssMediaQueryUtils.STATE_CLASSES.touch,
+            config.classPrefix,
+          ),
+        );
+      }
+      classes.push(
+        RssMediaQueryUtils.formatClassName(
+          snapshot.orientation === 'portrait'
+            ? RssMediaQueryUtils.STATE_CLASSES.portrait
+            : RssMediaQueryUtils.STATE_CLASSES.landscape,
+          config.classPrefix,
+        ),
+      );
+    }
+    return classes;
   }
 
   public static addMediaListener(
@@ -203,5 +269,24 @@ export class RssMediaQueryUtils {
     }
 
     return () => undefined;
+  }
+
+  private static resolveBreakpointGroup(
+    token: string,
+    config: RssMediaQueryConfig,
+  ): readonly RssMediaQuery[] | null {
+    if (token === (RssMediaFeature.Mobile as string)) {
+      return config.mobileBreakpoints;
+    }
+    if (token === (RssMediaFeature.Tablet as string)) {
+      return config.tabletBreakpoints;
+    }
+    if (token === (RssMediaFeature.Desktop as string)) {
+      return config.desktopBreakpoints;
+    }
+    if (Object.prototype.hasOwnProperty.call(RssMediaQueryUtils.RANGE_BOUNDS, token)) {
+      return RssMediaQueryUtils.RANGE_BOUNDS[token];
+    }
+    return null;
   }
 }

@@ -37,25 +37,11 @@
     </div>
 
     <div class="badges-grid">
-      <span class="status-chip" [class.on]="mq.isMobile()">Mobile: {{ mq.isMobile() }}</span>
-      <span class="status-chip" [class.on]="mq.isTablet()">Tablet: {{ mq.isTablet() }}</span>
-      <span class="status-chip" [class.on]="mq.isDesktop()">Desktop: {{ mq.isDesktop() }}</span>
-      <span class="status-chip" [class.on]="mq.isTouch()">Touch: {{ mq.isTouch() }}</span>
-      <span class="status-chip" [class.on]="mq.isFinePointer()">
-        Fine Pointer: {{ mq.isFinePointer() }}
-      </span>
-      <span class="status-chip" [class.on]="mq.canHover()">Hover: {{ mq.canHover() }}</span>
-      <span class="status-chip" [class.on]="mq.isRetina()">Retina: {{ mq.isRetina() }}</span>
-      <span class="status-chip on">Orientation: {{ mq.orientation() }}</span>
-      <span class="status-chip" [class.on]="mq.prefersDark()">Dark: {{ mq.prefersDark() }}</span>
-      <span class="status-chip" [class.on]="mq.prefersLight()">Light: {{ mq.prefersLight() }}</span>
-      <span class="status-chip" [class.on]="mq.prefersReducedMotion()">
-        Reduced Motion: {{ mq.prefersReducedMotion() }}
-      </span>
-      <span class="status-chip" [class.on]="mq.prefersHighContrast()">
-        High Contrast: {{ mq.prefersHighContrast() }}
-      </span>
-      <span class="status-chip" [class.on]="mq.isPrint()">Print: {{ mq.isPrint() }}</span>
+      @for (item of statusChecks; track item.label) {
+        <span class="status-chip" [class.on]="item.active()">
+          {{ item.label }}: {{ item.active() }}
+        </span>
+      }
     </div>
 
     <div class="forms-demo-footer">

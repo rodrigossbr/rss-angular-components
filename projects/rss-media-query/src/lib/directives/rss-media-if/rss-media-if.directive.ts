@@ -5,12 +5,6 @@ import { RssMediaQueryService } from '../../services/rss-media-query/rss-media-q
 /**
  * Structural directive that renders its template only when the given breakpoint, `RssMediaFeature`,
  * array (logical OR), or raw CSS media query matches. Supports an optional `else` template.
- *
- * @example
- * ```html
- * <app-touch-controls *rssMediaIf="'touch'" />
- * <nav *rssMediaIf="['Large', 'XLarge']; else mobileNav">...</nav>
- * ```
  */
 @Directive({
   selector: '[rssMediaIf]',
@@ -27,18 +21,22 @@ export class RssMediaIfDirective {
 
   public constructor() {
     effect(() => {
-      const matched = this.mediaQuery.matches(this.rssMediaIf())();
-      const targetTemplate = matched ? this.templateRef : this.rssMediaIfElse();
-
-      if (targetTemplate === this.activeTemplate) {
-        return;
-      }
-
-      this.viewContainer.clear();
-      this.activeTemplate = targetTemplate;
-      if (targetTemplate) {
-        this.viewContainer.createEmbeddedView(targetTemplate);
-      }
+      this.updateView();
     });
+  }
+
+  private updateView(): void {
+    const matched = this.mediaQuery.matches(this.rssMediaIf())();
+    const targetTemplate = matched ? this.templateRef : this.rssMediaIfElse();
+
+    if (targetTemplate === this.activeTemplate) {
+      return;
+    }
+
+    this.viewContainer.clear();
+    this.activeTemplate = targetTemplate;
+    if (targetTemplate) {
+      this.viewContainer.createEmbeddedView(targetTemplate);
+    }
   }
 }

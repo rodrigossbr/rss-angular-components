@@ -16,7 +16,6 @@ import {
   RSS_MEDIA_QUERY_CONFIG,
   RssMediaBreakpointsMap,
   RssMediaFeature,
-  RssMediaOrientation,
   RssMediaQuery,
   RssMediaQueryConfig,
   RssMediaQueryInput,
@@ -32,175 +31,40 @@ interface QueryEntry {
 
 /**
  * Zero-dependency, SSR-safe reactive media query & breakpoint service powered by native `window.matchMedia()`.
- * Provides Signals, RxJS observables, device/input/orientation/preference helpers, and optional body class monitoring.
+ * Exposes minimal core Signals (`current`, `monitoring`, `snapshot`), a unified `matches()` / `observe()` API
+ * for every breakpoint, `RssMediaFeature`, or custom CSS query, and optional body class monitoring.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class RssMediaQueryService implements OnDestroy {
-  public readonly current: Signal<RssMediaQuery>;
-  public readonly isXSmall: Signal<boolean>;
-  public readonly isSmall: Signal<boolean>;
-  public readonly isMedium: Signal<boolean>;
-  public readonly isLarge: Signal<boolean>;
-  public readonly isXLarge: Signal<boolean>;
-  public readonly isMobile: Signal<boolean>;
-  public readonly isTablet: Signal<boolean>;
-  public readonly isDesktop: Signal<boolean>;
-  public readonly isTouch: Signal<boolean>;
-  public readonly isFinePointer: Signal<boolean>;
-  public readonly canHover: Signal<boolean>;
-  public readonly isRetina: Signal<boolean>;
-  public readonly orientation: Signal<RssMediaOrientation>;
-  public readonly isPortrait: Signal<boolean>;
-  public readonly isLandscape: Signal<boolean>;
-  public readonly prefersDark: Signal<boolean>;
-  public readonly prefersLight: Signal<boolean>;
-  public readonly prefersReducedMotion: Signal<boolean>;
-  public readonly prefersHighContrast: Signal<boolean>;
-  public readonly isPrint: Signal<boolean>;
-  public readonly snapshot: Signal<RssMediaQuerySnapshot>;
-  public readonly monitoring: Signal<boolean>;
+  public readonly current: Signal<RssMediaQuery> = computed<RssMediaQuery>(() =>
+    this.resolveCurrentBreakpoint(),
+  );
+  public readonly monitoring: Signal<boolean> = computed<boolean>(() => this.monitoringState());
+  public readonly snapshot: Signal<RssMediaQuerySnapshot> = computed<RssMediaQuerySnapshot>(() =>
+    this.buildSnapshot(),
+  );
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT, { optional: true });
   private readonly userConfig = inject(RSS_MEDIA_QUERY_CONFIG, { optional: true });
 
-  private readonly config: RssMediaQueryConfig;
-  private readonly breakpoints: RssMediaBreakpointsMap;
+  private readonly config: RssMediaQueryConfig = this.buildConfig();
+  private readonly breakpoints: RssMediaBreakpointsMap = RssMediaQueryUtils.resolveBreakpoints(
+    this.config,
+  );
   private readonly entries = new Map<string, QueryEntry>();
-  private readonly currentSubject: BehaviorSubject<RssMediaQuery>;
+  private readonly currentSubject = new BehaviorSubject<RssMediaQuery>(
+    this.config.ssrFallbackBreakpoint,
+  );
   private readonly monitoringState = signal<boolean>(false);
   private readonly monitorTargetState = signal<HTMLElement | null>(null);
   private lastMonitorTarget: HTMLElement | null = null;
   private appliedClasses: string[] = [];
 
   public constructor() {
-    this.config = {
-      ...DEFAULT_RSS_MEDIA_QUERY_CONFIG,
-      ...this.userConfig,
-      classMap: {
-        ...DEFAULT_RSS_MEDIA_QUERY_CONFIG.classMap,
-        ...this.userConfig?.classMap,
-      },
-    };
-    this.breakpoints = RssMediaQueryUtils.resolveBreakpoints(this.config);
-
-    const bpSignals = RssMediaQueryUtils.BREAKPOINT_ORDER.map((bp) => ({
-      bp,
-      sig: this.getOrCreateEntry(this.breakpoints[bp], bp === this.config.ssrFallbackBreakpoint)
-        .signal,
-    }));
-
-    this.current = computed<RssMediaQuery>(() => {
-      for (const item of bpSignals) {
-        if (item.sig()) {
-          return item.bp;
-        }
-      }
-      return this.config.ssrFallbackBreakpoint;
-    });
-
-    this.currentSubject = new BehaviorSubject<RssMediaQuery>(this.current());
-
-    this.isXSmall = computed<boolean>(() => this.current() === RssMediaQuery.XSmall);
-    this.isSmall = computed<boolean>(() => this.current() === RssMediaQuery.Small);
-    this.isMedium = computed<boolean>(() => this.current() === RssMediaQuery.Medium);
-    this.isLarge = computed<boolean>(() => this.current() === RssMediaQuery.Large);
-    this.isXLarge = computed<boolean>(() => this.current() === RssMediaQuery.XLarge);
-
-    this.isMobile = computed<boolean>(() => this.config.mobileBreakpoints.includes(this.current()));
-    this.isTablet = computed<boolean>(() => this.config.tabletBreakpoints.includes(this.current()));
-    this.isDesktop = computed<boolean>(() =>
-      this.config.desktopBreakpoints.includes(this.current()),
-    );
-
-    this.isTouch = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Touch],
-      false,
-    ).signal.asReadonly();
-    this.isFinePointer = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.FinePointer],
-      true,
-    ).signal.asReadonly();
-    this.canHover = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.CanHover],
-      true,
-    ).signal.asReadonly();
-    this.isRetina = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Retina],
-      false,
-    ).signal.asReadonly();
-
-    this.isPortrait = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Portrait],
-      false,
-    ).signal.asReadonly();
-    this.isLandscape = computed<boolean>(() => !this.isPortrait());
-    this.orientation = computed<RssMediaOrientation>(() =>
-      this.isPortrait() ? 'portrait' : 'landscape',
-    );
-
-    this.prefersDark = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.PrefersDark],
-      false,
-    ).signal.asReadonly();
-    this.prefersLight = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.PrefersLight],
-      true,
-    ).signal.asReadonly();
-    this.prefersReducedMotion = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.ReducedMotion],
-      false,
-    ).signal.asReadonly();
-    this.prefersHighContrast = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.HighContrast],
-      false,
-    ).signal.asReadonly();
-    this.isPrint = this.getOrCreateEntry(
-      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Print],
-      false,
-    ).signal.asReadonly();
-
-    this.monitoring = this.monitoringState.asReadonly();
-
-    this.snapshot = computed<RssMediaQuerySnapshot>(() => ({
-      breakpoint: this.current(),
-      isXSmall: this.isXSmall(),
-      isSmall: this.isSmall(),
-      isMedium: this.isMedium(),
-      isLarge: this.isLarge(),
-      isXLarge: this.isXLarge(),
-      isMobile: this.isMobile(),
-      isTablet: this.isTablet(),
-      isDesktop: this.isDesktop(),
-      isTouch: this.isTouch(),
-      isFinePointer: this.isFinePointer(),
-      canHover: this.canHover(),
-      isRetina: this.isRetina(),
-      orientation: this.orientation(),
-      isPortrait: this.isPortrait(),
-      isLandscape: this.isLandscape(),
-      prefersDark: this.prefersDark(),
-      prefersLight: this.prefersLight(),
-      prefersReducedMotion: this.prefersReducedMotion(),
-      prefersHighContrast: this.prefersHighContrast(),
-      isPrint: this.isPrint(),
-    }));
-
-    effect(() => {
-      const active = this.current();
-      if (this.currentSubject.value !== active) {
-        this.currentSubject.next(active);
-      }
-    });
-
-    effect(() => {
-      const snap = this.snapshot();
-      const target = this.monitorTargetState();
-      this.syncTargetClasses(target, snap);
-    });
-
+    this.registerEffects();
     if (this.config.autoStartBodyMonitoring) {
       this.startMonitoring();
     }
@@ -272,6 +136,7 @@ export class RssMediaQueryService implements OnDestroy {
    * Returns an RxJS `Observable<RssMediaQuery>` emitting the active breakpoint whenever it changes.
    */
   public getMediaQuery(): Observable<RssMediaQuery> {
+    this.syncCurrentSubject();
     return this.currentSubject.asObservable().pipe(distinctUntilChanged());
   }
 
@@ -290,7 +155,7 @@ export class RssMediaQueryService implements OnDestroy {
    */
   public getClassName(breakpoint?: RssMediaQuery): string {
     const target = breakpoint ?? this.current();
-    return this.config.classMap[target];
+    return RssMediaQueryUtils.formatClassName(this.config.classMap[target], this.config.classPrefix);
   }
 
   /**
@@ -324,6 +189,70 @@ export class RssMediaQueryService implements OnDestroy {
     this.monitoringState.set(false);
   }
 
+  private buildConfig(): RssMediaQueryConfig {
+    return {
+      ...DEFAULT_RSS_MEDIA_QUERY_CONFIG,
+      ...this.userConfig,
+      classMap: {
+        ...DEFAULT_RSS_MEDIA_QUERY_CONFIG.classMap,
+        ...this.userConfig?.classMap,
+      },
+    };
+  }
+
+  private registerEffects(): void {
+    effect(() => {
+      this.syncCurrentSubject();
+    });
+
+    effect(() => {
+      const snap = this.snapshot();
+      const target = this.monitorTargetState();
+      this.syncTargetClasses(target, snap);
+    });
+  }
+
+  private resolveCurrentBreakpoint(): RssMediaQuery {
+    for (const bp of RssMediaQueryUtils.BREAKPOINT_ORDER) {
+      const entry = this.getOrCreateEntry(
+        this.breakpoints[bp],
+        bp === this.config.ssrFallbackBreakpoint,
+      );
+      if (entry.signal()) {
+        return bp;
+      }
+    }
+    return this.config.ssrFallbackBreakpoint;
+  }
+
+  private buildSnapshot(): RssMediaQuerySnapshot {
+    const breakpoint = this.current();
+    const isTouch = this.getOrCreateEntry(
+      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Touch],
+      false,
+    ).signal();
+    const isPortrait = this.getOrCreateEntry(
+      RssMediaQueryUtils.FEATURE_QUERIES[RssMediaFeature.Portrait],
+      false,
+    ).signal();
+
+    return {
+      breakpoint,
+      isMobile: this.config.mobileBreakpoints.includes(breakpoint),
+      isTablet: this.config.tabletBreakpoints.includes(breakpoint),
+      isDesktop: this.config.desktopBreakpoints.includes(breakpoint),
+      isTouch,
+      orientation: isPortrait ? 'portrait' : 'landscape',
+    };
+  }
+
+  private syncCurrentSubject(): void {
+    const active = this.current();
+    if (this.currentSubject.value !== active) {
+      this.currentSubject.next(active);
+    }
+  }
+
   private syncTargetClasses(target: HTMLElement | null, snapshot: RssMediaQuerySnapshot): void {
     if (this.lastMonitorTarget) {
       this.clearAppliedClasses(this.lastMonitorTarget);
@@ -332,35 +261,15 @@ export class RssMediaQueryService implements OnDestroy {
     if (!target) {
       return;
     }
-    const next = this.collectClasses(snapshot, this.config.applyStateClasses);
+    const next = RssMediaQueryUtils.collectClasses(
+      snapshot,
+      this.config,
+      this.config.applyStateClasses,
+    );
     for (const cls of next) {
       target.classList.add(cls);
     }
     this.appliedClasses = next;
-  }
-
-  private collectClasses(snapshot: RssMediaQuerySnapshot, includeState: boolean): string[] {
-    const classes: string[] = [this.config.classMap[snapshot.breakpoint]];
-    if (includeState) {
-      if (snapshot.isMobile) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.mobile);
-      }
-      if (snapshot.isTablet) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.tablet);
-      }
-      if (snapshot.isDesktop) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.desktop);
-      }
-      if (snapshot.isTouch) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.touch);
-      }
-      classes.push(
-        snapshot.isPortrait
-          ? RssMediaQueryUtils.STATE_CLASSES.portrait
-          : RssMediaQueryUtils.STATE_CLASSES.landscape,
-      );
-    }
-    return classes;
   }
 
   private clearAppliedClasses(target: HTMLElement): void {
@@ -377,9 +286,8 @@ export class RssMediaQueryService implements OnDestroy {
     }
 
     if (!this.canUseMatchMedia()) {
-      const fallbackSignal = signal<boolean>(ssrDefault);
       const fallbackEntry: QueryEntry = {
-        signal: fallbackSignal,
+        signal: signal<boolean>(ssrDefault),
         subject: new BehaviorSubject<boolean>(ssrDefault),
         cleanup: () => undefined,
       };

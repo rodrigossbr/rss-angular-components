@@ -31,10 +31,8 @@ export class RssMediaQueryDirective implements OnDestroy {
   public readonly snapshotChange = output<RssMediaQuerySnapshot>();
 
   public readonly mediaQuery = inject(RssMediaQueryService);
-  public readonly snapshot = this.mediaQuery.snapshot;
   public readonly current = this.mediaQuery.current;
-  public readonly isMobile = this.mediaQuery.isMobile;
-  public readonly isTouch = this.mediaQuery.isTouch;
+  public readonly snapshot = this.mediaQuery.snapshot;
 
   private readonly renderer = inject(Renderer2);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -47,41 +45,7 @@ export class RssMediaQueryDirective implements OnDestroy {
 
   public constructor() {
     effect(() => {
-      const snap = this.mediaQuery.snapshot();
-      const shouldApplyClasses = this.applyClasses();
-      const includeStateClasses =
-        this.applyStateClasses() ?? this.mediaQuery.getConfig().applyStateClasses;
-
-      this.clearAppliedClasses();
-      if (shouldApplyClasses) {
-        const next = this.collectClasses(snap, includeStateClasses);
-        for (const cls of next) {
-          this.renderer.addClass(this.elementRef.nativeElement, cls);
-        }
-        this.appliedClasses = next;
-      }
-
-      if (this.lastBreakpoint !== snap.breakpoint) {
-        this.lastBreakpoint = snap.breakpoint;
-        this.mediaQueryChange.emit(snap.breakpoint);
-      }
-
-      if (this.lastMobile !== snap.isMobile) {
-        this.lastMobile = snap.isMobile;
-        this.isMobileChange.emit(snap.isMobile);
-      }
-
-      if (this.lastTouch !== snap.isTouch) {
-        this.lastTouch = snap.isTouch;
-        this.isTouchChange.emit(snap.isTouch);
-      }
-
-      if (this.lastOrientation !== snap.orientation) {
-        this.lastOrientation = snap.orientation;
-        this.orientationChange.emit(snap.orientation);
-      }
-
-      this.snapshotChange.emit(snap);
+      this.syncHost();
     });
   }
 
@@ -89,28 +53,46 @@ export class RssMediaQueryDirective implements OnDestroy {
     this.clearAppliedClasses();
   }
 
-  private collectClasses(snap: RssMediaQuerySnapshot, includeState: boolean): string[] {
-    const classes: string[] = [this.mediaQuery.getClassName(snap.breakpoint)];
-    if (includeState) {
-      if (snap.isMobile) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.mobile);
-      }
-      if (snap.isTablet) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.tablet);
-      }
-      if (snap.isDesktop) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.desktop);
-      }
-      if (snap.isTouch) {
-        classes.push(RssMediaQueryUtils.STATE_CLASSES.touch);
-      }
-      classes.push(
-        snap.isPortrait
-          ? RssMediaQueryUtils.STATE_CLASSES.portrait
-          : RssMediaQueryUtils.STATE_CLASSES.landscape,
+  private syncHost(): void {
+    const snap = this.mediaQuery.snapshot();
+    const shouldApplyClasses = this.applyClasses();
+    const includeStateClasses =
+      this.applyStateClasses() ?? this.mediaQuery.getConfig().applyStateClasses;
+
+    this.clearAppliedClasses();
+    if (shouldApplyClasses) {
+      const next = RssMediaQueryUtils.collectClasses(
+        snap,
+        this.mediaQuery.getConfig(),
+        includeStateClasses,
       );
+      for (const cls of next) {
+        this.renderer.addClass(this.elementRef.nativeElement, cls);
+      }
+      this.appliedClasses = next;
     }
-    return classes;
+
+    this.emitChanges(snap);
+  }
+
+  private emitChanges(snap: RssMediaQuerySnapshot): void {
+    if (this.lastBreakpoint !== snap.breakpoint) {
+      this.lastBreakpoint = snap.breakpoint;
+      this.mediaQueryChange.emit(snap.breakpoint);
+    }
+    if (this.lastMobile !== snap.isMobile) {
+      this.lastMobile = snap.isMobile;
+      this.isMobileChange.emit(snap.isMobile);
+    }
+    if (this.lastTouch !== snap.isTouch) {
+      this.lastTouch = snap.isTouch;
+      this.isTouchChange.emit(snap.isTouch);
+    }
+    if (this.lastOrientation !== snap.orientation) {
+      this.lastOrientation = snap.orientation;
+      this.orientationChange.emit(snap.orientation);
+    }
+    this.snapshotChange.emit(snap);
   }
 
   private clearAppliedClasses(): void {

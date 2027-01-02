@@ -3,6 +3,7 @@ import {
   RssMediaFeature,
   RssMediaQuery,
   RssMediaQueryConfig,
+  RssMediaQuerySnapshot,
 } from '../models';
 import { RssMediaQueryUtils } from './media-query.utils';
 
@@ -134,5 +135,37 @@ describe('RssMediaQueryUtils', () => {
     expect(() => {
       noopCleanup();
     }).not.toThrow();
+  });
+
+  it('should format and collect CSS classes with and without classPrefix', () => {
+    expect(RssMediaQueryUtils.formatClassName('xsmall', '')).toBe('xsmall');
+    expect(RssMediaQueryUtils.formatClassName('small', 'mq-')).toBe('mq-small');
+
+    const snapshot: RssMediaQuerySnapshot = {
+      breakpoint: RssMediaQuery.XSmall,
+      isMobile: true,
+      isTablet: false,
+      isDesktop: false,
+      isTouch: true,
+      orientation: 'portrait',
+    };
+
+    expect(
+      RssMediaQueryUtils.collectClasses(snapshot, DEFAULT_RSS_MEDIA_QUERY_CONFIG, true),
+    ).toEqual(['xsmall', 'mobile', 'touch', 'portrait']);
+
+    const prefixedConfig: RssMediaQueryConfig = {
+      ...DEFAULT_RSS_MEDIA_QUERY_CONFIG,
+      classPrefix: 'mq-',
+    };
+    expect(RssMediaQueryUtils.collectClasses(snapshot, prefixedConfig, true)).toEqual([
+      'mq-xsmall',
+      'mq-mobile',
+      'mq-touch',
+      'mq-portrait',
+    ]);
+    expect(RssMediaQueryUtils.collectClasses(snapshot, prefixedConfig, false)).toEqual([
+      'mq-xsmall',
+    ]);
   });
 });
