@@ -1,0 +1,222 @@
+@let t = i18n.t().mediaQuery;
+@let common = i18n.t().common;
+<div class="demo-container">
+  <header class="demo-header">
+    <div class="demo-title-row">
+      <img
+        ngSrc="img/media-query-icon.png"
+        width="44"
+        height="44"
+        priority
+        alt="@rssbr/media-query"
+      />
+      <div>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.lead }}</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.inspectorHeading }}</h3>
+        <small class="subtitle">{{ t.inspectorSubtitle }}</small>
+      </div>
+      <span class="badge active">{{ common.zeroDependency }}</span>
+    </div>
+
+    <div class="bp-bar">
+      @for (bp of breakpoints; track bp.key) {
+        <div class="bp-tier" [class.active]="mq.current() === bp.key">
+          <strong>{{ bp.key }}</strong>
+          <span>{{ bp.range }}</span>
+          <code>{{ bp.cssClass }}</code>
+        </div>
+      }
+    </div>
+
+    <div class="badges-grid">
+      <span class="status-chip" [class.on]="mq.isMobile()">Mobile: {{ mq.isMobile() }}</span>
+      <span class="status-chip" [class.on]="mq.isTablet()">Tablet: {{ mq.isTablet() }}</span>
+      <span class="status-chip" [class.on]="mq.isDesktop()">Desktop: {{ mq.isDesktop() }}</span>
+      <span class="status-chip" [class.on]="mq.isTouch()">Touch: {{ mq.isTouch() }}</span>
+      <span class="status-chip" [class.on]="mq.isFinePointer()">
+        Fine Pointer: {{ mq.isFinePointer() }}
+      </span>
+      <span class="status-chip" [class.on]="mq.canHover()">Hover: {{ mq.canHover() }}</span>
+      <span class="status-chip" [class.on]="mq.isRetina()">Retina: {{ mq.isRetina() }}</span>
+      <span class="status-chip on">Orientation: {{ mq.orientation() }}</span>
+      <span class="status-chip" [class.on]="mq.prefersDark()">Dark: {{ mq.prefersDark() }}</span>
+      <span class="status-chip" [class.on]="mq.prefersLight()">Light: {{ mq.prefersLight() }}</span>
+      <span class="status-chip" [class.on]="mq.prefersReducedMotion()">
+        Reduced Motion: {{ mq.prefersReducedMotion() }}
+      </span>
+      <span class="status-chip" [class.on]="mq.prefersHighContrast()">
+        High Contrast: {{ mq.prefersHighContrast() }}
+      </span>
+      <span class="status-chip" [class.on]="mq.isPrint()">Print: {{ mq.isPrint() }}</span>
+    </div>
+
+    <div class="forms-demo-footer">
+      <span class="subtitle">
+        {{ t.bodyClassesLabel }}:
+        <code>{{ bodyClasses() || t.noClassesApplied }}</code>
+      </span>
+      <button type="button" class="btn-primary" (click)="toggleBodyMonitoring()">
+        {{ mq.monitoring() ? t.stopMonitorBtn : t.startMonitorBtn }}
+      </button>
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.directiveHeading }}</h3>
+        <small class="subtitle">{{ t.directiveSubtitle }}</small>
+      </div>
+      <span class="badge active"><code>[rssMediaQuery]</code></span>
+    </div>
+
+    <div class="toggles-row">
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="applyClasses()"
+          (ngModelChange)="applyClasses.set($event)"
+        />
+        <span>{{ t.applyClassesLabel }}</span>
+      </label>
+      <label class="toggle-chip">
+        <input
+          type="checkbox"
+          [ngModel]="applyStateClasses()"
+          (ngModelChange)="applyStateClasses.set($event)"
+        />
+        <span>{{ t.applyStateLabel }}</span>
+      </label>
+    </div>
+
+    <div
+      #hostBox
+      class="directive-host"
+      rssMediaQuery
+      [applyClasses]="applyClasses()"
+      [applyStateClasses]="applyStateClasses()"
+      (mediaQueryChange)="onBreakpointChange($event, hostBox)"
+      (isMobileChange)="onMobileChange($event)"
+      (isTouchChange)="onTouchChange($event)"
+      (orientationChange)="onOrientationChange($event)"
+      (snapshotChange)="onSnapshotChange($event, hostBox)"
+    >
+      <div class="preview-line">
+        <strong>{{ t.hostClassesLabel }}:</strong>
+        <code>{{ hostClasses() || '—' }}</code>
+      </div>
+      <div class="events-row">
+        <span>{{ t.lastBreakpointLabel }}: <code>{{ lastBreakpoint() ?? '—' }}</code></span>
+        <span>{{ t.lastMobileLabel }}: <code>{{ lastMobile() ?? '—' }}</code></span>
+        <span>{{ t.lastTouchLabel }}: <code>{{ lastTouch() ?? '—' }}</code></span>
+        <span>{{ t.lastOrientationLabel }}: <code>{{ lastOrientation() ?? '—' }}</code></span>
+        <span>{{ t.lastSnapshotLabel }}: <code>{{ lastSnapshotAt() }}</code></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.featuresHeading }}</h3>
+        <small class="subtitle">{{ t.featuresSubtitle }}</small>
+      </div>
+      <span class="badge active"><code>RssMediaFeature</code></span>
+    </div>
+
+    <div class="feature-group">
+      <strong class="group-label">{{ t.rangesLabel }}</strong>
+      <div class="badges-grid">
+        @for (item of rangeChecks; track item.label) {
+          <span class="status-chip" [class.on]="item.active()">
+            {{ item.label }}: {{ item.active() }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="feature-group">
+      <strong class="group-label">{{ t.presetsLabel }}</strong>
+      <div class="badges-grid">
+        @for (item of featureChecks; track item.label) {
+          <span class="status-chip" [class.on]="item.active()">
+            <code>{{ item.label }}</code>: {{ item.active() }}
+          </span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="card-preview">
+    <div class="card-header">
+      <div>
+        <h3>{{ t.structuralHeading }}</h3>
+        <small class="subtitle">{{ t.structuralSubtitle }}</small>
+      </div>
+      <span class="badge active"><code>*rssMediaIf</code></span>
+    </div>
+
+    <div class="conditional-grid">
+      <div *rssMediaIf="['XSmall', 'Small']; else desktopBlock" class="media-if-box active-box">
+        {{ t.mobileBlockText }}
+      </div>
+      <ng-template #desktopBlock>
+        <div class="media-if-box">{{ t.desktopBlockText }}</div>
+      </ng-template>
+
+      <div *rssMediaIf="'touch'; else noTouchBlock" class="media-if-box active-box">
+        {{ t.touchDetectedText }}
+      </div>
+      <ng-template #noTouchBlock>
+        <div class="media-if-box">{{ t.touchNotDetectedText }}</div>
+      </ng-template>
+    </div>
+
+    <div class="query-tester">
+      <label for="mq-custom-query">{{ t.customQueryLabel }}</label>
+      <div class="quick-queries">
+        <span class="subtitle">{{ t.quickQueriesLabel }}:</span>
+        @for (preset of quickQueries; track preset) {
+          <button
+            type="button"
+            class="btn-action"
+            [class.selected]="customQuery() === preset"
+            (click)="applyQuickQuery(preset)"
+          >
+            <code>{{ preset }}</code>
+          </button>
+        }
+      </div>
+      <div class="query-input-row">
+        <input
+          id="mq-custom-query"
+          type="text"
+          [ngModel]="customQuery()"
+          (ngModelChange)="customQuery.set($event)"
+          placeholder="(min-width: 768px)"
+        />
+        <span class="status-chip" [class.on]="customQueryMatched()">
+          {{ t.customQueryResultLabel }}: <strong>{{ customQueryMatched() }}</strong>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <app-json-section [title]="t.jsonTitle" [data]="stateSnapshot()" />
+
+  <section class="code-examples-section">
+    <h3>{{ common.codeExamples }}</h3>
+    <app-code-snippet [title]="t.snippetProviderTitle" [code]="providerSnippet" />
+    <app-code-snippet [title]="t.snippetServiceTitle" [code]="serviceSnippet" />
+    <app-code-snippet [title]="t.snippetDirectiveTitle" [code]="directiveSnippet" />
+    <app-code-snippet [title]="t.snippetMediaIfTitle" [code]="mediaIfSnippet" />
+  </section>
+</div>

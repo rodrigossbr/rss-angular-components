@@ -41,6 +41,9 @@ jobs:
       - name: Lint @rssbr/i18n-translate
         run: npm run lint:lib:rss-i18n-translate
 
+      - name: Lint @rssbr/media-query
+        run: npm run lint:lib:rss-media-query
+
       - name: Lint demo application
         run: npm run lint:demo
 
@@ -61,6 +64,9 @@ jobs:
 
       - name: Run @rssbr/i18n-translate tests with coverage
         run: npm run test:coverage:rss-i18n-translate
+
+      - name: Run @rssbr/media-query tests with coverage
+        run: npm run test:coverage:rss-media-query
 
       - name: Run Angular workspace tests (demo + libraries)
         run: npx ng test --watch=false
@@ -83,6 +89,9 @@ jobs:
       - name: Build @rssbr/i18n-translate
         run: npm run build:lib:rss-i18n-translate
 
+      - name: Build @rssbr/media-query
+        run: npm run build:lib:rss-media-query
+
       - name: Verify npm package tarballs
         run: |
           (cd dist/rss-state-store && npm pack --dry-run)
@@ -91,6 +100,7 @@ jobs:
           (cd dist/rss-camera && npm pack --dry-run)
           (cd dist/rss-credit-card && npm pack --dry-run)
           (cd dist/rss-i18n-translate && npm pack --dry-run)
+          (cd dist/rss-media-query && npm pack --dry-run)
 
       - name: Build demo application
         run: npm run build

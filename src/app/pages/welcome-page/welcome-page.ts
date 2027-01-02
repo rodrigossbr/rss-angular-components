@@ -6,6 +6,7 @@ import cameraPkg from '../../../../projects/rss-camera/package.json';
 import creditCardPkg from '../../../../projects/rss-credit-card/package.json';
 import i18nTranslatePkg from '../../../../projects/rss-i18n-translate/package.json';
 import imageViewerPkg from '../../../../projects/rss-image-viewer/package.json';
+import mediaQueryPkg from '../../../../projects/rss-media-query/package.json';
 import stateStorePkg from '../../../../projects/rss-state-store/package.json';
 import { PlaygroundI18nService } from '../../shared/services/playground-i18n/playground-i18n.service';
 
@@ -109,6 +110,18 @@ export class WelcomePage {
         installCmd: 'npm install @rssbr/i18n-translate',
         summary: libs.i18nTranslate.summary,
         highlights: libs.i18nTranslate.highlights,
+      },
+      {
+        id: 'media-query',
+        title: 'Media Query',
+        packageName: '@rssbr/media-query',
+        version: mediaQueryPkg.version,
+        icon: 'img/media-query-icon.png',
+        route: '/media-query',
+        npmUrl: 'https://www.npmjs.com/package/@rssbr/media-query',
+        installCmd: 'npm install @rssbr/media-query',
+        summary: libs.mediaQuery.summary,
+        highlights: libs.mediaQuery.highlights,
       },
     ];
   });

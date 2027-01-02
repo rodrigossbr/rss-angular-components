@@ -52,6 +52,7 @@ export interface PlaygroundDictionary {
       readonly camera: { readonly summary: string; readonly highlights: readonly string[] };
       readonly creditCard: { readonly summary: string; readonly highlights: readonly string[] };
       readonly i18nTranslate: { readonly summary: string; readonly highlights: readonly string[] };
+      readonly mediaQuery: { readonly summary: string; readonly highlights: readonly string[] };
     };
   };
   readonly stateStore: {
@@ -397,6 +398,45 @@ export interface PlaygroundDictionary {
     readonly snippetIntegrityTitle: string;
     readonly snippetAdvancedTitle: string;
   };
+  readonly mediaQuery: {
+    readonly title: string;
+    readonly lead: string;
+    readonly inspectorHeading: string;
+    readonly inspectorSubtitle: string;
+    readonly activeBreakpointLabel: string;
+    readonly startMonitorBtn: string;
+    readonly stopMonitorBtn: string;
+    readonly bodyClassesLabel: string;
+    readonly noClassesApplied: string;
+    readonly directiveHeading: string;
+    readonly directiveSubtitle: string;
+    readonly applyClassesLabel: string;
+    readonly applyStateLabel: string;
+    readonly hostClassesLabel: string;
+    readonly lastBreakpointLabel: string;
+    readonly lastMobileLabel: string;
+    readonly lastTouchLabel: string;
+    readonly lastOrientationLabel: string;
+    readonly lastSnapshotLabel: string;
+    readonly featuresHeading: string;
+    readonly featuresSubtitle: string;
+    readonly rangesLabel: string;
+    readonly presetsLabel: string;
+    readonly structuralHeading: string;
+    readonly structuralSubtitle: string;
+    readonly mobileBlockText: string;
+    readonly desktopBlockText: string;
+    readonly touchDetectedText: string;
+    readonly touchNotDetectedText: string;
+    readonly customQueryLabel: string;
+    readonly quickQueriesLabel: string;
+    readonly customQueryResultLabel: string;
+    readonly jsonTitle: string;
+    readonly snippetProviderTitle: string;
+    readonly snippetServiceTitle: string;
+    readonly snippetDirectiveTitle: string;
+    readonly snippetMediaIfTitle: string;
+  };
 }
 
 const pt: PlaygroundDictionary = {
@@ -496,6 +536,11 @@ const pt: PlaygroundDictionary = {
         summary:
           'Internacionalização (i18n) zero-dependency e SSR-safe com Signals, classes TypeScript (.i18n.ts) por idioma com lazy code-splitting, autocompletar na IDE, pluralização nativa (Intl.PluralRules), validação de integridade, interpolação {{param}}, fallback e pipe | i18nTranslate.',
         highlights: ['Classes .ts + Autocomplete', 'Pluralização Nativa', 'Integridade Dev/CI', 'Zero-Dependency'],
+      },
+      mediaQuery: {
+        summary:
+          'Detecção responsiva de breakpoints, dispositivo, touch, orientação e preferências do sistema via window.matchMedia() nativo — sem Angular Material/CDK, SSR-safe, Signals + RxJS, diretivas [rssMediaQuery] e *rssMediaIf.',
+        highlights: ['Zero-Dependency', 'Sem Material/CDK', 'Signals + Diretivas', 'Touch & Orientação'],
       },
     },
   },
@@ -859,6 +904,49 @@ const pt: PlaygroundDictionary = {
     snippetIntegrityTitle: '5. Validação de Integridade — Chaves Faltantes & Placeholders (Dev + CI)',
     snippetAdvancedTitle: '6. Registro em Runtime (registerDictionary) & Loaders Remotos (basePath / loader API)',
   },
+  mediaQuery: {
+    title: '@rssbr/media-query — Demonstração Interativa',
+    lead: 'Detecção responsiva de breakpoints, dispositivo, entrada touch, orientação e preferências do sistema usando window.matchMedia() nativo — zero-dependency, sem Angular Material/CDK, SSR-safe, com Signals, RxJS e diretivas standalone.',
+    inspectorHeading: 'Inspetor ao Vivo (RssMediaQueryService)',
+    inspectorSubtitle:
+      'Redimensione a janela do navegador ou abra no celular para ver breakpoints, touch, orientação e preferências reagirem instantaneamente.',
+    activeBreakpointLabel: 'Breakpoint ativo',
+    startMonitorBtn: 'Ativar Monitoramento no <body>',
+    stopMonitorBtn: 'Parar Monitoramento no <body>',
+    bodyClassesLabel: 'Classes em document.body',
+    noClassesApplied: 'nenhuma (monitoramento pausado)',
+    directiveHeading: 'Sandbox da Diretiva [rssMediaQuery]',
+    directiveSubtitle:
+      'Aplica e remove automaticamente as classes CSS no elemento host e emite eventos de mudança.',
+    applyClassesLabel: 'Aplicar classes CSS',
+    applyStateLabel: 'Incluir classes de estado (mobile/touch/orientação)',
+    hostClassesLabel: 'Classes no host',
+    lastBreakpointLabel: 'mediaQueryChange',
+    lastMobileLabel: 'isMobileChange',
+    lastTouchLabel: 'isTouchChange',
+    lastOrientationLabel: 'orientationChange',
+    lastSnapshotLabel: 'snapshotChange',
+    featuresHeading: 'Atalhos de Faixa & Presets RssMediaFeature',
+    featuresSubtitle:
+      'Compare isAtLeast() / isAtMost() e todos os presets pré-definidos prontos para uso (sem precisar escrever media queries CSS manualmente).',
+    rangesLabel: 'Helpers de Faixa (isAtLeast / isAtMost)',
+    presetsLabel: 'Presets RssMediaFeature ao Vivo (matches)',
+    structuralHeading: 'Diretiva *rssMediaIf & Query CSS Customizada',
+    structuralSubtitle:
+      'Renderização condicional declarativa por breakpoint, preset (ex.: touch) ou qualquer media query CSS livre.',
+    mobileBlockText: '📱 Renderizado via *rssMediaIf="[\'XSmall\', \'Small\']" (modo Mobile)',
+    desktopBlockText: '🖥️ Renderizado via bloco else (modo Tablet / Desktop)',
+    touchDetectedText: '👆 Dispositivo Touch detectado via *rssMediaIf="\'touch\'" — ideal para controles virtuais!',
+    touchNotDetectedText: '🖱️ Dispositivo sem ponteiro coarse primário (use DevTools Touch para testar)',
+    customQueryLabel: 'Testar media query CSS livre via matches()',
+    quickQueriesLabel: 'Testes rápidos',
+    customQueryResultLabel: 'Resultado ao vivo',
+    jsonTitle: 'Snapshot Reativo Completo (RssMediaQueryService.snapshot())',
+    snippetProviderTitle: '1. Configuração global e presets (provideRssMediaQuery)',
+    snippetServiceTitle: '2. Uso do RssMediaQueryService — Signals & RxJS',
+    snippetDirectiveTitle: '3. Diretiva de atributo [rssMediaQuery]',
+    snippetMediaIfTitle: '4. Diretiva estrutural *rssMediaIf (com else & touch)',
+  },
 };
 
 const en: PlaygroundDictionary = {
@@ -958,6 +1046,11 @@ const en: PlaygroundDictionary = {
         summary:
           'Zero-dependency, SSR-safe Angular internationalization (i18n) powered by Signals, per-language TypeScript dictionary classes with lazy code-splitting, IDE autocomplete, built-in pluralization (Intl.PluralRules), integrity checks, {{param}} interpolation, fallback, and | i18nTranslate pipe.',
         highlights: ['.ts Class + Autocomplete', 'Built-In Pluralization', 'Dev/CI Integrity', 'Zero-Dependency'],
+      },
+      mediaQuery: {
+        summary:
+          'Responsive breakpoint, device, touch, orientation, and system preference detection powered by native window.matchMedia() — zero Angular Material/CDK dependency, SSR-safe, Signals + RxJS, [rssMediaQuery] and *rssMediaIf directives.',
+        highlights: ['Zero-Dependency', 'No Material/CDK', 'Signals + Directives', 'Touch & Orientation'],
       },
     },
   },
@@ -1320,6 +1413,49 @@ const en: PlaygroundDictionary = {
     snippetPluralTitle: '4. Built-In Pluralization — Intl.PluralRules (zero / one / other)',
     snippetIntegrityTitle: '5. Dictionary Integrity Check — Missing Keys & Placeholders (Dev + CI)',
     snippetAdvancedTitle: '6. Runtime Registration (registerDictionary) & Remote Loaders (basePath / API loader)',
+  },
+  mediaQuery: {
+    title: '@rssbr/media-query — Interactive Playground',
+    lead: 'Responsive breakpoint, device, touch input, orientation, and system preference detection powered by native window.matchMedia() — zero-dependency, no Angular Material/CDK, SSR-safe, with Signals, RxJS, and standalone directives.',
+    inspectorHeading: 'Live Inspector (RssMediaQueryService)',
+    inspectorSubtitle:
+      'Resize your browser window or open on mobile to watch breakpoints, touch, orientation, and system preferences update live.',
+    activeBreakpointLabel: 'Active breakpoint',
+    startMonitorBtn: 'Start <body> Monitoring',
+    stopMonitorBtn: 'Stop <body> Monitoring',
+    bodyClassesLabel: 'Classes on document.body',
+    noClassesApplied: 'none (monitoring paused)',
+    directiveHeading: '[rssMediaQuery] Directive Sandbox',
+    directiveSubtitle:
+      'Automatically syncs responsive CSS classes onto the host element and emits change outputs.',
+    applyClassesLabel: 'Apply CSS classes',
+    applyStateLabel: 'Include state classes (mobile/touch/orientation)',
+    hostClassesLabel: 'Host classes',
+    lastBreakpointLabel: 'mediaQueryChange',
+    lastMobileLabel: 'isMobileChange',
+    lastTouchLabel: 'isTouchChange',
+    lastOrientationLabel: 'orientationChange',
+    lastSnapshotLabel: 'snapshotChange',
+    featuresHeading: 'Range Helpers & RssMediaFeature Presets',
+    featuresSubtitle:
+      'Live evaluation of isAtLeast() / isAtMost() and built-in presets ready to use without hand-writing CSS media queries.',
+    rangesLabel: 'Range Helpers (isAtLeast / isAtMost)',
+    presetsLabel: 'Live RssMediaFeature Presets (matches)',
+    structuralHeading: '*rssMediaIf Directive & Custom CSS Query',
+    structuralSubtitle:
+      'Declarative conditional rendering by breakpoint, preset (e.g. touch), or any freeform CSS media query.',
+    mobileBlockText: '📱 Rendered via *rssMediaIf="[\'XSmall\', \'Small\']" (Mobile mode)',
+    desktopBlockText: '🖥️ Rendered via else template (Tablet / Desktop mode)',
+    touchDetectedText: '👆 Touch device detected via *rssMediaIf="\'touch\'" — ideal for virtual game controls!',
+    touchNotDetectedText: '🖱️ No coarse pointer detected (enable DevTools device/touch mode to preview)',
+    customQueryLabel: 'Test any custom CSS media query via matches()',
+    quickQueriesLabel: 'Quick presets',
+    customQueryResultLabel: 'Live result',
+    jsonTitle: 'Full Reactive Snapshot (RssMediaQueryService.snapshot())',
+    snippetProviderTitle: '1. Global configuration & presets (provideRssMediaQuery)',
+    snippetServiceTitle: '2. Using RssMediaQueryService — Signals & RxJS',
+    snippetDirectiveTitle: '3. Attribute directive [rssMediaQuery]',
+    snippetMediaIfTitle: '4. Structural directive *rssMediaIf (with else & touch)',
   },
 };
 

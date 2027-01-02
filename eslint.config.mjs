@@ -15,6 +15,7 @@ export default tseslint.config(
       'projects/rss-camera/src/**/*.ts',
       'projects/rss-credit-card/src/**/*.ts',
       'projects/rss-i18n-translate/src/**/*.ts',
+      'projects/rss-media-query/src/**/*.ts',
     ],
     extends: [
       eslint.configs.recommended,
@@ -93,6 +94,7 @@ export default tseslint.config(
       'projects/rss-camera/src/**/*.spec.ts',
       'projects/rss-credit-card/src/**/*.spec.ts',
       'projects/rss-i18n-translate/src/**/*.spec.ts',
+      'projects/rss-media-query/src/**/*.spec.ts',
       'src/**/*.spec.ts',
     ],
     rules: {

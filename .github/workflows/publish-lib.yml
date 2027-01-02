@@ -386,9 +386,70 @@ jobs:
           cd dist/rss-i18n-translate
           npm publish --access public --provenance --registry=https://registry.npmjs.org/
 
+  publish-media-query:
+    name: Publish @rssbr/media-query
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.check.outputs.should_publish }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Check if @rssbr/media-query version needs publishing
+        id: check
+        run: |
+          if [[ ! -f projects/rss-media-query/package.json ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "projects/rss-media-query not found — skipping."
+            exit 0
+          fi
+
+          PKG_NAME=$(node -p "require('./projects/rss-media-query/package.json').name")
+          VERSION=$(node -p "require('./projects/rss-media-query/package.json').version")
+
+          PUBLISHED=$(npm view "${PKG_NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+          if [[ "$PUBLISHED" == "$VERSION" ]]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${VERSION} is already published on npm — skipping."
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${PKG_NAME}@${VERSION} — will publish."
+          fi
+
+      - name: Install dependencies
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm ci
+
+      - name: Lint @rssbr/media-query
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run lint:lib:rss-media-query
+
+      - name: Run tests with coverage
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm run test:coverage:rss-media-query
+
+      - name: Update READMEs and Build Library
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          npm run update-readme:lib:rss-media-query
+          npm run build:lib:rss-media-query
+
+      - name: Publish @rssbr/media-query to npm (OIDC)
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          cd dist/rss-media-query
+          npm publish --access public --provenance --registry=https://registry.npmjs.org/
+
   sync-readmes:
     name: Sync README versions
-    needs: [publish-state-store, publish-audio, publish-image-viewer, publish-camera, publish-credit-card, publish-i18n-translate]
+    needs: [publish-state-store, publish-audio, publish-image-viewer, publish-camera, publish-credit-card, publish-i18n-translate, publish-media-query]
     if: >-
       success() && (
         needs.publish-state-store.outputs.published == 'true' ||
@@ -396,7 +457,8 @@ jobs:
         needs.publish-image-viewer.outputs.published == 'true' ||
         needs.publish-camera.outputs.published == 'true' ||
         needs.publish-credit-card.outputs.published == 'true' ||
-        needs.publish-i18n-translate.outputs.published == 'true'
+        needs.publish-i18n-translate.outputs.published == 'true' ||
+        needs.publish-media-query.outputs.published == 'true'
       )
     runs-on: ubuntu-latest
 
@@ -429,12 +491,15 @@ jobs:
           if [[ "${{ needs.publish-i18n-translate.outputs.published }}" == "true" ]]; then
             npm run update-readme:lib:rss-i18n-translate
           fi
+          if [[ "${{ needs.publish-media-query.outputs.published }}" == "true" ]]; then
+            npm run update-readme:lib:rss-media-query
+          fi
 
       - name: Commit and Push README changes (if any)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md projects/rss-image-viewer/README.md projects/rss-image-viewer/README.pt-br.md projects/rss-camera/README.md projects/rss-camera/README.pt-br.md projects/rss-credit-card/README.md projects/rss-credit-card/README.pt-br.md projects/rss-i18n-translate/README.md projects/rss-i18n-translate/README.pt-br.md 2>/dev/null || true
+          git add README.md README.pt-br.md projects/rss-state-store/README.md projects/rss-state-store/README.pt-br.md projects/rss-audio/README.md projects/rss-audio/README.pt-br.md projects/rss-image-viewer/README.md projects/rss-image-viewer/README.pt-br.md projects/rss-camera/README.md projects/rss-camera/README.pt-br.md projects/rss-credit-card/README.md projects/rss-credit-card/README.pt-br.md projects/rss-i18n-translate/README.md projects/rss-i18n-translate/README.pt-br.md projects/rss-media-query/README.md projects/rss-media-query/README.pt-br.md 2>/dev/null || true
           if [[ -n "$(git status --porcelain)" ]]; then
             git commit -m "docs: Update README versions [skip ci]"
             git push origin "HEAD:${{ needs.publish-state-store.outputs.target_branch || 'master' }}"

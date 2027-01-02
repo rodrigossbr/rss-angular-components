@@ -36,6 +36,11 @@ export const routes: Routes = [
         path: 'i18n-translate',
         loadComponent: () =>
           import('./pages/i18n-translate-page/i18n-translate-page').then(c => c.I18nTranslatePage)
+      },
+      {
+        path: 'media-query',
+        loadComponent: () =>
+          import('./pages/media-query-page/media-query-page').then(c => c.MediaQueryPage)
       }
     ]
   },

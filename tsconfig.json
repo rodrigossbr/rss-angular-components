@@ -29,6 +29,9 @@
       ],
       "rss-i18n-translate": [
         "./projects/rss-i18n-translate/src/public-api.ts"
+      ],
+      "rss-media-query": [
+        "./projects/rss-media-query/src/public-api.ts"
       ]
     },
     "importHelpers": true,
@@ -85,6 +88,12 @@
     },
     {
       "path": "./projects/rss-i18n-translate/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/rss-media-query/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/rss-media-query/tsconfig.spec.json"
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "name": "@rssbr/media-query",
+  "version": "1.0.0",
+  "author": "Rodrigo S. Santos",
+  "license": "MIT",
+  "homepage": "https://github.com/rodrigossbr/rss-angular-libs/tree/master/projects/rss-media-query#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigossbr/rss-angular-libs.git",
+    "directory": "projects/rss-media-query"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigossbr/rss-angular-libs/issues"
+  },
+  "description": "Zero-dependency, SSR-safe Angular responsive media query & breakpoint detection library powered by native window.matchMedia(), Signals, RxJS, presets (Material, Tailwind, Bootstrap), touch/pointer/orientation/preference detection, [rssMediaQuery] attribute directive, and *rssMediaIf structural directive.",
+  "keywords": [
+    "angular",
+    "media-query",
+    "breakpoints",
+    "responsive",
+    "matchmedia",
+    "mobile-detection",
+    "touch",
+    "orientation",
+    "dark-mode",
+    "signals",
+    "zoneless",
+    "ssr",
+    "zero-dependency",
+    "rssbr",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0 <23.0.0",
+    "@angular/core": ">=17.0.0 <23.0.0",
+    "rxjs": ">=7.0.0 <8.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

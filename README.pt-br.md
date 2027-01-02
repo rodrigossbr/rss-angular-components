@@ -25,6 +25,7 @@
 | [**`rss-camera`**](./projects/rss-camera/README.pt-br.md) | `1.0.3` | Câmera WebRTC inline e tela cheia zero-dependency e SSR-safe com Signals, troca frontal/traseira, 11 molduras proporcionais + overlays cadastráveis (`overlayUrl`/`ng-content`), temporizador, lanterna e Canvas (Angular 17+).<br><br>[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/camera?lang=pt) [![npm](https://img.shields.io/badge/npm-@rssbr/camera-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/camera) [![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-camera/README.pt-br.md) |
 | [**`rss-credit-card`**](./projects/rss-credit-card/README.pt-br.md) | `1.0.2` | Cartão de crédito 3D interativo e formulário de pagamento zero-dependency e SSR-safe com Signals, detecção automática de bandeira e cores dinâmicas (Visa, Mastercard, Elo, Amex, Hipercard, Discover, Diners, JCB), flip suave no CVV, máscaras nativas, validação Luhn e `ControlValueAccessor` (Angular 17+).<br><br>[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/credit-card?lang=pt) [![npm](https://img.shields.io/badge/npm-@rssbr/credit--card-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/credit-card) [![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-credit-card/README.pt-br.md) |
 | [**`rss-i18n-translate`**](./projects/rss-i18n-translate/README.pt-br.md) | `1.1.0` | Internacionalização (i18n) zero-dependency e SSR-safe para Angular com Signals, classes TypeScript por idioma (`RssI18nDictionary`) com lazy code-splitting, autocompletar na IDE (`RssI18nSchema`), pluralização nativa (`Intl.PluralRules`), validação de integridade, interpolação `{{param}}`, fallback e pipe `\| i18nTranslate` (Angular 17+).<br><br>[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/i18n-translate?lang=pt) [![npm](https://img.shields.io/badge/npm-@rssbr/i18n--translate-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/i18n-translate) [![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-i18n-translate/README.pt-br.md) |
+| [**`rss-media-query`**](./projects/rss-media-query/README.pt-br.md) | `1.0.0` | Detecção responsiva de media queries e breakpoints zero-dependency e SSR-safe para Angular com `window.matchMedia()` nativo, Signals, RxJS, presets Material/Tailwind/Bootstrap, touch/ponteiro/orientação/preferências e diretivas `[rssMediaQuery]` e `*rssMediaIf` (Angular 17+).<br><br>[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-libs/media-query?lang=pt) [![npm](https://img.shields.io/badge/npm-@rssbr/media--query-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/media-query) [![GitHub](https://img.shields.io/badge/GitHub-README-181717?style=flat-square&logo=github&logoColor=white)](./projects/rss-media-query/README.pt-br.md) |
 
 ## 📂 Estrutura do Workspace
 
@@ -37,6 +38,7 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
 * [**`rss-camera`**](./projects/rss-camera/README.pt-br.md): Biblioteca zero-dependency de câmera WebRTC inline e tela cheia com overlays SVG e processamento Canvas disponível no escopo `@rssbr`.
 * [**`rss-credit-card`**](./projects/rss-credit-card/README.pt-br.md): Biblioteca zero-dependency de cartão de crédito 3D e formulário de pagamento com temas por bandeira, flip no CVV, validação Luhn e `ControlValueAccessor` disponível no escopo `@rssbr`.
 * [**`rss-i18n-translate`**](./projects/rss-i18n-translate/README.pt-br.md): Biblioteca zero-dependency de internacionalização (i18n) com Signals, classes TypeScript por idioma (`RssI18nDictionary`), lazy code-splitting, autocompletar na IDE (`RssI18nSchema`), pluralização nativa (`Intl.PluralRules`), validação de integridade, interpolação, fallback e pipe `| i18nTranslate` disponível no escopo `@rssbr`.
+* [**`rss-media-query`**](./projects/rss-media-query/README.pt-br.md): Biblioteca zero-dependency de detecção responsiva de media queries e breakpoints via `window.matchMedia()` nativo (sem Material/CDK) com diretivas `[rssMediaQuery]` e `*rssMediaIf` disponível no escopo `@rssbr`.
 
 ### 🖥️ Aplicação de Demo (`/src/app`)
 * **`pages/`**: Páginas dedicadas a testar as funcionalidades em tempo real.
@@ -46,6 +48,7 @@ O projeto está organizado para separar as bibliotecas de infraestrutura das apl
   * `camera-page`: Playground interativo de câmera WebRTC e câmera simulada integrado com `@rssbr/audio` e `@rssbr/image-viewer`.
   * `credit-card-page`: Playground interativo de cartão de crédito 3D e formulário com cartões de teste válidos no Luhn para todas as bandeiras.
   * `i18n-translate-page`: Playground interativo do `@rssbr/i18n-translate` usando classes TypeScript separadas por idioma (`pt.i18n.ts`, `en.i18n.ts`, `es.i18n.ts`), interpolação ao vivo, pluralização nativa (`Intl.PluralRules`), `select()`, `hasKey()`, fallback, pipe `| i18nTranslate`, validação de integridade e registro em runtime.
+  * `media-query-page`: Playground interativo do `@rssbr/media-query` com inspetor ao vivo de viewport/touch/orientação/preferências, toggle de monitoramento no `<body>`, sandbox `[rssMediaQuery]`, blocos `*rssMediaIf` e testador de media queries CSS livres.
   * `home-page` / `welcome-page`: Interfaces de navegação inicial.
 * **`shared/`**: Componentes de suporte reutilizáveis dentro da demo como o `json-section`.
 
@@ -85,6 +88,7 @@ npm run test:coverage:rss-image-viewer
 npm run test:coverage:rss-camera
 npm run test:coverage:rss-credit-card
 npm run test:coverage:rss-i18n-translate
+npm run test:coverage:rss-media-query
 
 # Executar todos os testes do workspace (app demo + bibliotecas)
 npx ng test --watch=false
